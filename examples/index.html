@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example ads for 8 fictional businesses</title>
+<meta name="description" content="Example Google, Facebook and Instagram ads for eight made-up South African businesses, made by William McIlleron. Examples only, not client work.">
+<link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(fonts/manrope-var.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+:root { --ground:#F2F2F0; --panel:#E8E8E4; --ink:#2B2B2B; --dim:#5E5E5A; --rule:#D4D4CE; --accent:#722336;
+  --serif:"Instrument Serif", Georgia, serif; --sans:"Manrope", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--sans); overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 99px; z-index: 5; }
+.skip:focus { left: 12px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+.lab { font: 600 11.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 22px 0 0; align-items: center; }
+.badge { color: #fff; background: var(--accent); border-radius: 99px; padding: 5px 12px; }
+.hero { padding: 40px 0 0; display: grid; gap: 32px; }
+h1 { margin: 10px 0 0; font: 400 clamp(46px, 12vw, 120px)/.95 var(--serif); letter-spacing: -.03em; max-width: 12ch; }
+h1 em { color: var(--accent); }
+.lede { margin: 20px 0 0; max-width: 52ch; font-size: 17px; color: var(--dim); }
+.honest { margin: 22px 0 0; max-width: 56ch; padding: 16px 18px; border-radius: 20px; background: var(--panel); font-size: 15px; }
+.honest strong { color: var(--accent); }
+.fan { display: flex; justify-content: center; padding: 8px 0 0; }
+.fan figure { margin: 0 -7%; width: 38%; max-width: 240px; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,.16); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.fan figure:nth-child(1) { transform: rotate(-7deg) translateY(14px); }
+.fan figure:nth-child(2) { transform: translateY(-6px); z-index: 1; }
+.fan figure:nth-child(3) { transform: rotate(7deg) translateY(14px); }
+.fan:hover figure { transform: none; }
+.filters { position: sticky; top: 0; z-index: 3; background: var(--ground); padding: 14px 0 12px; margin-top: 48px; border-bottom: 1px solid var(--rule); }
+.filters p { margin: 0 0 8px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.chip { flex: none; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: 600 14px var(--sans); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ind { padding: 56px 0 8px; scroll-margin-top: 110px; }
+.ind[hidden] { display: none; }
+h2 { margin: 8px 0 10px; font: 400 clamp(36px, 8vw, 64px)/1 var(--serif); letter-spacing: -.02em; }
+.why { margin: 0; max-width: 60ch; font-size: 17px; }
+.fmt { margin: 10px 0 0; font-size: 15px; color: var(--dim); }
+.trio { display: grid; gap: 28px; margin-top: 26px; }
+figure { margin: 0; }
+.phone { max-width: 340px; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 10px 28px rgba(0,0,0,.10); }
+.tile { border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.10); }
+.f .tile { max-width: 420px; } .s .tile { max-width: 300px; }
+figcaption { margin-top: 12px; font-size: 14px; color: var(--dim); max-width: 42ch; }
+figcaption strong { color: var(--ink); }
+.board-wrap { margin-top: 32px; padding: 22px 18px; background: var(--panel); border-radius: 24px; }
+h3 { margin: 0 0 14px; font: 400 28px/1.1 var(--serif); display: flex; flex-direction: column; gap: 6px; }
+.frames { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.frames li { background: var(--ground); border-radius: 16px; padding: 14px 16px; display: grid; gap: 4px; }
+.frames .t { font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.frames .say { font: 400 24px/1.1 var(--serif); }
+.frames .shot { font-size: 14px; color: var(--dim); }
+.note { margin: 14px 0 0; font-size: 14px; color: var(--dim); max-width: 64ch; }
+.cta-block { margin: 72px 0 0; padding: 40px 22px; border-radius: 28px; background: var(--accent); color: #fff; }
+.cta-block h2 { margin-top: 0; }
+.cta-block p { max-width: 52ch; font-size: 17px; margin: 0 0 22px; }
+.cta { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 99px; background: #fff; color: var(--accent); text-decoration: none; font-weight: 700; }
+.cta-block :focus-visible { outline-color: #fff; }
+footer { padding: 48px 0 64px; font-size: 14px; color: var(--dim); }
+footer p { max-width: 64ch; margin: 0 0 8px; }
+@media (min-width: 700px) {
+  .wrap { padding: 0 32px; }
+  .trio { grid-template-columns: minmax(0, 340px) minmax(0, 420px) minmax(0, 300px); align-items: start; gap: 32px; }
+  .frames { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .board-wrap { padding: 28px; }
+}
+@media (min-width: 700px) and (max-width: 1099px) { .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .hero { grid-template-columns: 1.1fr .9fr; align-items: center; padding-top: 72px; } .ind { padding-top: 96px; } .cta-block { padding: 64px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .fan figure { transform: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#gallery">Skip to the examples</a>
+<div class="wrap">
+  <div class="top"><span class="lab">William McIlleron · Google and Meta ads</span><span class="lab badge">Examples, not client work</span></div>
+  <header class="hero">
+    <div>
+      <h1>Ads for 8 businesses that <em>don’t exist</em></h1>
+      <p class="lede">So you can see what an ad for your business could look like before a rand is spent. Each trade gets a Google search ad, a Facebook and Instagram feed ad, a story ad and a plan for a 15-second video.</p>
+      <p class="honest"><strong>These are examples.</strong> Every business on this page is made up, none of them is a client, nothing here has run, and there are no results to show. Two prices are invented for the example and are not market rates.</p>
+    </div>
+    <div class="fan" aria-hidden="true"><figure><img src="img/gym-feed.webp" width="720" height="900" alt="" fetchpriority="high"></figure><figure><img src="img/salon-feed.webp" width="720" height="900" alt="" fetchpriority="high"></figure><figure><img src="img/panel-feed.webp" width="720" height="900" alt="" fetchpriority="high"></figure></div>
+  </header>
+  <nav class="filters" aria-label="Filter by industry">
+    <p class="lab" id="flabel">Show one trade</p>
+    <div class="chips" role="group" aria-labelledby="flabel"><button type="button" class="chip" aria-pressed="true" data-f="all">All 8</button><button type="button" class="chip" aria-pressed="false" data-f="gym">Gym</button><button type="button" class="chip" aria-pressed="false" data-f="gym-photo">Gym, with a photo</button><button type="button" class="chip" aria-pressed="false" data-f="tutoring">Tutoring</button><button type="button" class="chip" aria-pressed="false" data-f="cafe">Cafe</button><button type="button" class="chip" aria-pressed="false" data-f="pool">Pool service</button><button type="button" class="chip" aria-pressed="false" data-f="salon">Hair salon</button><button type="button" class="chip" aria-pressed="false" data-f="driving">Driving school</button><button type="button" class="chip" aria-pressed="false" data-f="guesthouse">Guest house</button><button type="button" class="chip" aria-pressed="false" data-f="panel">Panel beater</button></div>
+  </nav>
+  <main id="gallery" tabindex="-1">
+
+  <section class="ind" id="gym" data-ind="gym" aria-labelledby="h-gym">
+    <div class="ind-head">
+      <p class="lab">01 · Gym · Benoni</p>
+      <h2 id="h-gym">Tallowmere Strength Club</h2>
+      <p class="why">Aimed at adults within about 10 km of Benoni who have thought about starting but feel out of place in a gym. The offer is a coached intro week at no charge, so the first step costs nothing and comes with a person, not a contract.</p>
+      <p class="fmt"><span class="lab">Format</span> X for X (three coached sessions for free)</p>
+    </div>
+    <div class="trio">
+      <figure class="g">
+        <div class="phone"><img src="img/gym-google.webp" width="720" height="1780" alt="Mock-up of a Google search result on a phone for &quot;gym near me benoni&quot;, with Tallowmere Strength Club as the sponsored result: Tallowmere Strength Club | Free Intro Week With A Coach | Open Gym And Coached Classes. Book a free intro week: three coached sessions to learn the lifts before you sign up. Labelled Example ad, not a live ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Google search</strong> for “gym near me benoni”. Headlines 24, 28, 28 of 30 characters, description 85 of 90.</figcaption>
+      </figure>
+      <figure class="f">
+        <div class="tile"><img src="img/gym-feed.webp" width="720" height="900" alt="Example Facebook and Instagram feed ad for Tallowmere Strength Club, a fictional gym in Benoni. It reads: 3 sessions. 1 coach. Free. A free intro week to learn the lifts before you sign anything. Button: Book your intro week. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Feed, 1080 × 1350.</strong> Text above the image: “New to lifting? Book a free intro week at Tallowmere in Benoni: three coached sessions, then decide.” Headline under it: “Free intro week in Benoni”. Button: Book now.</figcaption>
+      </figure>
+      <figure class="s">
+        <div class="tile"><img src="img/gym-story.webp" width="540" height="960" alt="Example story ad for Tallowmere Strength Club. It reads: New to lifting? Your first week is coached. 3 sessions, free.  Button: Book now. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Story, 1080 × 1920.</strong> Text kept out of the top 14% and bottom 20%, where the app puts its own buttons.</figcaption>
+      </figure>
+    </div>
+    <div class="board-wrap">
+      <h3><span class="lab">15-second video ad</span> Storyboard and on-screen text</h3>
+      <ol class="frames">
+        <li><span class="t">0 to 3 s</span><span class="say">New to lifting?</span><span class="shot">Close-up: an empty barbell on the rack, gym lights coming on.</span></li>
+        <li><span class="t">3 to 6 s</span><span class="say">Your first week is coached</span><span class="shot">Coach's hands chalking up, then pointing at a whiteboard of the week's sessions.</span></li>
+        <li><span class="t">6 to 9 s</span><span class="say">3 sessions, free</span><span class="shot">Plates loaded onto the bar in three quick cuts, one per session.</span></li>
+        <li><span class="t">9 to 12 s</span><span class="say">Then decide if it's for you</span><span class="shot">Wide of the open floor, no members' faces unless they have said yes in writing.</span></li>
+        <li><span class="t">12 to 15 s</span><span class="say">Book your intro week, Benoni</span><span class="shot">End card on the club's colours, logo and 'Book now' button.</span></li>
+      </ol>
+      <p class="note">Shot on the business's own footage and photos. No AI people, no customers' faces without their written yes. Music bed, no voiceover.</p>
+    </div>
+  </section>
+
+  <section class="ind" id="gym-photo" data-ind="gym-photo" aria-labelledby="h-gym-photo">
+    <div class="ind-head">
+      <p class="lab">02 · Gym, with a photo · Benoni</p>
+      <h2 id="h-gym-photo">Tallowmere Strength Club</h2>
+      <p class="why">Aimed at adults within about 10 km of Benoni who have thought about starting but feel out of place in a gym. The offer is a coached intro week at no charge, so the first step costs nothing and comes with a person, not a contract. Same ad with a real gym photo behind it (a stock photo standing in for the gym's own).</p>
+      <p class="fmt"><span class="lab">Format</span> X for X (three coached sessions for free)</p>
+    </div>
+    <div class="trio">
+      <figure class="g">
+        <div class="phone"><img src="img/gym-photo-google.webp" width="720" height="1780" alt="Mock-up of a Google search result on a phone for &quot;gym near me benoni&quot;, with Tallowmere Strength Club as the sponsored result: Tallowmere Strength Club | Free Intro Week With A Coach | Open Gym And Coached Classes. Book a free intro week: three coached sessions to learn the lifts before you sign up. Labelled Example ad, not a live ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Google search</strong> for “gym near me benoni”. Headlines 24, 28, 28 of 30 characters, description 85 of 90.</figcaption>
+      </figure>
+      <figure class="f">
+        <div class="tile"><img src="img/gym-photo-feed.webp" width="720" height="900" alt="Example Facebook and Instagram feed ad for Tallowmere Strength Club, a fictional gym, with a photo in Benoni. It reads: 3 sessions. 1 coach. Free. A free intro week to learn the lifts before you sign anything. Button: Book your intro week. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Feed, 1080 × 1350.</strong> Text above the image: “New to lifting? Book a free intro week at Tallowmere in Benoni: three coached sessions, then decide.” Headline under it: “Free intro week in Benoni”. Button: Book now.</figcaption>
+      </figure>
+      <figure class="s">
+        <div class="tile"><img src="img/gym-photo-story.webp" width="540" height="960" alt="Example story ad for Tallowmere Strength Club. It reads: New to lifting? Your first week is coached. 3 sessions, free.  Button: Book now. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Story, 1080 × 1920.</strong> Text kept out of the top 14% and bottom 20%, where the app puts its own buttons.</figcaption>
+      </figure>
+    </div>
+    <div class="board-wrap">
+      <h3><span class="lab">15-second video ad</span> Storyboard and on-screen text</h3>
+      <ol class="frames">
+        <li><span class="t">0 to 3 s</span><span class="say">New to lifting?</span><span class="shot">Close-up: an empty barbell on the rack, gym lights coming on.</span></li>
+        <li><span class="t">3 to 6 s</span><span class="say">Your first week is coached</span><span class="shot">Coach's hands chalking up, then pointing at a whiteboard of the week's sessions.</span></li>
+        <li><span class="t">6 to 9 s</span><span class="say">3 sessions, free</span><span class="shot">Plates loaded onto the bar in three quick cuts, one per session.</span></li>
+        <li><span class="t">9 to 12 s</span><span class="say">Then decide if it's for you</span><span class="shot">Wide of the open floor, no members' faces unless they have said yes in writing.</span></li>
+        <li><span class="t">12 to 15 s</span><span class="say">Book your intro week, Benoni</span><span class="shot">End card on the club's colours, logo and 'Book now' button.</span></li>
+      </ol>
+      <p class="note">Shot on the business's own footage and photos. No AI people, no customers' faces without their written yes. Music bed, no voiceover.</p>
+    </div>
+  </section>
+
+  <section class="ind" id="tutoring" data-ind="tutoring" aria-labelledby="h-tutoring">
+    <div class="ind-head">
+      <p class="lab">03 · Tutoring · Pretoria East</p>
+      <h2 id="h-tutoring">Quillstone Tutors</h2>
+      <p class="why">Aimed at parents of Grade 10 to 12 learners in Pretoria East, not the learners themselves (Meta restricts ads aimed at under-18s). The offer is a free 30-minute assessment that shows which topics cost marks, which is something a parent can act on.</p>
+      <p class="fmt"><span class="lab">Format</span> Whiteboard</p>
+    </div>
+    <div class="trio">
+      <figure class="g">
+        <div class="phone"><img src="img/tutoring-google.webp" width="720" height="1780" alt="Mock-up of a Google search result on a phone for &quot;maths tutor pretoria east&quot;, with Quillstone Tutors as the sponsored result: Quillstone Tutors | Grade 10 To 12 Maths Tutors | Free 30-Minute Assessment. Groups of four, IEB and CAPS. Start with a free assessment to see which topics cost marks. Labelled Example ad, not a live ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Google search</strong> for “maths tutor pretoria east”. Headlines 17, 27, 25 of 30 characters, description 90 of 90.</figcaption>
+      </figure>
+      <figure class="f">
+        <div class="tile"><img src="img/tutoring-feed.webp" width="720" height="900" alt="Example Facebook and Instagram feed ad for Quillstone Tutors, a fictional tutoring in Pretoria East. It reads: Find the gap before finals. A free 30-minute assessment shows which topics are costing marks. Button: Book an assessment. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Feed, 1080 × 1350.</strong> Text above the image: “Book a free 30-minute maths assessment for your Grade 10 to 12 learner. Groups of four, Pretoria East.” Headline under it: “Free maths assessment”. Button: Book now.</figcaption>
+      </figure>
+      <figure class="s">
+        <div class="tile"><img src="img/tutoring-story.webp" width="540" height="960" alt="Example story ad for Quillstone Tutors. It reads: Which topic is costing the marks?  Button: Book now. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Story, 1080 × 1920.</strong> Text kept out of the top 14% and bottom 20%, where the app puts its own buttons.</figcaption>
+      </figure>
+    </div>
+    <div class="board-wrap">
+      <h3><span class="lab">15-second video ad</span> Storyboard and on-screen text</h3>
+      <ol class="frames">
+        <li><span class="t">0 to 3 s</span><span class="say">Which topic is costing the marks?</span><span class="shot">Whiteboard, a marker writes 'Which topic is costing the marks?'</span></li>
+        <li><span class="t">3 to 6 s</span><span class="say">Most of it is fine</span><span class="shot">Four topics written in a column; ticks appear next to three.</span></li>
+        <li><span class="t">6 to 9 s</span><span class="say">One topic usually isn't</span><span class="shot">A red circle drawn around 'Trigonometry'.</span></li>
+        <li><span class="t">9 to 12 s</span><span class="say">Groups of four, IEB and CAPS</span><span class="shot">A table set for four with worksheets, hands only, no learners' faces.</span></li>
+        <li><span class="t">12 to 15 s</span><span class="say">Book a free assessment</span><span class="shot">End card: name, 'Free 30-minute assessment', 'Book now'.</span></li>
+      </ol>
+      <p class="note">Shot on the business's own footage and photos. No AI people, no customers' faces without their written yes. Music bed, no voiceover.</p>
+    </div>
+  </section>
+
+  <section class="ind" id="cafe" data-ind="cafe" aria-labelledby="h-cafe">
+    <div class="ind-head">
+      <p class="lab">04 · Cafe · Parkhurst</p>
+      <h2 id="h-cafe">Pebblewick Cafe</h2>
+      <p class="why">Aimed at people who live or work within about 3 km of Parkhurst, shown on weekday mornings. The offer is one fixed breakfast combo with its price on the image, so there is nothing to work out before walking in.</p>
+      <p class="fmt"><span class="lab">Format</span> Receipt <span class="lab">· Price is made up for the example</span></p>
+    </div>
+    <div class="trio">
+      <figure class="g">
+        <div class="phone"><img src="img/cafe-google.webp" width="720" height="1780" alt="Mock-up of a Google search result on a phone for &quot;breakfast parkhurst&quot;, with Pebblewick Cafe as the sponsored result: Pebblewick Cafe Parkhurst | Weekday Breakfast Combo | Outdoor Tables And Wi-Fi. A flat white, sourdough toast and two eggs on weekdays. Walk in or book a table online. Labelled Example ad, not a live ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Google search</strong> for “breakfast parkhurst”. Headlines 25, 23, 24 of 30 characters, description 87 of 90.</figcaption>
+      </figure>
+      <figure class="f">
+        <div class="tile"><img src="img/cafe-feed.webp" width="720" height="900" alt="Example Facebook and Instagram feed ad for Pebblewick Cafe, a fictional cafe in Parkhurst. It reads: Breakfast, itemised. Example price for a fictional cafe. Button: Book a table. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Feed, 1080 × 1350.</strong> Text above the image: “Weekday breakfast in Parkhurst: a flat white, sourdough toast and two eggs your way, R89. Walk in or book.” Headline under it: “Weekday breakfast combo”. Button: Book now.</figcaption>
+      </figure>
+      <figure class="s">
+        <div class="tile"><img src="img/cafe-story.webp" width="540" height="960" alt="Example story ad for Pebblewick Cafe. It reads: Monday to Friday. One order. R89.  Button: Book a table. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Story, 1080 × 1920.</strong> Text kept out of the top 14% and bottom 20%, where the app puts its own buttons.</figcaption>
+      </figure>
+    </div>
+    <div class="board-wrap">
+      <h3><span class="lab">15-second video ad</span> Storyboard and on-screen text</h3>
+      <ol class="frames">
+        <li><span class="t">0 to 3 s</span><span class="say">Your weekday breakfast, itemised</span><span class="shot">Top-down: a receipt prints out of the till.</span></li>
+        <li><span class="t">3 to 6 s</span><span class="say">Flat white</span><span class="shot">Milk poured into a flat white, slow.</span></li>
+        <li><span class="t">6 to 9 s</span><span class="say">Sourdough toast, two eggs</span><span class="shot">Toast lifted off the grill, eggs plated.</span></li>
+        <li><span class="t">9 to 12 s</span><span class="say">R89, Monday to Friday</span><span class="shot">The plate set down on an outdoor table.</span></li>
+        <li><span class="t">12 to 15 s</span><span class="say">Pebblewick Cafe, Parkhurst</span><span class="shot">End card: name, area, 'Book a table'.</span></li>
+      </ol>
+      <p class="note">Shot on the business's own footage and photos. No AI people, no customers' faces without their written yes. Music bed, no voiceover.</p>
+    </div>
+  </section>
+
+  <section class="ind" id="pool" data-ind="pool" aria-labelledby="h-pool">
+    <div class="ind-head">
+      <p class="lab">05 · Pool service · Centurion</p>
+      <h2 id="h-pool">Tidewren Pool Care</h2>
+      <p class="why">Aimed at homeowners with pools around Centurion in December, when heat and rain turn water green. The offer is a quote from a WhatsApp photo, so the owner does not have to book a visit to find out the cost.</p>
+      <p class="fmt"><span class="lab">Format</span> X signs you (about the pool, never the person)</p>
+    </div>
+    <div class="trio">
+      <figure class="g">
+        <div class="phone"><img src="img/pool-google.webp" width="720" height="1780" alt="Mock-up of a Google search result on a phone for &quot;pool service centurion&quot;, with Tidewren Pool Care as the sponsored result: Tidewren Pool Care | Weekly Pool Service Centurion | Green Pool Clean-Ups. Weekly cleaning, water tests and green pool clean-ups. WhatsApp a photo for a quote. Labelled Example ad, not a live ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Google search</strong> for “pool service centurion”. Headlines 18, 29, 20 of 30 characters, description 84 of 90.</figcaption>
+      </figure>
+      <figure class="f">
+        <div class="tile"><img src="img/pool-feed.webp" width="720" height="900" alt="Example Facebook and Instagram feed ad for Tidewren Pool Care, a fictional pool service in Centurion. It reads: 3 signs your pool needs a service  Button: WhatsApp a photo. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Feed, 1080 × 1350.</strong> Text above the image: “Pool gone green in the heat? WhatsApp a photo and Tidewren will quote a clean-up in Centurion.” Headline under it: “WhatsApp a photo for a quote”. Button: Send WhatsApp message.</figcaption>
+      </figure>
+      <figure class="s">
+        <div class="tile"><img src="img/pool-story.webp" width="540" height="960" alt="Example story ad for Tidewren Pool Care. It reads: Pool gone green? Take a photo, WhatsApp it, Get a quote Button: Send WhatsApp message. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Story, 1080 × 1920.</strong> Text kept out of the top 14% and bottom 20%, where the app puts its own buttons.</figcaption>
+      </figure>
+    </div>
+    <div class="board-wrap">
+      <h3><span class="lab">15-second video ad</span> Storyboard and on-screen text</h3>
+      <ol class="frames">
+        <li><span class="t">0 to 3 s</span><span class="say">Pool gone green?</span><span class="shot">The client's own photo of a green pool, slow push in.</span></li>
+        <li><span class="t">3 to 6 s</span><span class="say">Send us a photo</span><span class="shot">Phone in hand, a photo of the pool sent on WhatsApp (screen mocked, no real chat).</span></li>
+        <li><span class="t">6 to 9 s</span><span class="say">We quote the clean-up</span><span class="shot">Brushing the pool walls, the client's own job footage.</span></li>
+        <li><span class="t">9 to 12 s</span><span class="say">Weekly service after</span><span class="shot">The same pool clear, only if it is the same job and the client has both photos.</span></li>
+        <li><span class="t">12 to 15 s</span><span class="say">WhatsApp a photo for a quote</span><span class="shot">End card: name, 'Centurion', WhatsApp button.</span></li>
+      </ol>
+      <p class="note">Shot on the business's own footage and photos. No AI people, no customers' faces without their written yes. Music bed, no voiceover.</p>
+    </div>
+  </section>
+
+  <section class="ind" id="salon" data-ind="salon" aria-labelledby="h-salon">
+    <div class="ind-head">
+      <p class="lab">06 · Hair salon · Fourways</p>
+      <h2 id="h-salon">Velvetfern Hair Studio</h2>
+      <p class="why">Aimed at people around Fourways thinking about a colour change, which is the booking they worry about most. The offer is a free 15-minute consultation and strand test, so the first appointment is a conversation, not a commitment.</p>
+      <p class="fmt"><span class="lab">Format</span> Doodle (hand-drawn strands)</p>
+    </div>
+    <div class="trio">
+      <figure class="g">
+        <div class="phone"><img src="img/salon-google.webp" width="720" height="1780" alt="Mock-up of a Google search result on a phone for &quot;hair colour salon fourways&quot;, with Velvetfern Hair Studio as the sponsored result: Velvetfern Hair Studio | Colour, Cuts And Blow-Dries | Free Colour Consultation. Book a free 15-minute colour consultation and strand test before your first appointment. Labelled Example ad, not a live ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Google search</strong> for “hair colour salon fourways”. Headlines 22, 27, 24 of 30 characters, description 88 of 90.</figcaption>
+      </figure>
+      <figure class="f">
+        <div class="tile"><img src="img/salon-feed.webp" width="720" height="900" alt="Example Facebook and Instagram feed ad for Velvetfern Hair Studio, a fictional hair salon in Fourways. It reads: Talk colour first. A free 15-minute consultation and strand test, before any colour goes on. Button: Book a consultation. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Feed, 1080 × 1350.</strong> Text above the image: “Thinking about a new colour? Book a free 15-minute consultation and strand test at Velvetfern, Fourways.” Headline under it: “Free colour consultation”. Button: Book now.</figcaption>
+      </figure>
+      <figure class="s">
+        <div class="tile"><img src="img/salon-story.webp" width="540" height="960" alt="Example story ad for Velvetfern Hair Studio. It reads: New colour? Talk it through first.  Button: Book now. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Story, 1080 × 1920.</strong> Text kept out of the top 14% and bottom 20%, where the app puts its own buttons.</figcaption>
+      </figure>
+    </div>
+    <div class="board-wrap">
+      <h3><span class="lab">15-second video ad</span> Storyboard and on-screen text</h3>
+      <ol class="frames">
+        <li><span class="t">0 to 3 s</span><span class="say">Thinking about a new colour?</span><span class="shot">Colour swatch ring fanned open on the counter.</span></li>
+        <li><span class="t">3 to 6 s</span><span class="say">Talk it through first</span><span class="shot">Stylist holding two swatches against a strand, hands only.</span></li>
+        <li><span class="t">6 to 9 s</span><span class="say">Free 15-minute consultation</span><span class="shot">Strand test foil being folded.</span></li>
+        <li><span class="t">9 to 12 s</span><span class="say">Then book when you're sure</span><span class="shot">The empty chair and mirror, warm light.</span></li>
+        <li><span class="t">12 to 15 s</span><span class="say">Velvetfern Hair Studio</span><span class="shot">End card: name, 'Fourways', 'Book now'.</span></li>
+      </ol>
+      <p class="note">Shot on the business's own footage and photos. No AI people, no customers' faces without their written yes. Music bed, no voiceover.</p>
+    </div>
+  </section>
+
+  <section class="ind" id="driving" data-ind="driving" aria-labelledby="h-driving">
+    <div class="ind-head">
+      <p class="lab">07 · Driving school · Roodepoort</p>
+      <h2 id="h-driving">Copperkey Driving School</h2>
+      <p class="why">Aimed at adults with a learner's licence around Roodepoort and at parents booking for their children, targeted at 18 and over. The offer is a free 30-minute assessment drive, so the school can say how many lessons someone needs before they buy a package.</p>
+      <p class="fmt"><span class="lab">Format</span> Stat headline without a stat: one K53 habit, said plainly</p>
+    </div>
+    <div class="trio">
+      <figure class="g">
+        <div class="phone"><img src="img/driving-google.webp" width="720" height="1780" alt="Mock-up of a Google search result on a phone for &quot;driving school roodepoort&quot;, with Copperkey Driving School as the sponsored result: Copperkey Driving School | K53 Lessons, Manual And Auto | Free 30-Minute Assessment. Code 8 lessons in Roodepoort, manual or auto. Start with a free 30-minute assessment. Labelled Example ad, not a live ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Google search</strong> for “driving school roodepoort”. Headlines 24, 28, 25 of 30 characters, description 85 of 90.</figcaption>
+      </figure>
+      <figure class="f">
+        <div class="tile"><img src="img/driving-feed.webp" width="720" height="900" alt="Example Facebook and Instagram feed ad for Copperkey Driving School, a fictional driving school in Roodepoort. It reads: Practise the stop street till it's boring. Free 30-minute assessment drive, so you know how many lessons you need. Button: Book an assessment. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Feed, 1080 × 1350.</strong> Text above the image: “Got your learner's? Book a free 30-minute assessment drive in Roodepoort and find out how many lessons you need.” Headline under it: “Free 30-minute assessment drive”. Button: Book now.</figcaption>
+      </figure>
+      <figure class="s">
+        <div class="tile"><img src="img/driving-story.webp" width="540" height="960" alt="Example story ad for Copperkey Driving School. It reads: Got your learner's? Free 30-minute drive, Manual or auto, Code 8, Roodepoort Button: Book now. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Story, 1080 × 1920.</strong> Text kept out of the top 14% and bottom 20%, where the app puts its own buttons.</figcaption>
+      </figure>
+    </div>
+    <div class="board-wrap">
+      <h3><span class="lab">15-second video ad</span> Storyboard and on-screen text</h3>
+      <ol class="frames">
+        <li><span class="t">0 to 3 s</span><span class="say">Got your learner's?</span><span class="shot">Dashcam view rolling up to a stop street.</span></li>
+        <li><span class="t">3 to 6 s</span><span class="say">Practise the stop street</span><span class="shot">Close-up of the handbrake and a full stop at the line.</span></li>
+        <li><span class="t">6 to 9 s</span><span class="say">Mirrors, every time</span><span class="shot">Instructor's hand pointing at the mirror (no learner faces).</span></li>
+        <li><span class="t">9 to 12 s</span><span class="say">Free 30-minute assessment drive</span><span class="shot">The school car parked, logo on the door.</span></li>
+        <li><span class="t">12 to 15 s</span><span class="say">Copperkey Driving School</span><span class="shot">End card: name, 'Roodepoort', 'Book now'.</span></li>
+      </ol>
+      <p class="note">Shot on the business's own footage and photos. No AI people, no customers' faces without their written yes. Music bed, no voiceover.</p>
+    </div>
+  </section>
+
+  <section class="ind" id="guesthouse" data-ind="guesthouse" aria-labelledby="h-guesthouse">
+    <div class="ind-head">
+      <p class="lab">08 · Guest house · Clarens</p>
+      <h2 id="h-guesthouse">Thornwhistle Guest House</h2>
+      <p class="why">Aimed at couples in Gauteng planning a weekend or midweek trip, which is a few hours' drive from Clarens. The offer is midweek nights with breakfast at a price on the image, to fill the rooms that sit empty from Sunday to Thursday.</p>
+      <p class="fmt"><span class="lab">Format</span> Let's talk numbers (one example price) <span class="lab">· Price is made up for the example</span></p>
+    </div>
+    <div class="trio">
+      <figure class="g">
+        <div class="phone"><img src="img/guesthouse-google.webp" width="720" height="1780" alt="Mock-up of a Google search result on a phone for &quot;guest house clarens&quot;, with Thornwhistle Guest House as the sponsored result: Thornwhistle Guest House | Six Rooms With Mountain Views | Breakfast Included Midweek. A quiet base in Clarens for two or three nights. Check dates and book direct on WhatsApp. Labelled Example ad, not a live ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Google search</strong> for “guest house clarens”. Headlines 24, 29, 26 of 30 characters, description 89 of 90.</figcaption>
+      </figure>
+      <figure class="f">
+        <div class="tile"><img src="img/guesthouse-feed.webp" width="720" height="900" alt="Example Facebook and Instagram feed ad for Thornwhistle Guest House, a fictional guest house in Clarens. It reads: Midweek in Clarens. Example price for a fictional guest house. Button: Check dates. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Feed, 1080 × 1350.</strong> Text above the image: “Midweek in Clarens: six rooms, mountain views, breakfast included Sunday to Thursday. Book direct on WhatsApp.” Headline under it: “Midweek nights in Clarens”. Button: Send WhatsApp message.</figcaption>
+      </figure>
+      <figure class="s">
+        <div class="tile"><img src="img/guesthouse-story.webp" width="540" height="960" alt="Example story ad for Thornwhistle Guest House. It reads: Sunday to Thursday, the town is quiet.  Button: Check dates. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Story, 1080 × 1920.</strong> Text kept out of the top 14% and bottom 20%, where the app puts its own buttons.</figcaption>
+      </figure>
+    </div>
+    <div class="board-wrap">
+      <h3><span class="lab">15-second video ad</span> Storyboard and on-screen text</h3>
+      <ol class="frames">
+        <li><span class="t">0 to 3 s</span><span class="say">Sunday to Thursday</span><span class="shot">Morning over the mountains from the stoep, steam off a coffee cup.</span></li>
+        <li><span class="t">3 to 6 s</span><span class="say">Six rooms, mountain views</span><span class="shot">Slow pan across a made bed, window light.</span></li>
+        <li><span class="t">6 to 9 s</span><span class="say">Breakfast included midweek</span><span class="shot">Breakfast set on the table.</span></li>
+        <li><span class="t">9 to 12 s</span><span class="say">From R1,150 a night for two</span><span class="shot">Walking into town, backs to camera.</span></li>
+        <li><span class="t">12 to 15 s</span><span class="say">Book direct on WhatsApp</span><span class="shot">End card: name, 'Clarens', WhatsApp button.</span></li>
+      </ol>
+      <p class="note">Shot on the business's own footage and photos. No AI people, no customers' faces without their written yes. Music bed, no voiceover.</p>
+    </div>
+  </section>
+
+  <section class="ind" id="panel" data-ind="panel" aria-labelledby="h-panel">
+    <div class="ind-head">
+      <p class="lab">09 · Panel beater · Germiston</p>
+      <h2 id="h-panel">Brassridge Panel &amp; Paint</h2>
+      <p class="why">Aimed at car owners within about 15 km of Germiston, shown after the weekend when people look at the dent. The offer is a quote from three photos on WhatsApp, which saves a trip to the workshop just to hear a price.</p>
+      <p class="fmt"><span class="lab">Format</span> Steps (1, 2, 3)</p>
+    </div>
+    <div class="trio">
+      <figure class="g">
+        <div class="phone"><img src="img/panel-google.webp" width="720" height="1780" alt="Mock-up of a Google search result on a phone for &quot;panel beater germiston&quot;, with Brassridge Panel &amp; Paint as the sponsored result: Brassridge Panel &amp; Paint | Dents, Scratches And Resprays | Quote From Photos On WhatsApp. Send three photos of the damage on WhatsApp for a repair quote. Insurance work welcome. Labelled Example ad, not a live ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Google search</strong> for “panel beater germiston”. Headlines 24, 29, 29 of 30 characters, description 87 of 90.</figcaption>
+      </figure>
+      <figure class="f">
+        <div class="tile"><img src="img/panel-feed.webp" width="720" height="900" alt="Example Facebook and Instagram feed ad for Brassridge Panel &amp; Paint, a fictional panel beater in Germiston. It reads: Dent? Send 3 photos. We reply on WhatsApp with a repair quote. Button: WhatsApp the photos. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Feed, 1080 × 1350.</strong> Text above the image: “Dent or scratch? Send three photos on WhatsApp and Brassridge in Germiston will send a repair quote.” Headline under it: “A quote from 3 photos”. Button: Send WhatsApp message.</figcaption>
+      </figure>
+      <figure class="s">
+        <div class="tile"><img src="img/panel-story.webp" width="540" height="960" alt="Example story ad for Brassridge Panel &amp; Paint. It reads: Dent? Send 3 photos. Up close, A step back, The whole side Button: Send WhatsApp message. Labelled Example ad." loading="lazy" decoding="async"></div>
+        <figcaption><strong>Story, 1080 × 1920.</strong> Text kept out of the top 14% and bottom 20%, where the app puts its own buttons.</figcaption>
+      </figure>
+    </div>
+    <div class="board-wrap">
+      <h3><span class="lab">15-second video ad</span> Storyboard and on-screen text</h3>
+      <ol class="frames">
+        <li><span class="t">0 to 3 s</span><span class="say">Dent?</span><span class="shot">The client's own photo of a dented door, quick zoom.</span></li>
+        <li><span class="t">3 to 6 s</span><span class="say">Send 3 photos</span><span class="shot">A phone takes three photos: close, a step back, the whole side.</span></li>
+        <li><span class="t">6 to 9 s</span><span class="say">We send a repair quote</span><span class="shot">Workshop footage: panel being shaped, the client's own.</span></li>
+        <li><span class="t">9 to 12 s</span><span class="say">Insurance work welcome</span><span class="shot">Spray booth, paint going on, the client's own footage.</span></li>
+        <li><span class="t">12 to 15 s</span><span class="say">WhatsApp the photos</span><span class="shot">End card: name, 'Germiston', WhatsApp button.</span></li>
+      </ol>
+      <p class="note">Shot on the business's own footage and photos. No AI people, no customers' faces without their written yes. Music bed, no voiceover.</p>
+    </div>
+  </section>
+    <section class="cta-block" aria-labelledby="h-book">
+      <h2 id="h-book">Want to see yours?</h2>
+      <p>I’ll make the same set for your business from your own website and photos, then we can go through it on a 15-minute call. The mock-up costs nothing.</p>
+      <a class="cta" href="https://williammcilleron.com/book/">Book a call</a>
+    </section>
+  </main>
+  <footer>
+    <p>Made by William McIlleron in December 2026. Business names were checked by web search so they don’t match a real business; if one turns out to, tell me and I’ll rename it.</p>
+    <p>No stock photos, AI images or AI people are used: every ad is type and simple drawn shapes. Fonts are open licence (credits in CREDITS.md).</p>
+  </footer>
+</div>
+<script>
+(() => {
+  const chips = [...document.querySelectorAll(".chip")], secs = [...document.querySelectorAll(".ind")];
+  const show = f => {
+    chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.f === f)));
+    secs.forEach(s => s.hidden = f !== "all" && s.dataset.ind !== f);
+  };
+  chips.forEach(c => c.addEventListener("click", () => {
+    show(c.dataset.f);
+    history.replaceState(null, "", c.dataset.f === "all" ? location.pathname : "#" + c.dataset.f);
+  }));
+  const h = location.hash.slice(1);
+  if (secs.some(s => s.dataset.ind === h)) show(h);
+})();
+</script>
+</body>
+</html>
