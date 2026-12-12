@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google profile check</title>
+<meta name="description" content="13 quick questions about your own Google Business Profile. Get a score out of 100 and the three fixes worth doing today.">
+<link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(fonts/manrope-var.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --ground: #F2F2F0; --panel: #E8E8E4; --ink: #2B2B2B; --dim: #5E5E5A; --rule: #D4D4CE;
+  --fill: #722336; --on-fill: #FFFFFF; --accent: #722336;
+  --serif: "Instrument Serif", Georgia, serif; --sans: "Manrope", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--sans); overflow-wrap: break-word; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.lab { font: 600 11.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.top { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0 0; flex-wrap: wrap; }
+.top a { text-decoration: none; }
+.hero { padding: 48px 0 16px; }
+h1 { margin: 10px 0 0; font: 400 clamp(52px, 13vw, 150px)/.92 var(--serif); letter-spacing: -.035em; }
+.lede { margin: 18px 0 0; max-width: 46ch; font-size: 17px; color: var(--dim); }
+.meta { margin: 14px 0 0; }
+
+form { padding: 32px 0 0; }
+.q { border: 0; margin: 0; padding: 28px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 40px 1fr; gap: 6px 14px; }
+.q legend { display: contents; }
+.q .num { font: 400 15px var(--sans); color: var(--dim); padding-top: 6px; }
+.q .qt { margin: 0; font: 400 clamp(24px, 5.4vw, 32px)/1.15 var(--serif); letter-spacing: -.01em; max-width: 30ch; }
+.q .hint { grid-column: 2; margin: 0; color: var(--dim); font-size: 14.5px; max-width: 56ch; }
+.opts { grid-column: 2; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt span { display: inline-block; padding: 10px 16px; border-radius: 99px; background: var(--panel); cursor: pointer; font-weight: 500; transition: background-color .15s, color .15s; }
+.opt input:checked + span { background: var(--fill); color: var(--on-fill); }
+.opt input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.bar { position: sticky; bottom: 0; background: var(--ground); padding: 14px 0 18px; border-top: 1px solid var(--rule); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.btn { display: inline-block; border: 0; border-radius: 99px; padding: 14px 24px; background: var(--fill); color: var(--on-fill); font: 600 16px var(--sans); cursor: pointer; text-decoration: none; }
+.btn[aria-disabled="true"] { background: var(--panel); color: var(--dim); cursor: not-allowed; }
+.btn.ghost { background: var(--panel); color: var(--ink); }
+.msg { color: var(--dim); font-size: 14.5px; }
+
+#result { padding: 72px 0 0; }
+#result[hidden] { display: none; }
+.score { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.score-n { font: 400 clamp(110px, 32vw, 260px)/.85 var(--serif); letter-spacing: -.04em; color: var(--fill); }
+.score-of { font: 400 clamp(28px, 6vw, 48px) var(--serif); color: var(--dim); }
+h2 { margin: 0; font: 400 clamp(34px, 7vw, 56px)/1 var(--serif); letter-spacing: -.02em; }
+.band { margin: 18px 0 0; max-width: 48ch; font-size: 18px; }
+.gaps { list-style: none; margin: 40px 0 0; padding: 0; }
+.gap { display: grid; grid-template-columns: 40px 1fr; gap: 6px 14px; padding: 26px 0; border-top: 1px solid var(--rule); }
+.gap .num { font: 400 15px var(--sans); color: var(--dim); padding-top: 6px; }
+.gap h3 { margin: 0; font: 400 clamp(24px, 5.4vw, 32px)/1.15 var(--serif); letter-spacing: -.01em; max-width: 30ch; }
+.gap .cost { margin: 8px 0 0; color: var(--dim); max-width: 58ch; }
+.gap .fix { margin: 14px 0 0; padding: 14px 18px; border-radius: 18px; background: var(--panel); max-width: 58ch; }
+.gap .fix .lab { display: block; margin-bottom: 4px; }
+.allgood { margin: 32px 0 0; padding: 24px; border-radius: 28px; background: var(--panel); max-width: 52ch; font: 400 24px/1.25 var(--serif); }
+
+.offer { margin: 56px 0 0; padding: 32px 24px; border-radius: 28px; background: var(--fill); color: var(--on-fill); }
+.offer h2 { color: var(--on-fill); }
+.offer p { margin: 14px 0 22px; max-width: 48ch; font-size: 17px; }
+.offer .btn { background: var(--on-fill); color: var(--fill); }
+.offer .lab { color: #F1D9DF; }
+
+.capture { margin: 56px 0 0; padding: 0 0 24px; }
+.capture p.lede { margin-top: 10px; }
+.field { display: grid; gap: 6px; margin: 18px 0 0; max-width: 460px; }
+.field label { font-weight: 600; }
+.field input { font: 400 16px var(--sans); padding: 12px 14px; border-radius: 14px; border: 1.5px solid #8A8A84; background: #fff; color: var(--ink); width: 100%; }
+.consent { display: grid; grid-template-columns: 24px 1fr; gap: 10px; margin: 20px 0 0; max-width: 60ch; font-size: 14.5px; }
+.consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--fill); }
+.capture .btn { margin-top: 20px; }
+.status { margin: 14px 0 0; font-weight: 600; min-height: 1.5em; }
+footer { padding: 48px 0 40px; color: var(--dim); font-size: 14px; }
+footer p { max-width: 62ch; }
+
+@media (min-width: 860px) {
+  .hero { padding: 96px 0 24px; }
+  #result { padding-top: 120px; }
+  .offer { padding: 48px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .score-n.count { transition: color .3s; }
+  html { scroll-behavior: smooth; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="lab" href="https://williammcilleron.com/">William McIlleron</a>
+    <span class="lab">Free check · 3 minutes</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="lab">Your Google Business Profile</p>
+      <h1>Google profile check</h1>
+      <p class="lede">13 quick questions about your own listing on Google. You get a score out of 100 and the three fixes worth doing first, each one something you can do yourself today.</p>
+      <p class="meta msg">Have your profile open on your phone if you can: search your business name on Google while signed in. Nothing you answer leaves this page unless you choose to send it.</p>
+    </section>
+
+    <form id="quiz" novalidate>
+      <div id="questions"></div>
+      <div class="bar">
+        <span class="msg" id="progress" aria-live="polite">0 of 13 answered</span>
+        <button type="submit" class="btn" id="go" aria-disabled="true">See my score</button>
+      </div>
+    </form>
+
+    <section id="result" hidden tabindex="-1" aria-labelledby="result-h">
+      <p class="lab">Your result</p>
+      <h2 id="result-h" class="sr">Your score</h2>
+      <div class="score"><span class="score-n" id="score">0</span><span class="score-of">out of 100</span></div>
+      <p class="band" id="band"></p>
+
+      <div id="gaps-wrap">
+        <h2 style="margin-top:56px">Your 3 biggest gaps</h2>
+        <ol class="gaps" id="gaps"></ol>
+      </div>
+
+      <div class="offer">
+        <p class="lab">If you would rather not</p>
+        <h2>Want me to do it for you?</h2>
+        <p>I set up and look after Google profiles and ads for businesses in South Africa. Book a short call and I will go through your profile with you, no obligation.</p>
+        <a class="btn" href="https://williammcilleron.com/book/">Book a call with William</a>
+      </div>
+
+      <section class="capture" aria-labelledby="cap-h">
+        <h2 id="cap-h">Want this list in your inbox?</h2>
+        <p class="lede">Optional. Leave your details and your score and gaps go to William, who will email or WhatsApp you the list with one extra fix he spots on your actual profile.</p>
+        <form id="lead" novalidate>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization" required></div>
+          <div class="field"><label for="f-contact">Email or WhatsApp number</label><input id="f-contact" name="contact" autocomplete="email" inputmode="email" required></div>
+          <div class="consent">
+            <input type="checkbox" id="f-ok" name="consent" required>
+            <label for="f-ok">I agree that William McIlleron may use my name, business name, contact details and these answers to send me my results and contact me about my Google profile. I can ask him to delete my details at any time by emailing william@williammcilleron.com. (POPIA)</label>
+          </div>
+          <button type="submit" class="btn">Send me my list</button>
+          <p class="status" id="lead-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>This check scores your own answers, it does not look at your listing. Google changes what profiles show from time to time, so if a question does not match what you see, answer "Not sure". Built by William McIlleron, Johannesburg.</p>
+  </footer>
+</div>
+
+<script>
+// All scoring runs in the browser. No answers are stored or sent unless the owner submits the optional form.
+// Questions are grounded in William's audit checks (outreach-2026-12/reference/AUDIT-TEMPLATE.md):
+// check 7 (hours, categories, photos, booking link), checks 3 and 4 (one-tap action, out of hours),
+// check 9 (review replies), check 8 (review count), check 10 (freshness), check 13 (looks like one business).
+// Weights are William's priorities, not a Google ranking formula. They sum to 100.
+var LEAD_ENDPOINT = "{{LEAD_ENDPOINT}}"; // future Cloudflare Worker; left as a placeholder until it exists
+var LEAD_EMAIL = "william@williammcilleron.com";
+
+var Q = [
+  { id: "hours", w: 12, q: "Are your opening hours on your profile, for every day you trade?",
+    hint: "Not sure? Look under your business name for “Open” or “Closed” and the hours.",
+    opts: [["Yes, all of them", 1], ["Some days missing", 0.4], ["No hours at all", 0], ["Not sure", 0]],
+    gap: "Your opening hours are missing or incomplete",
+    cost: "Someone deciding whether to visit or call cannot tell if you are open, so they try the next business that shows hours.",
+    fix: "On Google, search your business name, tap Edit profile, then Hours, and fill in every day. Mark closed days as closed." },
+  { id: "special", w: 8, q: "Have you added your December and January holiday hours?",
+    hint: "Google calls these special hours. They override your normal hours on specific dates.",
+    opts: [["Yes", 1], ["No", 0], ["We keep normal hours", 1], ["Not sure", 0]],
+    gap: "Your holiday hours are not on Google",
+    cost: "Over the festive season Google shows your normal hours, so people arrive to a closed door or call when nobody answers.",
+    fix: "Edit profile, then Hours, then Special hours. Add each day you close or change hours between now and mid January." },
+  { id: "site", w: 10, q: "Does the website button on your profile open your own, working site?",
+    hint: "Tap it on your phone and check where it lands.",
+    opts: [["Yes", 1], ["It opens Facebook or another page", 0.5], ["It is broken or the wrong site", 0], ["No website button", 0.3], ["Not sure", 0]],
+    gap: "Your website button does not lead somewhere useful",
+    cost: "People who tap “Website” to check your prices or work land on an error or the wrong page and leave.",
+    fix: "Tap the button yourself. In Edit profile, then Contact, paste the right link. If you have no site, link your best Facebook or Instagram page for now." },
+  { id: "replies", w: 12, q: "How many of your Google reviews have a reply from you?",
+    opts: [["All or nearly all", 1], ["Most", 0.7], ["A few", 0.3], ["None", 0], ["We have no reviews yet", 0.5]],
+    gap: "Your reviews are going unanswered",
+    cost: "A new customer reading your reviews sees nobody from the business answering, including on any bad one, which every new customer reads.",
+    fix: "Open your reviews on Google and reply to the newest 10 today, one or two sentences each. Start with any review under 4 stars." },
+  { id: "ask", w: 8, q: "Do you ask every customer for a Google review?",
+    hint: "For example a QR card at the counter, or the review link in your WhatsApp thank-you.",
+    opts: [["Yes, every customer", 1], ["Sometimes", 0.5], ["No", 0]],
+    gap: "You are not asking for reviews",
+    cost: "Someone comparing you with the business next to you on Google sees their newer reviews next to your older ones.",
+    fix: "On your profile, find “Ask for reviews” to copy your review link. Paste it into your WhatsApp thank-you message from today." },
+  { id: "photos", w: 8, q: "Roughly how many photos are on your profile?",
+    opts: [["30 or more", 1], ["10 to 29", 0.6], ["Fewer than 10", 0.25], ["None", 0], ["Not sure", 0]],
+    gap: "Your profile has too few photos",
+    cost: "Photos are one of the first things on your profile, so a thin set makes you look smaller than you are.",
+    fix: "Take 10 photos today: outside, inside, your team, and finished work. Add them from the Photos tab or Edit profile." },
+  { id: "fresh", w: 8, q: "When did you last add a photo yourself?",
+    opts: [["This month", 1], ["In the last 6 months", 0.6], ["Longer ago", 0.2], ["Never", 0], ["Not sure", 0]],
+    gap: "Your newest photos are old",
+    cost: "Old photos make a business look closed or quiet, and customers' own photos are left to tell your story for you.",
+    fix: "Add 3 photos of this week's work today, and set a monthly reminder to add a few more." },
+  { id: "action", w: 8, q: "Can someone book, order or WhatsApp you straight from your profile?",
+    hint: "A booking or order link, or messaging turned on, not only a phone number.",
+    opts: [["Yes", 1], ["Only a phone number", 0.4], ["No", 0], ["Not sure", 0]],
+    gap: "Nobody can book or message you from your profile",
+    cost: "Anyone who finds you after closing has to remember to call tomorrow.",
+    fix: "In Edit profile, look for the booking or appointment link field and paste your booking page or a WhatsApp link (wa.me/27 followed by your number without the 0)." },
+  { id: "category", w: 6, q: "Is your main category the exact thing you do, with extra categories for your other services?",
+    hint: "For example “Panel beater”, not just “Auto repair”.",
+    opts: [["Yes", 1], ["Main one only", 0.5], ["Not sure", 0]],
+    gap: "Your categories may be too broad",
+    cost: "Google uses your categories to decide which searches you show up for, so a broad one can hide you from the exact search a customer types.",
+    fix: "Edit profile, then Business category. Pick the most specific main category and add the other services you do as extra categories." },
+  { id: "services", w: 7, q: "Are your products or services listed on the profile?",
+    opts: [["Yes, with descriptions or prices", 1], ["Some", 0.5], ["No", 0], ["Not sure", 0]],
+    gap: "Your services are not listed",
+    cost: "Someone checking whether you do the specific job they need has to call to ask, and many will not bother.",
+    fix: "Edit profile, then Services or Products. Add your 5 most asked-for services with one line each." },
+  { id: "posts", w: 5, q: "When did you last post an update or offer on your profile?",
+    opts: [["This month", 1], ["In the last 6 months", 0.5], ["Longer ago or never", 0], ["Not sure", 0]],
+    gap: "No recent updates on your profile",
+    cost: "A recent update shows people you are open and busy, and it is a free place to show a December special.",
+    fix: "On your profile, tap Add update. Post one photo of recent work with your festive hours or a current special." },
+  { id: "qa", w: 3, q: "If your profile shows a Questions section, are the questions answered?",
+    hint: "Not every profile shows this section. If yours does not, pick that option.",
+    opts: [["Yes, all answered", 1], ["Some unanswered", 0.3], ["My profile has no such section", 1], ["Not sure", 0]],
+    gap: "Questions on your profile are unanswered",
+    cost: "Anyone can answer questions on your profile, so an unanswered one can end up with a stranger's wrong answer.",
+    fix: "Answer every open question on your profile today, short and factual." },
+  { id: "match", w: 5, q: "Do your name, logo, phone number and hours match on Google, Facebook and your site?",
+    opts: [["Yes, all the same", 1], ["Mostly", 0.5], ["No", 0], ["Not sure", 0]],
+    gap: "Your details differ between Google, Facebook and your site",
+    cost: "When the hours or logo differ from page to page, someone checking you out is not sure it is the same business, or which hours are right.",
+    fix: "Open Google, Facebook and your site side by side and make the phone number and hours the same on all three today." }
+];
+
+(function sanity() { var t = 0; Q.forEach(function (q) { t += q.w; }); if (t !== 100) console.error("Weights sum to " + t + ", expected 100"); })();
+
+var holder = document.getElementById("questions");
+Q.forEach(function (q, i) {
+  var fs = document.createElement("fieldset");
+  fs.className = "q";
+  var hid = q.hint ? ' aria-describedby="h-' + q.id + '"' : "";
+  var html = '<legend><span class="num">' + String(i + 1).padStart(2, "0") + '</span><p class="qt">' + q.q + "</p></legend>";
+  if (q.hint) html += '<p class="hint" id="h-' + q.id + '">' + q.hint + "</p>";
+  html += '<div class="opts">';
+  q.opts.forEach(function (o, j) {
+    html += '<label class="opt"><input type="radio" name="' + q.id + '" value="' + j + '"' + (j === 0 ? hid : "") + "><span>" + o[0] + "</span></label>";
+  });
+  html += "</div>";
+  fs.innerHTML = html;
+  holder.appendChild(fs);
+});
+
+var form = document.getElementById("quiz");
+var go = document.getElementById("go");
+var progress = document.getElementById("progress");
+
+function answers() {
+  var out = {};
+  Q.forEach(function (q) {
+    var c = form.querySelector('input[name="' + q.id + '"]:checked');
+    if (c) out[q.id] = Number(c.value);
+  });
+  return out;
+}
+function update() {
+  var n = Object.keys(answers()).length;
+  progress.textContent = n + " of " + Q.length + " answered";
+  go.setAttribute("aria-disabled", n === Q.length ? "false" : "true");
+}
+form.addEventListener("change", update);
+
+function compute(a) {
+  var score = 0, gaps = [];
+  Q.forEach(function (q, i) {
+    var credit = q.opts[a[q.id]][1];
+    score += q.w * credit;
+    var lost = q.w * (1 - credit);
+    if (lost > 0.01) gaps.push({ q: q, lost: lost, i: i, answer: q.opts[a[q.id]][0] });
+  });
+  gaps.sort(function (x, y) { return y.lost - x.lost || y.q.w - x.q.w || x.i - y.i; });
+  return { score: Math.round(score), gaps: gaps.slice(0, 3), all: gaps };
+}
+
+function bandText(s) {
+  if (s >= 85) return "Your profile is in good shape. The fixes below are the last few points.";
+  if (s >= 60) return "A solid start with a few gaps that cost you calls. Each fix below takes under 15 minutes.";
+  if (s >= 35) return "Your profile is doing some of the work. The three fixes below are where customers drop off.";
+  return "Your profile is close to empty, so people comparing you on Google mostly see the businesses around you. Start with the first fix below.";
+}
+
+var last = null;
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var a = answers();
+  if (Object.keys(a).length < Q.length) {
+    var firstEmpty = Q.find(function (q) { return !(q.id in a); });
+    progress.textContent = "Answer all 13 first. Question " + (Q.indexOf(firstEmpty) + 1) + " is still open.";
+    var el = form.querySelector('input[name="' + firstEmpty.id + '"]');
+    el.closest("fieldset").scrollIntoView({ block: "center" });
+    el.focus({ preventScroll: true });
+    return;
+  }
+  last = compute(a);
+  last.answers = a;
+  render(last);
+});
+
+function render(r) {
+  var res = document.getElementById("result");
+  res.hidden = false;
+  document.getElementById("band").textContent = bandText(r.score);
+  var list = document.getElementById("gaps");
+  list.innerHTML = "";
+  var wrap = document.getElementById("gaps-wrap");
+  var old = document.querySelector(".allgood"); if (old) old.remove();
+  if (r.gaps.length === 0) {
+    wrap.hidden = true;
+    var p = document.createElement("p"); p.className = "allgood";
+    p.textContent = "No gaps from your answers. The next step is reviews and ads, which bring in people who are not searching your name yet.";
+    wrap.after(p);
+  } else {
+    wrap.hidden = false;
+    wrap.querySelector("h2").textContent = r.gaps.length === 1 ? "Your 1 gap" : "Your " + r.gaps.length + " biggest gaps";
+    r.gaps.forEach(function (g, i) {
+      var li = document.createElement("li"); li.className = "gap";
+      li.innerHTML = '<span class="num">' + String(i + 1).padStart(2, "0") + '</span><div><h3></h3><p class="cost"></p><p class="fix"><span class="lab">Fix it today</span><span class="t"></span></p></div>';
+      li.querySelector("h3").textContent = g.q.gap;
+      li.querySelector(".cost").textContent = g.q.cost;
+      li.querySelector(".t").textContent = g.q.fix;
+      list.appendChild(li);
+    });
+  }
+  animateScore(r.score);
+  res.focus({ preventScroll: true });
+  res.scrollIntoView({ block: "start" });
+}
+
+function animateScore(target) {
+  var el = document.getElementById("score");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { el.textContent = target; return; }
+  var start = null, dur = 900;
+  function step(t) {
+    if (!start) start = t;
+    var p = Math.min(1, (t - start) / dur);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ----- optional contact capture, only after a result -----
+document.getElementById("lead").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = e.target, status = document.getElementById("lead-status");
+  var name = f.name.value.trim(), biz = f.business.value.trim(), contact = f.contact.value.trim();
+  if (!name || !biz || !contact) { status.textContent = "Fill in your name, business and an email or WhatsApp number."; return; }
+  if (!f.consent.checked) { status.textContent = "Tick the consent box so William may contact you."; f.consent.focus(); return; }
+  if (!last) { status.textContent = "Get your score first."; return; }
+  var lines = [
+    "Google profile check result",
+    "Name: " + name, "Business: " + biz, "Contact: " + contact,
+    "Score: " + last.score + " out of 100", "",
+    "Biggest gaps:"
+  ];
+  last.gaps.forEach(function (g, i) { lines.push((i + 1) + ". " + g.q.gap); });
+  lines.push("", "All answers:");
+  Q.forEach(function (q, i) { lines.push((i + 1) + ". " + q.q + " " + q.opts[last.answers[q.id]][0]); });
+  lines.push("", "Consent: agreed to be contacted about my Google profile (POPIA). I can ask for deletion at any time.");
+  var body = lines.join("\n");
+  var payload = { tool: "profile-check", name: name, business: biz, contact: contact, score: last.score,
+    gaps: last.gaps.map(function (g) { return g.q.id; }), answers: last.answers, consent: true, at: new Date().toISOString() };
+  if (LEAD_ENDPOINT.indexOf("{{") === -1) {
+    fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(function () {});
+  }
+  var href = "mailto:" + LEAD_EMAIL + "?subject=" + encodeURIComponent("Google profile check: " + biz) + "&body=" + encodeURIComponent(body);
+  window.location.href = href;
+  status.textContent = "Your email app should open with everything filled in. Press send there and William will get it.";
+});
+</script>
+</body>
+</html>

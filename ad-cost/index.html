@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What would ads cost me?</title>
+<meta name="description" content="Work out a monthly Google ads spend, a rough range of clicks and enquiries, and how many customers you need to break even. Every assumption is editable.">
+<link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(fonts/manrope-var.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --ground: #F2F2F0; --panel: #E8E8E4; --ink: #2B2B2B; --dim: #5E5E5A; --rule: #D4D4CE;
+  --fill: #722336; --on-fill: #FFFFFF; --accent: #722336;
+  --serif: "Instrument Serif", Georgia, serif; --sans: "Manrope", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--sans); overflow-wrap: break-word; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.lab { font: 600 11.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.top { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0 0; flex-wrap: wrap; }
+.top a { text-decoration: none; }
+.hero { padding: 48px 0 16px; }
+h1 { margin: 10px 0 0; font: 400 clamp(48px, 12vw, 140px)/.92 var(--serif); letter-spacing: -.035em; }
+.lede { margin: 18px 0 0; max-width: 46ch; font-size: 17px; color: var(--dim); }
+h2 { margin: 0; font: 400 clamp(34px, 7vw, 56px)/1 var(--serif); letter-spacing: -.02em; }
+.block { padding: 56px 0 0; }
+.block-h { display: flex; gap: 14px; align-items: baseline; margin: 0 0 8px; }
+.block-h .n { font: 400 15px var(--sans); color: var(--dim); }
+.sub { margin: 8px 0 0; color: var(--dim); max-width: 58ch; }
+
+.grid { display: grid; gap: 18px; margin-top: 22px; }
+.field { display: grid; gap: 6px; }
+.field label, .field .lbl { font-weight: 600; }
+.field .help { font-size: 14px; color: var(--dim); max-width: 56ch; }
+input, select { font: 400 16px var(--sans); padding: 12px 14px; border-radius: 14px; border: 1.5px solid #8A8A84; background: #fff; color: var(--ink); width: 100%; max-width: 100%; }
+.money { position: relative; }
+.money span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--dim); pointer-events: none; }
+.money input { padding-left: 30px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair .field label { font-weight: 500; font-size: 14px; color: var(--dim); }
+
+.assume { margin-top: 22px; padding: 22px 20px; border-radius: 24px; background: var(--panel); }
+.assume .grid { margin-top: 12px; }
+.src { font-size: 13.5px; color: var(--dim); margin: 6px 0 0; max-width: 64ch; }
+.reset { margin-top: 14px; background: none; border: 0; padding: 0; font: 600 14px var(--sans); color: var(--fill); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.out { margin-top: 26px; }
+.big { padding: 28px 24px; border-radius: 28px; background: var(--fill); color: var(--on-fill); }
+.big .lab { color: #F1D9DF; }
+.big .v { display: block; margin-top: 6px; font: 400 clamp(56px, 15vw, 128px)/.9 var(--serif); letter-spacing: -.03em; }
+.big .note { margin: 10px 0 0; max-width: 46ch; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 22px 0; border-top: 1px solid var(--rule); }
+.row:first-child { border-top: 0; }
+.row .v { font: 400 clamp(34px, 8vw, 52px)/1 var(--serif); letter-spacing: -.02em; }
+.row .how { color: var(--dim); font-size: 14.5px; max-width: 60ch; }
+.verdict { margin: 18px 0 0; padding: 18px 20px; border-radius: 20px; background: var(--panel); max-width: 62ch; font-size: 17px; }
+.warn { margin: 22px 0 0; padding: 18px 20px; border-radius: 20px; border: 2px solid var(--fill); max-width: 62ch; }
+.warn strong { display: block; margin-bottom: 4px; }
+
+.btn { display: inline-block; border: 0; border-radius: 99px; padding: 14px 24px; background: var(--fill); color: var(--on-fill); font: 600 16px var(--sans); cursor: pointer; text-decoration: none; }
+.offer { margin: 56px 0 0; padding: 32px 24px; border-radius: 28px; background: var(--fill); color: var(--on-fill); }
+.offer h2 { color: var(--on-fill); }
+.offer p { margin: 14px 0 22px; max-width: 48ch; font-size: 17px; }
+.offer .btn { background: var(--on-fill); color: var(--fill); }
+.offer .lab { color: #F1D9DF; }
+
+.capture { margin: 56px 0 0; }
+.capture .field { max-width: 460px; margin-top: 18px; }
+.consent { display: grid; grid-template-columns: 24px 1fr; gap: 10px; margin: 20px 0 0; max-width: 60ch; font-size: 14.5px; }
+.consent input { width: 20px; height: 20px; margin: 2px 0 0; padding: 0; accent-color: var(--fill); }
+.capture .btn { margin-top: 20px; }
+.status { margin: 14px 0 0; font-weight: 600; min-height: 1.5em; }
+footer { padding: 48px 0 40px; color: var(--dim); font-size: 14px; }
+footer p { max-width: 62ch; }
+[hidden] { display: none !important; }
+
+@media (min-width: 700px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) {
+  .hero { padding: 96px 0 24px; }
+  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .layout .results { position: sticky; top: 20px; }
+  .offer { padding: 48px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="lab" href="https://williammcilleron.com/">William McIlleron</a>
+    <span class="lab">Free calculator · estimates only</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="lab">Google search ads</p>
+      <h1>What would ads cost me?</h1>
+      <p class="lede">Put in what you are comfortable spending and what a customer is worth to you. You get a monthly spend, a rough range of clicks and enquiries, and how many customers pay for the ads.</p>
+    </section>
+
+    <div class="layout">
+      <form id="calc" novalidate>
+        <section class="block" aria-labelledby="h1b">
+          <div class="block-h"><span class="n">01</span><h2 id="h1b">Your business</h2></div>
+          <div class="grid">
+            <div class="field">
+              <label for="trade">Your trade</label>
+              <select id="trade" name="trade"></select>
+              <span class="help" id="trade-help"></span>
+            </div>
+            <div class="field">
+              <label for="area">Your area <span class="help">(optional)</span></label>
+              <input id="area" name="area" placeholder="For example Centurion" autocomplete="address-level2">
+              <span class="help">I found no published cost per click by area in South Africa, so this does not change the maths. If you know clicks cost more or less where you are, change the cost per click below.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="h2b">
+          <div class="block-h"><span class="n">02</span><h2 id="h2b">Your numbers</h2></div>
+          <div class="grid two">
+            <div class="field">
+              <label for="daily">Daily budget you are comfortable with</label>
+              <div class="money"><span aria-hidden="true">R</span><input id="daily" name="daily" type="number" inputmode="decimal" min="0" step="10" value="150" aria-describedby="daily-help"></div>
+              <span class="help" id="daily-help">Paid to Google from your own card. Change it to your number.</span>
+            </div>
+            <div class="field">
+              <label for="value">What you make from one average customer</label>
+              <div class="money"><span aria-hidden="true">R</span><input id="value" name="value" type="number" inputmode="decimal" min="0" step="50" placeholder="e.g. 2500" aria-describedby="value-help"></div>
+              <span class="help" id="value-help">After materials, from one job or one visit. Count repeat visits only if most customers come back.</span>
+            </div>
+            <div class="field">
+              <label for="other">Other monthly ad costs <span class="help">(optional)</span></label>
+              <div class="money"><span aria-hidden="true">R</span><input id="other" name="other" type="number" inputmode="decimal" min="0" step="100" value="0" aria-describedby="other-help"></div>
+              <span class="help" id="other-help">For example someone you pay to run the ads. Leave at 0 if you run them yourself.</span>
+            </div>
+            <div class="field">
+              <label for="close">Of 10 people who ask you for a price, how many become customers?</label>
+              <select id="close" name="close" aria-describedby="close-help">
+                <option value="">Choose your own number</option>
+                <option value="1">1 in 10</option><option value="2">2 in 10</option><option value="3">3 in 10</option>
+                <option value="4">4 in 10</option><option value="5">5 in 10</option><option value="6">6 in 10</option>
+                <option value="7">7 in 10</option><option value="8">8 in 10</option><option value="9">9 in 10</option>
+                <option value="10">10 in 10</option>
+              </select>
+              <span class="help" id="close-help">Only you know this one, so there is no default.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="h3b">
+          <div class="block-h"><span class="n">03</span><h2 id="h3b">The assumptions</h2></div>
+          <p class="sub">These fill in from your trade. They are estimates, not your real numbers. Change any of them.</p>
+          <div class="assume">
+            <p class="lbl" style="margin:0;font-weight:600">Cost per click, low to high</p>
+            <div class="pair">
+              <div class="field"><label for="cpcLow">Low</label><div class="money"><span aria-hidden="true">R</span><input id="cpcLow" type="number" inputmode="decimal" min="0.5" step="1"></div></div>
+              <div class="field"><label for="cpcHigh">High</label><div class="money"><span aria-hidden="true">R</span><input id="cpcHigh" type="number" inputmode="decimal" min="0.5" step="1"></div></div>
+            </div>
+            <p class="src" id="cpc-src"></p>
+
+            <p class="lbl" style="margin:22px 0 0;font-weight:600">Of 100 clicks, how many contact you, low to high</p>
+            <div class="pair">
+              <div class="field"><label for="cvrLow">Low</label><input id="cvrLow" type="number" inputmode="decimal" min="0" max="100" step="0.1"></div>
+              <div class="field"><label for="cvrHigh">High</label><input id="cvrHigh" type="number" inputmode="decimal" min="0" max="100" step="0.1"></div>
+            </div>
+            <p class="src">Estimate. Published averages from ad accounts across all industries (WordStream, US campaigns, 7.52 in 2025; an SA agency study, 8.18 in 2026). The page your ad sends people to changes this a lot, so treat it as a starting guess.</p>
+
+            <p class="lbl" style="margin:22px 0 0;font-weight:600">Days in a month</p>
+            <div class="field"><label for="days" class="sr">Days in a month</label><input id="days" type="number" inputmode="decimal" min="1" max="31" step="0.1"></div>
+            <p class="src">Google bills an average daily budget over about 30.4 days a month (Google Ads Help).</p>
+            <button type="button" class="reset" id="reset">Reset the assumptions for my trade</button>
+          </div>
+        </section>
+      </form>
+
+      <section class="block results" aria-labelledby="hr" aria-live="polite">
+        <div class="block-h"><span class="n">04</span><h2 id="hr">Your estimate</h2></div>
+        <div class="out">
+          <div class="big">
+            <span class="lab">Monthly spend with Google</span>
+            <span class="v" id="o-spend">R0</span>
+            <p class="note" id="o-spend-how"></p>
+          </div>
+          <ul class="rows" style="margin-top:12px">
+            <li class="row"><span class="lab">Clicks a month, estimated</span><span class="v" id="o-clicks">-</span><span class="how" id="o-clicks-how"></span></li>
+            <li class="row"><span class="lab">Enquiries a month, estimated</span><span class="v" id="o-enq">-</span><span class="how" id="o-enq-how"></span></li>
+            <li class="row" id="row-cust" hidden><span class="lab">New customers a month, estimated</span><span class="v" id="o-cust">-</span><span class="how" id="o-cust-how"></span></li>
+            <li class="row"><span class="lab">Customers a month to break even</span><span class="v" id="o-be">-</span><span class="how" id="o-be-how"></span></li>
+          </ul>
+          <p class="verdict" id="o-verdict" hidden></p>
+          <div class="warn">
+            <strong>This is an estimate, not a promise.</strong>
+            Real costs depend on your area, your competitors, the words people search, your ad and the page it sends people to. Nobody can tell you your exact numbers before an ad has run. Treat the first month as the test that gives you your real ones.
+          </div>
+        </div>
+
+        <div class="offer">
+          <p class="lab">Next step</p>
+          <h2>Want me to check these for your business?</h2>
+          <p>I run Google and Meta ads for businesses in South Africa. On a short call I will go through these numbers with you and say honestly whether ads make sense for you right now.</p>
+          <a class="btn" href="https://williammcilleron.com/book/">Book a call with William</a>
+        </div>
+
+        <section class="capture" aria-labelledby="cap-h">
+          <h2 id="cap-h">Want a copy?</h2>
+          <p class="sub">Optional. Your numbers go to William, who will send them back to you with what he would change.</p>
+          <form id="lead" novalidate>
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization" required></div>
+            <div class="field"><label for="f-contact">Email or WhatsApp number</label><input id="f-contact" name="contact" autocomplete="email" required></div>
+            <div class="consent">
+              <input type="checkbox" id="f-ok" name="consent" required>
+              <label for="f-ok">I agree that William McIlleron may use my name, business name, contact details and the numbers above to send me my estimate and contact me about ads for my business. I can ask him to delete my details at any time by emailing william@williammcilleron.com. (POPIA)</label>
+            </div>
+            <button type="submit" class="btn">Send me a copy</button>
+            <p class="status" id="lead-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Everything is worked out on this page; nothing is sent unless you use the form. Figures for Google search ads only; Facebook and Instagram ads are priced differently. Built by William McIlleron, Johannesburg.</p>
+  </footer>
+</div>
+
+<script>
+// All maths runs in the browser. Every benchmark below is an ESTIMATE and is cited here and in ../SOURCES.md.
+//
+// Cost per click (CPC), rand, average per industry:
+//   Juicy Designs, "South African Search Advertising Benchmarks 2026",
+//   https://www.juicydesigns.co.za/research/south-african-search-advertising-benchmarks-2026/
+//   1,224 SA campaigns, Jul 2025 to Jun 2026, Google Ads and Microsoft Ads (as stated by the study).
+//   Overall R88.97; Home & Home Improvement R136.73; Beauty & Personal Care R75.84;
+//   Health & Fitness R56.45; Attorneys & Legal Services R162.01.
+//   [VERIFY] Read from search-result text on 12 Dec 2026; the page itself was blocked in this session.
+//   Vendor with a motive (sells ad management). Its overall CTR and CVR match WordStream's US 2026
+//   figures exactly, so the rand CPCs may be converted US data.
+// The LOW to HIGH spread (0.7x to 1.3x the published average) is William's tool's own assumption,
+// not a published figure, and the page says so.
+//
+// Click to enquiry rate (conversion rate), percent, all industries:
+//   LOW 7.52: WordStream, Google Ads benchmarks 2025 (US campaigns, Apr 2024 to Mar 2025),
+//   https://www.wordstream.com/blog/google-ads-benchmarks-2025
+//   HIGH 8.18: Juicy Designs 2026 overall CVR (same source as above; also WordStream 2026 US).
+//   [VERIFY] both from search-result text, not from opening the pages.
+//
+// 30.4 days a month: Google Ads Help, "About average daily budgets",
+//   https://support.google.com/google-ads/answer/2375423  [VERIFY wording in a browser]
+var LEAD_ENDPOINT = "{{LEAD_ENDPOINT}}"; // future Cloudflare Worker; placeholder until it exists
+var LEAD_EMAIL = "william@williammcilleron.com";
+var SPREAD = [0.7, 1.3];
+var CVR = [7.52, 8.18];
+var DAYS = 30.4;
+
+var GROUPS = {
+  home:   { avg: 136.73, name: "Home and home improvement" },
+  beauty: { avg: 75.84,  name: "Beauty and personal care" },
+  health: { avg: 56.45,  name: "Health and fitness" },
+  legal:  { avg: 162.01, name: "Attorneys and legal services" },
+  all:    { avg: 88.97,  name: "all industries (no figure found for this trade)" }
+};
+var TRADES = [
+  ["Plumber", "home"], ["Electrician", "home"], ["Builder or renovations", "home"], ["Kitchens and cupboards", "home"],
+  ["Pools and pool service", "home"], ["Roofing or waterproofing", "home"], ["Garage doors and gates", "home"],
+  ["Glass and aluminium", "home"], ["Landscaping and garden", "home"], ["Pest control", "home"],
+  ["Hair salon or barber", "beauty"], ["Nails, beauty or spa", "beauty"],
+  ["Gym, fitness studio or personal trainer", "health"], ["Physio or wellness", "health"],
+  ["Attorney", "legal"],
+  ["Panel beater or mechanic", "all"], ["Tyres", "all"], ["Dentist", "all"], ["Vet", "all"],
+  ["Restaurant, cafe or bakery", "all"], ["Butchery", "all"], ["Florist or gift shop", "all"],
+  ["Venue (weddings and functions)", "all"], ["Driving school", "all"], ["School or tutoring", "all"],
+  ["Something else", "all"]
+];
+
+var $ = function (id) { return document.getElementById(id); };
+var sel = $("trade");
+TRADES.forEach(function (t, i) { var o = document.createElement("option"); o.value = i; o.textContent = t[0]; sel.appendChild(o); });
+
+function r2(n) { return Math.round(n); }
+function rand(n) { return "R" + Math.round(n).toLocaleString("en-ZA").replace(/ /g, " "); }
+function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+function count(n) { if (n < 0.5) return "under 1"; return Math.round(n).toLocaleString("en-ZA").replace(/ /g, " "); }
+function range(a, b) { if (b < 0.5) return "under 1"; var x = a < 0.5 ? "0" : count(a), y = count(b); return x === y ? x : x + " to " + y; }
+
+function applyTrade() {
+  var g = GROUPS[TRADES[sel.value][1]];
+  $("cpcLow").value = (g.avg * SPREAD[0]).toFixed(0);
+  $("cpcHigh").value = (g.avg * SPREAD[1]).toFixed(0);
+  $("cvrLow").value = CVR[0];
+  $("cvrHigh").value = CVR[1];
+  $("days").value = DAYS;
+  $("trade-help").textContent = "Uses the published average for " + g.name + ".";
+  $("cpc-src").textContent = "Estimate. A South African agency study (Juicy Designs, 2026) puts the average for " + g.name +
+    " at R" + g.avg.toFixed(2) + " a click. The low and high are my own spread around that average (70% to 130%), not a published figure.";
+  calc();
+}
+sel.addEventListener("change", applyTrade);
+// ?trade=gym preselects gyms (Angel's setters call gyms from 21 Dec)
+(function () { if (new URLSearchParams(location.search).get("trade") !== "gym") return; TRADES.forEach(function (t, i) { if (/^Gym/.test(t[0])) sel.value = i; }); applyTrade(); })();
+$("reset").addEventListener("click", applyTrade);
+$("calc").addEventListener("input", calc);
+$("calc").addEventListener("submit", function (e) { e.preventDefault(); });
+
+var last = null;
+function calc() {
+  var daily = num("daily"), value = num("value"), other = num("other") || 0, days = num("days");
+  var cl = num("cpcLow"), ch = num("cpcHigh"), vl = num("cvrLow"), vh = num("cvrHigh");
+  var close = parseInt($("close").value, 10);
+  if (cl > ch) { var t = cl; cl = ch; ch = t; }
+  if (vl > vh) { var u = vl; vl = vh; vh = u; }
+  var ok = daily > 0 && days > 0 && cl > 0 && ch > 0 && vl >= 0 && vh >= 0;
+  if (!ok) {
+    $("o-spend").textContent = "R0";
+    $("o-spend-how").textContent = "Enter a daily budget above 0 and check the assumptions.";
+    ["o-clicks", "o-enq", "o-be", "o-cust"].forEach(function (id) { $(id).textContent = "-"; });
+    $("o-verdict").hidden = true; last = null; return;
+  }
+  var spend = daily * days;
+  var clicksLo = spend / ch, clicksHi = spend / cl;
+  var enqLo = clicksLo * vl / 100, enqHi = clicksHi * vh / 100;
+  $("o-spend").textContent = rand(spend);
+  $("o-spend-how").textContent = rand(daily) + " a day x " + days + " days. Google can spend more on a busy day and less on a quiet one, but over the month it averages out to your daily budget.";
+  $("o-clicks").textContent = range(clicksLo, clicksHi);
+  $("o-clicks-how").textContent = rand(spend) + " divided by R" + ch + " (high) and R" + cl + " (low) a click.";
+  $("o-enq").textContent = range(enqLo, enqHi);
+  $("o-enq-how").textContent = vl + " to " + vh + " of every 100 clicks contacting you.";
+
+  var custLo = NaN, custHi = NaN;
+  if (close > 0) {
+    custLo = enqLo * close / 10; custHi = enqHi * close / 10;
+    $("row-cust").hidden = false;
+    $("o-cust").textContent = range(custLo, custHi);
+    $("o-cust-how").textContent = close + " in 10 enquiries becoming customers, your number.";
+  } else { $("row-cust").hidden = true; }
+
+  var be = NaN, total = spend + other;
+  if (value > 0) {
+    be = Math.ceil(total / value);
+    $("o-be").textContent = String(be);
+    var how = rand(total) + (other > 0 ? " (ads plus " + rand(other) + " other costs)" : "") + " divided by " + rand(value) + " a customer, rounded up.";
+    if (close > 0) how += " That is about " + Math.ceil(be * 10 / close) + " enquiries at your " + close + " in 10.";
+    $("o-be-how").textContent = how;
+  } else {
+    $("o-be").textContent = "-";
+    $("o-be-how").textContent = "Add what you make from one customer to see this.";
+  }
+
+  var v = $("o-verdict");
+  if (value > 0 && close > 0) {
+    v.hidden = false;
+    if (custHi < be) v.textContent = "On these numbers the ads would not pay for themselves: an estimated " + range(custLo, custHi) + " customers against " + be + " needed. A higher-value service, a better page or a lower cost per click changes that.";
+    else if (custLo >= be) v.textContent = "On these numbers the ads would cover their cost: an estimated " + range(custLo, custHi) + " customers against " + be + " needed. Only a real month of ads tells you if that holds.";
+    else v.textContent = "On these numbers it is close: an estimated " + range(custLo, custHi) + " customers against " + be + " needed. The first month decides it.";
+  } else { v.hidden = true; }
+
+  last = { trade: TRADES[sel.value][0], area: $("area").value.trim(), daily: daily, days: days, spend: Math.round(spend), other: other,
+    value: value, close: close || null, cpc: [cl, ch], cvr: [vl, vh], clicks: [r2(clicksLo), r2(clicksHi)],
+    enquiries: [Math.round(enqLo * 10) / 10, Math.round(enqHi * 10) / 10], customers: close > 0 ? [Math.round(custLo * 10) / 10, Math.round(custHi * 10) / 10] : null,
+    breakEven: isFinite(be) ? be : null };
+}
+
+// ----- optional contact capture, after the estimate -----
+$("lead").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = e.target, status = $("lead-status");
+  var name = f.name.value.trim(), biz = f.business.value.trim(), contact = f.contact.value.trim();
+  if (!name || !biz || !contact) { status.textContent = "Fill in your name, business and an email or WhatsApp number."; return; }
+  if (!f.consent.checked) { status.textContent = "Tick the consent box so William may contact you."; f.consent.focus(); return; }
+  if (!last) { status.textContent = "Fill in a daily budget first so there is an estimate to send."; return; }
+  var L = last;
+  var body = [
+    "What would ads cost me: estimate",
+    "Name: " + name, "Business: " + biz, "Contact: " + contact,
+    "Trade: " + L.trade + (L.area ? ", " + L.area : ""), "",
+    "Daily budget: " + rand(L.daily) + " (" + L.days + " days)",
+    "Monthly spend: " + rand(L.spend) + (L.other ? " plus " + rand(L.other) + " other costs" : ""),
+    "Cost per click used: R" + L.cpc[0] + " to R" + L.cpc[1],
+    "Clicks: " + L.clicks[0] + " to " + L.clicks[1],
+    "Enquiries (" + L.cvr[0] + " to " + L.cvr[1] + " per 100 clicks): " + L.enquiries[0] + " to " + L.enquiries[1],
+    "Customer value: " + (L.value > 0 ? rand(L.value) : "not given"),
+    "Close rate: " + (L.close ? L.close + " in 10" : "not given"),
+    "Customers: " + (L.customers ? L.customers[0] + " to " + L.customers[1] : "not worked out"),
+    "Break-even customers: " + (L.breakEven || "not worked out"), "",
+    "These are estimates, not a promise.",
+    "Consent: agreed to be contacted about ads for my business (POPIA). I can ask for deletion at any time."
+  ].join("\n");
+  var payload = Object.assign({ tool: "ad-cost", name: name, business: biz, contact: contact, consent: true, at: new Date().toISOString() }, L);
+  if (LEAD_ENDPOINT.indexOf("{{") === -1) {
+    fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(function () {});
+  }
+  window.location.href = "mailto:" + LEAD_EMAIL + "?subject=" + encodeURIComponent("Ad cost estimate: " + biz) + "&body=" + encodeURIComponent(body);
+  status.textContent = "Your email app should open with everything filled in. Press send there and William will get it.";
+});
+
+applyTrade();
+</script>
+</body>
+</html>

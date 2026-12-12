@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order directly: William McIlleron</title>
+<meta name="description" content="Four fixed-price jobs that help customers find your business. Order online, pay by EFT or PayShap against an invoice.">
+<link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(fonts/manrope-var.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --ground: #F2F2F0; --panel: #E8E8E4; --ink: #2B2B2B; --dim: #5E5E5A; --rule: #D4D4CE;
+  --wine: #722336; --on-wine: #FFFFFF; --wine-soft: #F3E6E9;
+  --serif: "Instrument Serif", Georgia, serif; --sans: "Manrope", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--sans); overflow-x: hidden; }
+img { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.lab { font: 600 11.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 10px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+/* top */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0 0; }
+.top a { text-decoration: none; }
+.mark { font: 400 22px/1 var(--serif); }
+
+/* hero */
+.hero { padding: 40px 0 0; }
+h1 { margin: 12px 0 0; font: 400 clamp(54px, 14vw, 150px)/.92 var(--serif); letter-spacing: -.035em; }
+h1 em { color: var(--wine); padding-right: .08em; }
+.lede { margin: 20px 0 0; max-width: 40ch; font-size: 18px; color: var(--dim); }
+.cta { display: inline-flex; align-items: center; gap: 12px; margin: 28px 0 0; padding: 8px 8px 8px 22px; border-radius: 99px; background: var(--wine); color: var(--on-wine); text-decoration: none; font-weight: 600; min-height: 52px; border: 0; font-size: 16px; cursor: pointer; font-family: var(--sans); }
+.cta .arr { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--on-wine); color: var(--wine); }
+.cta:hover { background: #5d1c2c; }
+.proofimg { position: relative; margin: 40px 0 0; border-radius: 28px; overflow: hidden; background: var(--panel); max-width: 420px; }
+.proofimg img { aspect-ratio: 10 / 9; height: auto !important; }
+.proofimg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; animation: settle 1.4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+.proofimg figcaption { padding: 14px 18px; background: #2B2B2B; color: #fff; font-size: 14px; line-height: 1.4; }
+.proofimg figcaption .lab { display: block; color: #dcdcd6; margin-bottom: 2px; }
+
+/* sections */
+section.block { padding: 72px 0 0; }
+.block-h { display: flex; gap: 14px; align-items: baseline; margin: 0 0 8px; }
+.block-h .n { font: 400 15px var(--sans); color: var(--dim); }
+h2 { margin: 0; font: 400 clamp(36px, 8vw, 64px)/1 var(--serif); letter-spacing: -.02em; }
+.sect-lede { margin: 12px 0 28px; max-width: 52ch; color: var(--dim); }
+
+/* packages */
+.packs { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.pack { padding: 26px 22px; border-radius: 28px; background: var(--panel); display: flex; flex-direction: column; }
+.pack-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.pack-n { font: 600 12px var(--sans); letter-spacing: .14em; color: var(--dim); }
+.pack h3 { margin: 10px 0 0; font: 400 clamp(32px, 7vw, 42px)/1.02 var(--serif); letter-spacing: -.015em; }
+.for { margin: 10px 0 0; font-weight: 600; max-width: 48ch; }
+.change { margin: 16px 0 0; font: 400 22px/1.25 var(--serif); max-width: 36ch; }
+.pack dl { margin: 18px 0 0; display: grid; gap: 14px; }
+.pack dt { font: 600 11.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.pack dd { margin: 4px 0 0; max-width: 56ch; }
+.pack dd ul { margin: 0; padding-left: 18px; }
+.pack dd li { margin: 2px 0; }
+.price-row { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; }
+.price { margin: 0; font: 400 44px/1 var(--serif); letter-spacing: -.02em; }
+.price small { display: block; font: 500 14px/1.4 var(--sans); letter-spacing: 0; color: var(--dim); margin-top: 6px; max-width: 30ch; }
+.order { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 99px; background: var(--ink); color: #fff; font: 600 16px var(--sans); text-decoration: none; border: 0; cursor: pointer; }
+.order:hover { background: var(--wine); }
+.note { margin: 12px 0 0; font-size: 14px; color: var(--dim); max-width: 56ch; }
+
+/* order form */
+.form-panel { border-radius: 28px; background: #fff; padding: 26px 20px; max-width: 760px; }
+form { display: grid; gap: 18px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
+legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.choice { position: relative; display: block; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choice span { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--panel); transition: background-color .15s; }
+.choice span b { font-weight: 600; }
+.choice input:checked + span { background: var(--wine); color: var(--on-wine); }
+.choice input:focus-visible + span { outline: 3px solid var(--wine); outline-offset: 3px; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; }
+.field .hint { font-size: 14px; color: var(--dim); margin: 0; }
+input[type=text], input[type=email], input[type=tel], input[type=url], textarea, select { width: 100%; font: inherit; color: var(--ink); min-height: 48px; padding: 11px 14px; border-radius: 12px; border: 1px solid #8f8f89; background: var(--ground); }
+textarea { min-height: 96px; resize: vertical; }
+.two { display: grid; gap: 18px; }
+.err { color: #8a1c1c; font-size: 14px; font-weight: 600; margin: 0; }
+.err:empty { display: none; }
+.extra[hidden] { display: none; }
+.fineprint { font-size: 14px; color: var(--dim); margin: 0; }
+.thanks { max-width: 760px; }
+.thanks[hidden] { display: none; }
+.thanks h3 { margin: 0; font: 400 clamp(34px, 7vw, 52px)/1.02 var(--serif); letter-spacing: -.02em; }
+.thanks p { max-width: 52ch; }
+.send { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
+.ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 99px; background: transparent; color: var(--ink); border: 1px solid #8f8f89; font: 600 16px var(--sans); text-decoration: none; cursor: pointer; }
+.summary { margin: 22px 0 0; padding: 16px 18px; border-radius: 18px; background: var(--panel); white-space: pre-wrap; font: 400 14px/1.5 var(--sans); overflow-wrap: anywhere; }
+ol.next { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: s; }
+ol.next li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--rule); max-width: 62ch; }
+ol.next li::before { content: counter(s, decimal-leading-zero); color: var(--dim); font-size: 15px; padding-top: 1px; }
+
+/* proof + faq */
+.quote blockquote { margin: 0; }
+.quote { margin: 0; padding: 28px 22px; border-radius: 28px; background: var(--wine); color: var(--on-wine); }
+.quote p { margin: 0; font: 400 clamp(24px, 5vw, 34px)/1.18 var(--serif); letter-spacing: -.01em; max-width: 34ch; }
+.quote figcaption { margin-top: 16px; font-size: 14px; color: #f1dfe3; }
+.faq { margin: 28px 0 0; }
+.faq details { border-top: 1px solid var(--rule); }
+.faq details:last-child { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 64px; padding: 14px 0; font: 400 clamp(22px, 5vw, 28px)/1.15 var(--serif); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 400 28px/1 var(--sans); color: var(--wine); flex: none; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq .a { padding: 0 0 22px; max-width: 60ch; color: var(--ink); }
+.faq .a p { margin: 0 0 10px; }
+
+footer { padding: 96px 0 64px; }
+.sig { font: 400 34px/1.1 var(--serif); margin: 0; }
+.contact { margin: 10px 0 0; color: var(--dim); }
+.contact a { color: var(--ink); }
+
+@media (min-width: 720px) {
+  .two { grid-template-columns: 1fr 1fr; }
+  .form-panel { padding: 36px; }
+}
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: end; padding-top: 72px; }
+  .proofimg { margin: 0; justify-self: end; width: 100%; }
+  section.block { padding-top: 120px; }
+  .packs { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .pack { padding: 34px 32px; }
+  .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .faq { margin-top: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#packages">Skip to the packages</a>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="https://williammcilleron.com">William McIlleron</a>
+    <span class="lab">Johannesburg</span>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div>
+        <p class="lab">Order directly · no sales call</p>
+        <h1>Get found. <em>Skip</em> the call.</h1>
+        <p class="lede">Four fixed-price jobs that make it easier for customers to find you and get hold of you. Pick one, send the order, and I reply with an invoice within 1 working day.</p>
+        <a class="cta" href="#packages">See the four jobs <span class="arr" aria-hidden="true">&darr;</span></a>
+      </div>
+      <figure class="proofimg">
+        <img src="img/kohi.webp" width="600" height="1200" alt="The Kōhī by Ifuku website on a phone: two customers at the café counter under the headline 'Good coffee, and a room built for listening.'" fetchpriority="high">
+        <figcaption><span class="lab">Real work · Kōhī by Ifuku</span>Rebuilt in 2026. On a phone it now loads in 1.1 seconds, down from 5.9.</figcaption>
+      </figure>
+    </div>
+
+    <section class="block" id="packages" aria-labelledby="packages-h">
+      <div class="block-h"><span class="n">01</span><h2 id="packages-h">Four jobs, fixed prices</h2></div>
+      <p class="sect-lede">Each one is a set piece of work with a set price, so nothing needs a call to scope. Ad money, where there is any, is paid by you to Meta or Google directly.</p>
+
+      <ol class="packs">
+        <!-- Row 12, DECEMBER-PACK section 5. Wording from tools/personalised/lib/prices.json -->
+        <li class="pack" id="p-google">
+          <div class="pack-top"><span class="pack-n">01 / 04</span><span class="lab">Once-off</span></div>
+          <h3>Google profile rebuild</h3>
+          <p class="for">For businesses whose Google listing has old hours, few photos or no way to book.</p>
+          <p class="change">People who find you on Google Maps see the right hours, your best work and a way to book, instead of guessing and calling the next listing.</p>
+          <dl>
+            <div><dt>What you get</dt><dd><ul>
+              <li>Your hours, categories and contact details corrected</li>
+              <li>Your best photos and a clear description added</li>
+              <li>Your booking or order link added</li>
+            </ul></dd></div>
+            <div><dt>What I need from you</dt><dd>Add me as a Manager on your Google Business Profile. You stay the owner and can remove me any time.</dd></div>
+            <div><dt>Turnaround</dt><dd>Done within 5 working days of getting access.</dd></div>
+          </dl>
+          <div class="price-row">
+            <p class="price">R950<small>Half up front, half on delivery.</small></p>
+            <a class="order" href="#order" data-pkg="google">Order this</a>
+          </div>
+          <p class="note">Free if you also take monthly review replies (R1,200 a month). Replying to reviews is not part of this job.</p>
+        </li>
+
+        <!-- DECEMBER-PACK section 5 row 18 (William, 12 Dec 2026). -->
+        <li class="pack" id="p-january">
+          <div class="pack-top"><span class="pack-n">02 / 04</span><span class="lab">Once-off · January</span></div>
+          <h3>January campaign</h3>
+          <p class="for">For businesses that get busy in January: gyms and fitness studios first, and tutors, schools and kids' activities, anyone people plan for at the start of the year.</p>
+          <p class="change">People planning their January see your business in their feed or their search before they have heard of the place down the road.</p>
+          <dl>
+            <div><dt>What you get</dt><dd><ul>
+              <li>One ad campaign on Facebook and Instagram, or on Google: we pick the one that suits you</li>
+              <li>3 ads made from your own photos (more are R750 each)</li>
+              <li>Tracking on your site, so you can see which ad brought in a customer</li>
+              <li>The ads run and adjusted every week until 31 January</li>
+            </ul></dd></div>
+            <div><dt>What I need from you</dt><dd>Your photos, and you add me to your ad account (a partner in Meta Business Suite, or a user on Google Ads). No passwords shared, and you can remove me any time.</dd></div>
+            <div><dt>Turnaround</dt><dd>Ads live within 3 working days of getting your photos and access.</dd></div>
+          </dl>
+          <div class="price-row">
+            <p class="price">R3,500<small>Or R2,000 if you keep the ads running from February (R3,500 a month). Paid in full up front.</small></p>
+            <a class="order" href="#order" data-pkg="january">Order this</a>
+          </div>
+          <p class="note">The money spent on the ads is paid by you to Meta or Google directly. I suggest an amount first and nothing is spent until you agree it.</p>
+        </li>
+
+        <!-- Row 5, DECEMBER-PACK section 5. Wording from prices.json -->
+        <li class="pack" id="p-booking">
+          <div class="pack-top"><span class="pack-n">03 / 04</span><span class="lab">Once-off</span></div>
+          <h3>Online booking, wired in</h3>
+          <p class="for">For businesses that take every booking or enquiry by phone or WhatsApp, one at a time.</p>
+          <p class="change">Customers can book at 9pm when you are closed, without phoning, and the booking is waiting for you in the morning.</p>
+          <dl>
+            <div><dt>What you get</dt><dd><ul>
+              <li>A booking or enquiry tool you choose set up (an existing tool, nothing built from scratch)</li>
+              <li>It connected to your site and your Google profile</li>
+              <li>It tested end to end on a phone</li>
+            </ul></dd></div>
+            <div><dt>What I need from you</dt><dd>Which tool you want, or I suggest one, and a way for me to make changes on your website.</dd></div>
+            <div><dt>Turnaround</dt><dd>Done within 5 working days of getting access.</dd></div>
+          </dl>
+          <div class="price-row">
+            <p class="price">R1,500<small>R750 if you also take any monthly service. Half up front, half on delivery.</small></p>
+            <a class="order" href="#order" data-pkg="booking">Order this</a>
+          </div>
+          <p class="note">Any fee the booking tool itself charges is paid by you to that tool.</p>
+        </li>
+
+        <!-- Row 7, DECEMBER-PACK section 5: R1,800 to R3,500, quoted per site. PROPOSED: the "what you get" list, "what I need" and both turnaround lines (row 7 sets none). -->
+        <li class="pack" id="p-speed">
+          <div class="pack-top"><span class="pack-n">04 / 04</span><span class="lab">Once-off · quoted per site</span></div>
+          <h3>Mobile and speed repair</h3>
+          <p class="for">For businesses that already have a website that is slow, or breaks, on a phone.</p>
+          <p class="change">People on a phone see your page and your number before they give up and go back to Google.</p>
+          <dl>
+            <div><dt>What you get</dt><dd><ul>
+              <li>Your site checked on a phone and on a slow connection</li>
+              <li>The slow images, broken layouts and hard-to-tap buttons fixed</li>
+              <li>Load times before and after, so you can see what changed</li>
+            </ul></dd></div>
+            <div><dt>What I need from you</dt><dd>Your website address now, and access to the site or its hosting once you say yes.</dd></div>
+            <div><dt>Turnaround</dt><dd>A fixed quote within 1 working day of your order. Done within 5 working days of the deposit.</dd></div>
+          </dl>
+          <div class="price-row">
+            <p class="price">From R1,800<small>R1,800 to R3,500, fixed after I look at your site. Half up front, half on delivery.</small></p>
+            <a class="order" href="#order" data-pkg="speed">Get my quote</a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" id="order" aria-labelledby="order-h">
+      <div class="block-h"><span class="n">02</span><h2 id="order-h">Order</h2></div>
+      <p class="sect-lede">Takes about two minutes. Nothing is charged here: your order goes to me by email or WhatsApp, and I reply with an invoice.</p>
+
+      <div class="form-panel" id="form-panel">
+        <form id="order-form" novalidate>
+          <fieldset>
+            <legend>Which job?</legend>
+            <label class="choice"><input type="radio" name="pkg" value="google" required><span>Google profile rebuild <b>R950</b></span></label>
+            <label class="choice"><input type="radio" name="pkg" value="january"><span>January campaign <b>R3,500 or R2,000</b></span></label>
+            <label class="choice"><input type="radio" name="pkg" value="booking"><span>Online booking, wired in <b>R1,500 or R750</b></span></label>
+            <label class="choice"><input type="radio" name="pkg" value="speed"><span>Mobile and speed repair <b>from R1,800</b></span></label>
+          </fieldset>
+          <p class="err" id="err-pkg" role="alert"></p>
+
+          <div class="field extra" id="x-january" hidden>
+            <label for="f-feb">Will you keep the ads running from February?</label>
+            <select id="f-feb" name="feb">
+              <option value="no">Not sure yet, or no: R3,500</option>
+              <option value="yes">Yes, ads managed from 1 February at R3,500 a month: R2,000 now</option>
+            </select>
+          </div>
+          <div class="field extra" id="x-booking" hidden>
+            <label for="f-tool">Booking tool you use or want (optional)</label>
+            <input type="text" id="f-tool" name="tool" placeholder="Not sure? Leave it blank and I suggest one">
+          </div>
+
+          <div class="two">
+            <div class="field"><label for="f-name">Your name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-biz">Business name</label><input type="text" id="f-biz" name="biz" autocomplete="organization" required></div>
+            <div class="field"><label for="f-phone">Phone or WhatsApp</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
+            <div class="field"><label for="f-email">Email (for the invoice)</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
+          </div>
+          <div class="field">
+            <label for="f-url" id="l-url">Website address (optional)</label>
+            <input type="url" id="f-url" name="url" inputmode="url" placeholder="yourbusiness.co.za">
+            <p class="hint" id="h-url">Needed for the speed repair, so I can quote it.</p>
+          </div>
+          <div class="field">
+            <label for="f-gbp">Google Maps link or the town you are in (optional)</label>
+            <input type="text" id="f-gbp" name="gbp">
+          </div>
+          <div class="field">
+            <label for="f-notes">Anything I should know (optional)</label>
+            <textarea id="f-notes" name="notes"></textarea>
+          </div>
+          <p class="err" id="err-form" role="alert"></p>
+          <p class="fineprint">Payment is by EFT or PayShap against an invoice. Because I am under 18, a parent co-signs our agreement.</p>
+          <div><button class="cta" type="submit">Review my order <span class="arr" aria-hidden="true">&rarr;</span></button></div>
+        </form>
+        <noscript><p>This form needs JavaScript. Email your order to <a href="mailto:william@williammcilleron.com?subject=Order">william@williammcilleron.com</a> with the job, your business name and a phone number.</p></noscript>
+      </div>
+
+      <div class="thanks" id="thanks" hidden tabindex="-1">
+        <p class="lab">Order ready</p>
+        <h3>Thanks. One tap to send it.</h3>
+        <p>Your order is written out below. Send it by email or WhatsApp, whichever you use more. Once it reaches me I reply with an invoice within 1 working day<span id="t-speed"></span>.</p>
+        <div class="send">
+          <a class="cta" id="send-mail" href="#">Send by email <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="ghost" id="send-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button class="ghost" type="button" id="copy">Copy the order</button>
+        </div>
+        <pre class="summary" id="summary"></pre>
+        <ol class="next">
+          <li>I check the details and send a Zoho invoice to your email, within 1 working day.</li>
+          <li>You pay by EFT or PayShap within 7 days: half up front on once-off jobs, or in full for the January campaign.</li>
+          <li>You give me the access listed for your job, and the turnaround starts from there.</li>
+          <li>I send you the finished work. On half-and-half jobs, the second half is due on delivery.</li>
+        </ol>
+        <p><button class="ghost" type="button" id="edit">Change something</button></p>
+      </div>
+    </section>
+
+    <section class="block" id="faq" aria-labelledby="faq-h">
+      <div class="block-h"><span class="n">03</span><h2 id="faq-h">Fair questions</h2></div>
+      <div class="proof-grid">
+        <figure class="quote">
+          <blockquote><p>"You've been professional, helpful, and patient throughout the process, and I really appreciate the effort you put into understanding my business and creating a website that represents MVS Global Pools professionally."</p></blockquote>
+          <figcaption>Madodana Vodloza, Founder, MVS Global Pools</figcaption>
+        </figure>
+        <div class="faq">
+          <details>
+            <summary>Who is William?</summary>
+            <div class="a">
+              <p>I'm William McIlleron, a Grade 11 student in Johannesburg. I build websites and run ads for South African businesses, and I'm on school holiday until 13 January, so the work gets my full days.</p>
+              <p>My first paying client is MVS Global Pools in Greenstone, a pool company that had no website until August 2026 and now pays me monthly to look after it. My work is at <a href="https://williammcilleron.com">williammcilleron.com</a>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How does payment work?</summary>
+            <div class="a">
+              <p>You get an invoice from Zoho Invoice and pay by EFT or PayShap within 7 days. There is no card payment on this page.</p>
+              <p>Once-off jobs are half up front and half on delivery. The January campaign is paid in full up front, because the ads start running straight away. Because I am under 18, a parent co-signs our agreement.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What if I'm not happy?</summary>
+            <div class="a">
+              <p>Your invoice lists exactly what the job includes. If what I deliver doesn't match that list, tell me and I fix it. On half-and-half jobs you see the finished work before the second half is due.</p>
+              <p>What I won't do is promise a number of new customers. I can make you easier to find and easier to book, but nobody can honestly promise how many people will call.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Do I need a call first?</summary>
+            <div class="a"><p>No, that is the point of this page. If you would rather talk it through, you can book a call at <a href="https://williammcilleron.com/book/">williammcilleron.com/book</a>.</p></div>
+          </details>
+          <details>
+            <summary>Who owns everything afterwards?</summary>
+            <div class="a"><p>You do. Your Google profile, ad account and website stay in your name, and you can remove my access any time.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="sig">William McIlleron</p>
+    <p class="contact"><a href="mailto:william@williammcilleron.com">william@williammcilleron.com</a> · <a href="https://www.instagram.com/will.builds.things/">@will.builds.things</a> · <a href="https://williammcilleron.com/book/">Book a call</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var EMAIL = "william@williammcilleron.com";
+  var WA = "27723555350"; // from tools/personalised/config.json
+  var PKG = {
+    google:  { name: "Google profile rebuild", price: function () { return "R950 (half up front, half on delivery)"; } },
+    january: { name: "January campaign", price: function (f) { return f.feb.value === "yes" ? "R2,000 (ads continue from 1 February at R3,500 a month), paid in full up front" : "R3,500 on its own, paid in full up front"; } },
+    booking: { name: "Online booking, wired in", price: function () { return "R1,500, or R750 with a monthly service (half up front, half on delivery)"; } },
+    speed:   { name: "Mobile and speed repair", price: function () { return "From R1,800, quoted per site (R1,800 to R3,500)"; } }
+  };
+  var form = document.getElementById("order-form");
+  var panel = document.getElementById("form-panel");
+  var thanks = document.getElementById("thanks");
+  var url = document.getElementById("f-url");
+
+  function pick(v) {
+    var r = form.querySelector('input[name=pkg][value="' + v + '"]');
+    if (r) { r.checked = true; sync(); }
+  }
+  function sync() {
+    var v = (form.querySelector("input[name=pkg]:checked") || {}).value;
+    document.getElementById("x-january").hidden = v !== "january";
+    document.getElementById("x-booking").hidden = v !== "booking";
+    var need = v === "speed";
+    url.required = need;
+    document.getElementById("l-url").textContent = need ? "Website address (needed for the quote)" : "Website address (optional)";
+    document.getElementById("h-url").hidden = need;
+  }
+  form.addEventListener("change", function (e) { if (e.target.name === "pkg") sync(); });
+  document.querySelectorAll("[data-pkg]").forEach(function (a) {
+    a.addEventListener("click", function () { pick(a.getAttribute("data-pkg")); showForm(); });
+  });
+
+  function showForm() { thanks.hidden = true; panel.hidden = false; }
+  document.getElementById("edit").addEventListener("click", function () { showForm(); document.getElementById("f-name").focus(); });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var v = (form.querySelector("input[name=pkg]:checked") || {}).value;
+    document.getElementById("err-pkg").textContent = v ? "" : "Pick one of the four jobs.";
+    var missing = [];
+    [["name", "your name"], ["biz", "business name"], ["phone", "phone or WhatsApp"], ["email", "email"]].forEach(function (p) {
+      if (!f[p[0]].value.trim()) missing.push(p[1]);
+    });
+    if (f.email.value.trim() && !/^\S+@\S+\.\S+$/.test(f.email.value.trim())) missing.push("a valid email");
+    if (v === "speed" && !f.url.value.trim()) missing.push("your website address");
+    document.getElementById("err-form").textContent = missing.length ? "Still needed: " + missing.join(", ") + "." : "";
+    if (!v || missing.length) {
+      var first = !v ? form.querySelector("input[name=pkg]") : form.querySelector(":invalid, input[value='']");
+      (first || f.name).focus();
+      return;
+    }
+    var p = PKG[v];
+    var lines = [
+      "Order: " + p.name,
+      "Price: " + p.price(f),
+      "",
+      "Name: " + f.name.value.trim(),
+      "Business: " + f.biz.value.trim(),
+      "Phone/WhatsApp: " + f.phone.value.trim(),
+      "Email: " + f.email.value.trim()
+    ];
+    if (f.url.value.trim()) lines.push("Website: " + f.url.value.trim());
+    if (f.gbp.value.trim()) lines.push("Google link or town: " + f.gbp.value.trim());
+    if (v === "booking" && f.tool.value.trim()) lines.push("Booking tool: " + f.tool.value.trim());
+    if (f.notes.value.trim()) lines.push("Notes: " + f.notes.value.trim());
+    var body = lines.join("\n");
+    var subject = "Order: " + p.name + " for " + f.biz.value.trim();
+    document.getElementById("summary").textContent = body;
+    document.getElementById("send-mail").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    document.getElementById("send-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi William, I'd like to order.\n\n" + body);
+    document.getElementById("t-speed").textContent = v === "speed" ? ", with a fixed quote for your site first" : "";
+    panel.hidden = true;
+    thanks.hidden = false;
+    thanks.focus();
+  });
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var b = this, t = document.getElementById("summary").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = "Copied"; }, function () {});
+  });
+  if (location.hash.indexOf("#order-") === 0) pick(location.hash.slice(7));
+  sync();
+})();
+</script>
+</body>
+</html>
