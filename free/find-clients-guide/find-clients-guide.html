@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> · William McIlleron</title>
+<style>
+@font-face { font-family: 'Newsreader'; src: url(../assets/newsreader-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Newsreader'; src: url(../assets/newsreader-500.woff2) format('woff2'); font-weight: 500 700; }
+@font-face { font-family: 'Newsreader'; src: url(../assets/newsreader-italic-400.woff2) format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Plex Mono'; src: url(../assets/ibm-plex-mono-500.woff2) format('woff2'); font-weight: 400 700; }
+:root { --paper: #f4f1ea; --ink: #15140f; --dim: #5d594f; --rust: #b23c17; --line: #d9d3c6; }
+@page { size: A4; margin: 16mm 16mm 18mm; }
+@page wide { size: A4 landscape; margin: 12mm 14mm 14mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #8a857a; color: var(--ink); font: 400 11pt/1.5 'Newsreader', Georgia, serif; }
+section { background: var(--paper); }
+@media screen {
+  body { padding: 24px 0; }
+  section { width: 210mm; min-height: 297mm; margin: 0 auto 24px; padding: 16mm; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+  section.wide { width: 297mm; min-height: 210mm; }
+}
+@media print {
+  /* White paper in print: Chromium leaves the page margins unpainted, and white saves a home printer's ink. */
+  body, section { background: #fff; }
+  section { break-after: page; }
+  section:last-child { break-after: auto; }
+  section.wide { page: wide; }
+}
+.cover { display: flex; flex-direction: column; min-height: 261mm; }
+@media screen { .cover { min-height: 297mm; } }
+.cover .top { display: flex; justify-content: space-between; align-items: center; font: 500 9pt 'Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--rust); }
+.cover .top img { width: 13mm; height: 13mm; }
+.cover h1 { font-size: 54pt; line-height: 1.0; letter-spacing: -.02em; font-weight: 500; margin: auto 0 0; max-width: 12ch; }
+.cover h1 em { font-style: italic; font-weight: 400; color: var(--rust); }
+.cover .sub { font-size: 16pt; line-height: 1.4; color: var(--dim); margin: 8mm 0 0; max-width: 34ch; }
+.cover .foot { margin-top: 18mm; padding-top: 5mm; border-top: 1.5px solid var(--line); display: flex; justify-content: space-between; font: 500 9pt 'Plex Mono', monospace; letter-spacing: .06em; color: var(--dim); }
+h2 { font-size: 20pt; line-height: 1.15; font-weight: 500; letter-spacing: -.01em; margin: 0 0 4mm; padding-top: 2mm; break-after: avoid; }
+h2:not(:first-child) { margin-top: 9mm; }
+h3 { font: 500 9pt 'Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--rust); margin: 6mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin: 0 0 1.5mm; }
+strong { font-weight: 500; color: var(--ink); background: linear-gradient(transparent 62%, rgba(178,60,23,.14) 62%); }
+em { font-style: italic; }
+code { font: 9pt 'Plex Mono', monospace; background: #ebe6db; padding: 0 1mm; }
+blockquote { margin: 4mm 0; padding: 4mm 5mm; border: 1.5px solid var(--ink); font-size: 11.5pt; break-inside: avoid; }
+blockquote strong { background: none; color: var(--rust); }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; line-height: 1.35; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { text-align: left; font: 500 7.5pt 'Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--rust); border-bottom: 1.5px solid var(--ink); padding: 1.5mm 2mm; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--line); padding: 1.8mm 2mm; vertical-align: top; }
+td:first-child { white-space: nowrap; }
+.wide table { font-size: 9pt; }
+.wide td { height: 6.1mm; padding: 1mm 2mm; border: 1px solid var(--line); }
+.wide th { border: 1px solid var(--line); border-bottom: 1.5px solid var(--ink); }
+.wide tr.sum td { background: #ebe6db; }
+.wide.log td { height: 8.6mm; }
+.wide h2 { font-size: 15pt; margin-bottom: 2mm; }
+.wide p { font-size: 10pt; margin-bottom: 2mm; }
+ul.check { list-style: none; padding-left: 0; }
+ul.check li::before { content: ""; display: inline-block; width: 3.4mm; height: 3.4mm; border: 1.2px solid var(--ink); margin-right: 3mm; vertical-align: -0.4mm; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="top"><span></span><img src="../assets/w-logo.svg" alt=""></div>
+  <h1> <em></em></h1>
+  <p class="sub"></p>
+  <div class="foot"><span></span><span></span></div>
+</section>
+<section>
+<p>--- title: Find 100 Businesses Worth Calling kicker: Free resource 03 subtitle: How to build a list of 100 local businesses worth calling in one afternoon with free tools: Google Maps, the Meta Ad Library, the Google Ads Transparency Center and a simple score. byline: William McIlleron · @will.builds.things edition: Version 1, December 2026 ---</p>
+<h2>The lesson that cost me a month</h2>
+<p>I'm William, 17, Grade 11, selling websites and Google and Meta ads to local businesses. This December I'm doing R0 to R30,000 in 40 days in public.</p>
+<p>My first lists were big and mostly useless. I had hundreds of businesses on them and about 181 cold messages went out with 0 positive replies. When I looked at why, the list was mostly owners with no marketing budget, and I was pitching them in December, the month a lot of them care least. That's not a script problem. It's a list problem, and you fix it before you dial.</p>
+<p>So this guide is about one question: <strong>can this business pay, does it want more customers, and will the owner actually pick up?</strong> I call it <strong>Means + Need + Access</strong>. A business needs all three or it's a wasted dial.</p>
+<p>Real things I learned the hard way, anonymised:</p>
+<ul><li>A panel beater told me they get their work from insurance contracts, so they don't run ads at all. A whole trade can have no use for what you sell. Check one before you call twenty.</li><li>A lot of businesses already run ads or have someone. For those, don't pitch "you need ads", offer "three things I'd change".</li><li>Timing matters. For January, I built a list of trades whose year is made in the first weeks: schools and tutoring, kids' activities, gyms.</li></ul>
+<h2>What you need</h2>
+<ul><li>A laptop or phone and an afternoon (about 3 hours for 100 rows once you get quick, longer the first time).</li><li>A blank Google Sheet. Import <code>lead-list-template.csv</code> (same steps as the tracker: File, Import, Upload).</li><li>These free tools, nothing paid:</li><li><strong>Google Maps</strong> (maps.google.com)</li><li><strong>Meta Ad Library</strong> (facebook.com/ads/library): every ad running on Facebook and Instagram, public, no login needed to search</li><li><strong>Google Ads Transparency Center</strong> (adstransparency.google.com): every Google ad an advertiser runs, searchable by business name or website</li></ul>
+</section>
+<section>
+<h2>Step 1. Pick 3 trades and 3 areas (10 minutes)</h2>
+<p>Pick trades where <strong>one customer is worth a lot</strong>. If one job is worth R2,000 or more, the owner can afford to pay you to bring in a few more. Examples: pool builders and pool services, kitchens and cabinets, renovations, wedding and function venues, dentists, physios, vets, driving schools, tutoring centres, gyms.</p>
+<p>Then pick 3 areas near you. 3 trades x 3 areas = 9 searches. About 11 good results from each gets you to 100.</p>
+<p><strong>Ask question zero for each trade:</strong> do these businesses normally spend money on marketing, and is it someone's job to decide? If the honest answer is no (like the panel beaters above), pick another trade.</p>
+<h2>Step 2. Google Maps, one search at a time (about 2 hours)</h2>
+<p>Search "[trade] [area]", for example "pool builder Pretoria East". For each result, open the listing and copy into your sheet:</p>
+<table><thead><tr><th>Column</th><th>Where you find it</th><th></th></tr></thead><tbody><tr><td>Trade, area</td><td>Your search</td><td></td></tr><tr><td>Business name</td><td>The listing (keep your sheet private, see the rules at the end)</td><td></td></tr><tr><td>Rating, review count</td><td>Under the name</td><td></td></tr><tr><td>Website</td><td>The website button. Write "none" if there isn't one, or "social" if it's only a Facebook or Instagram page</td><td></td></tr><tr><td>Phone</td><td>The listing. Business numbers only</td><td></td></tr><tr><td>Email or WhatsApp shown?</td><td>The website's contact page, or a WhatsApp button</td><td></td></tr><tr><td>Branches</td><td>Is the same business listed in more than one area?</td><td></td></tr></tbody></table>
+<p><strong>Skip straight away:</strong> chains and franchises (head office does their marketing), anything permanently closed, anything under 10 reviews (too small to pay, usually), and anyone on your do-not-call list.</p>
+<p>Do it by hand. Don't use a scraping tool on Google Maps, it's against Google's terms, and copying by hand makes you actually look at each business, which is half the value.</p>
+<h2>Step 3. Check their ads (about 1 minute each)</h2>
+<ol><li><strong>Meta Ad Library:</strong> set the country to South Africa (or yours), category <strong>All ads</strong>, and type the business name. Write the number of active ads, or 0.</li><li><strong>Google Ads Transparency Center:</strong> search the website address or business name, set the region. Write the number of ads, or 0.</li></ol>
+<p>What the number tells you:</p>
+<ul><li><strong>0 ads, strong reviews:</strong> people like them and nobody's bringing new customers to them. Best lead.</li><li><strong>A few ads (1 to 9):</strong> they believe in ads and probably run them themselves. Room to help.</li><li><strong>Lots of ads (10+ on Meta or 20+ on Google):</strong> they likely have an agency already. Low priority.</li></ul>
+<h2>Step 4. Score it: Means + Need + Access (out of 9)</h2>
+<p>This is a simpler version of the score I use (mine goes to 14 and uses a few more signals). It's a first guess, not a measurement. Change the points when your own calls show you something different.</p>
+<table><thead><tr><th>Part</th><th>Question</th><th>Points</th><th></th></tr></thead><tbody><tr class="sum"><td><strong>Means</strong> (0 to 3)</td><td>Is one customer worth R2,000 or more?</td><td>+2</td><td></td></tr><tr><td></td><td>300+ reviews, or more than one branch?</td><td>+1</td><td></td></tr><tr class="sum"><td><strong>Need</strong> (0 to 3)</td><td>0 ads seen, and a rating of 4.3+ from 50+ reviews</td><td>+3</td><td></td></tr><tr><td></td><td>A few ads running (small-scale, room to improve)</td><td>+3</td><td></td></tr><tr><td></td><td>Lots of ads (probably has an agency)</td><td>+1</td><td></td></tr><tr><td></td><td>No ads and only a handful of reviews</td><td>+1</td><td></td></tr><tr class="sum"><td><strong>Access</strong> (0 to 3)</td><td>Email or WhatsApp published</td><td>+1</td><td></td></tr><tr><td></td><td>Has its own website (not only a social page)</td><td>+1</td><td></td></tr><tr><td></td><td>Owner-run, not a chain, and the number is a direct line</td><td>+1</td><td></td></tr></tbody></table>
+<p>Need takes the one line that fits best, not all of them.</p>
+<p><strong>The template does the maths.</strong> Fill in columns A to L (type <code>own</code>, <code>social</code> or <code>none</code> for Website, <code>Y</code> or <code>N</code> for the yes/no columns, numbers for ads and branches) and columns M to P score themselves. Need stays blank until both ad counts are in, so you can't score a business you haven't checked. Access assumes owner-run, since you already removed the chains.</p>
+<p><strong>Call 7 to 9 first, then 5 to 6. Below 5, only if you run out.</strong> Sort your sheet by the score column (Data, Sort range, Z to A).</p>
+<h3>A worked example (made up, so no real business is in it)</h3>
+<p>A pool builder in Pretoria East: a pool job is worth well over R2,000 (+2), 120 reviews and one branch (+0). Means = 2. Rating 4.7 from 120 reviews and 0 ads in either library: Need = 3. WhatsApp button on the site (+1), own website (+1), owner-run (+1): Access = 3. <strong>Score 8. Call this one first.</strong></p>
+<p>A tyre shop that's part of a national chain: skip it before you score it, head office runs the marketing.</p>
+<h2>Step 5. Write one fact per business</h2>
+<p>For your top 30, add one line to the <strong>One fact</strong> column: something true and specific you can say on the call. "4.7 from 120 reviews and no ads running." "The book-now button on the site goes nowhere." "Only a Facebook page, no website." This is the line your call is built around (it's step 3 of my Cold-Call Pack, comment CALL on that post for it).</p>
+<p>Check the fact again on the morning you call. Things change.</p>
+</section>
+<section>
+<h2>Rules for your list</h2>
+<ul><li><strong>It's private.</strong> Business contact details are still protected. In South Africa, POPIA (Protection of Personal Information Act 4 of 2013) protects companies' information, not just people's. Don't post your list, share it, or sell it. Delete rows you'll never use.</li><li><strong>Business numbers only.</strong> Published on the listing or the business's own site. Not private cellphones from anywhere else.</li><li><strong>Keep a do-not-call column</strong>, and when someone says stop, mark it that day and never contact them again. People have a legal right to refuse direct marketing in SA (Consumer Protection Act 68 of 2008, section 11).</li><li><strong>Phone first, not cold email.</strong> Unsolicited marketing by email, SMS or automated calls needs prior consent under POPIA section 69 unless they're already a customer. This is general information, not legal advice: check your own case with an adult or a lawyer. Every message you do send needs a clear way to opt out.</li><li><strong>Don't scrape.</strong> Copy by hand, look at each business.</li><li><strong>Don't mention your list publicly by business name.</strong> Not in videos, not in posts. I never name a business I've called.</li></ul>
+<p>This is general information from a student, not legal advice.</p>
+<h2>Your afternoon, as a checklist</h2>
+<ul class="check"><li>3 trades picked, each passes question zero</li><li>3 areas picked</li><li>Template imported to Google Sheets</li><li>9 Maps searches done, about 11 rows each</li><li>Chains and closed businesses removed</li><li>Meta Ad Library checked for every row</li><li>Google Ads Transparency checked for every row</li><li>Scored and sorted</li><li>One fact written for the top 30</li><li>Do-not-call column ready</li></ul>
+<p>Then put the phone next to the laptop and start at the top.</p>
+<p>Made by William McIlleron. Follow the challenge at @will.builds.things.</p>
+</section>
+</body>
+</html>

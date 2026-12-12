@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> · William McIlleron</title>
+<style>
+@font-face { font-family: 'Newsreader'; src: url(../assets/newsreader-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Newsreader'; src: url(../assets/newsreader-500.woff2) format('woff2'); font-weight: 500 700; }
+@font-face { font-family: 'Newsreader'; src: url(../assets/newsreader-italic-400.woff2) format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Plex Mono'; src: url(../assets/ibm-plex-mono-500.woff2) format('woff2'); font-weight: 400 700; }
+:root { --paper: #f4f1ea; --ink: #15140f; --dim: #5d594f; --rust: #b23c17; --line: #d9d3c6; }
+@page { size: A4; margin: 16mm 16mm 18mm; }
+@page wide { size: A4 landscape; margin: 12mm 14mm 14mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #8a857a; color: var(--ink); font: 400 11pt/1.5 'Newsreader', Georgia, serif; }
+section { background: var(--paper); }
+@media screen {
+  body { padding: 24px 0; }
+  section { width: 210mm; min-height: 297mm; margin: 0 auto 24px; padding: 16mm; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+  section.wide { width: 297mm; min-height: 210mm; }
+}
+@media print {
+  /* White paper in print: Chromium leaves the page margins unpainted, and white saves a home printer's ink. */
+  body, section { background: #fff; }
+  section { break-after: page; }
+  section:last-child { break-after: auto; }
+  section.wide { page: wide; }
+}
+.cover { display: flex; flex-direction: column; min-height: 261mm; }
+@media screen { .cover { min-height: 297mm; } }
+.cover .top { display: flex; justify-content: space-between; align-items: center; font: 500 9pt 'Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--rust); }
+.cover .top img { width: 13mm; height: 13mm; }
+.cover h1 { font-size: 54pt; line-height: 1.0; letter-spacing: -.02em; font-weight: 500; margin: auto 0 0; max-width: 12ch; }
+.cover h1 em { font-style: italic; font-weight: 400; color: var(--rust); }
+.cover .sub { font-size: 16pt; line-height: 1.4; color: var(--dim); margin: 8mm 0 0; max-width: 34ch; }
+.cover .foot { margin-top: 18mm; padding-top: 5mm; border-top: 1.5px solid var(--line); display: flex; justify-content: space-between; font: 500 9pt 'Plex Mono', monospace; letter-spacing: .06em; color: var(--dim); }
+h2 { font-size: 20pt; line-height: 1.15; font-weight: 500; letter-spacing: -.01em; margin: 0 0 4mm; padding-top: 2mm; break-after: avoid; }
+h2:not(:first-child) { margin-top: 9mm; }
+h3 { font: 500 9pt 'Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--rust); margin: 6mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin: 0 0 1.5mm; }
+strong { font-weight: 500; color: var(--ink); background: linear-gradient(transparent 62%, rgba(178,60,23,.14) 62%); }
+em { font-style: italic; }
+code { font: 9pt 'Plex Mono', monospace; background: #ebe6db; padding: 0 1mm; }
+blockquote { margin: 4mm 0; padding: 4mm 5mm; border: 1.5px solid var(--ink); font-size: 11.5pt; break-inside: avoid; }
+blockquote strong { background: none; color: var(--rust); }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; line-height: 1.35; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { text-align: left; font: 500 7.5pt 'Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--rust); border-bottom: 1.5px solid var(--ink); padding: 1.5mm 2mm; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--line); padding: 1.8mm 2mm; vertical-align: top; }
+td:first-child { white-space: nowrap; }
+.wide table { font-size: 9pt; }
+.wide td { height: 6.1mm; padding: 1mm 2mm; border: 1px solid var(--line); }
+.wide th { border: 1px solid var(--line); border-bottom: 1.5px solid var(--ink); }
+.wide tr.sum td { background: #ebe6db; }
+.wide.log td { height: 8.6mm; }
+.wide h2 { font-size: 15pt; margin-bottom: 2mm; }
+.wide p { font-size: 10pt; margin-bottom: 2mm; }
+ul.check { list-style: none; padding-left: 0; }
+ul.check li::before { content: ""; display: inline-block; width: 3.4mm; height: 3.4mm; border: 1.2px solid var(--ink); margin-right: 3mm; vertical-align: -0.4mm; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="top"><span></span><img src="../assets/w-logo.svg" alt=""></div>
+  <h1> <em></em></h1>
+  <p class="sub"></p>
+  <div class="foot"><span></span><span></span></div>
+</section>
+<section>
+<p>--- title: The Cold-Call Pack kicker: Free resource 01 subtitle: The exact call structure I use to sell a service to businesses, the lines for the person who answers first, 10 objections with answers, the call-then-message follow-up and a call log you can print. byline: William McIlleron · @will.builds.things edition: Version 1, December 2026 ---</p>
+<h2>Read this first</h2>
+<p>I'm William, I'm 17, in Grade 11 in Johannesburg, and I sell websites and Google and Meta ads to local businesses. This December I'm doing a public challenge, R0 to R30,000 in 40 days, and this pack is the script I actually use on the phone, cleaned up so it works for anyone selling a service to a business: websites, ads, social media, video editing, photos, whatever you do.</p>
+<p>Here's the honest bit, cause I'd rather you trust this than be hyped by it:</p>
+<ul><li>This December I sent about <strong>181 cold messages</strong> (email and WhatsApp). <strong>0 positive replies.</strong></li><li><strong>Every real conversation I've had came from a phone call.</strong> That's why this pack exists.</li><li>On one morning of calls (10 calls) I got: 1 no, 3 "call me back at this time", 1 "call me in January", 2 "I'll email you if I'm interested", 1 receptionist who said call later, 1 owner out, 1 no answer. <strong>0 booked that day.</strong> That is what normal looks like.</li><li>My first paying client came from a cold pitch in August, before the challenge.</li><li>Money from the challenge so far: <strong>R0 on day 12</strong> (12 Dec). I'll update this when it changes.</li></ul>
+<p>So this is not "do this and make R10k". It's the structure that gets you real conversations, which is the part nobody shows you. What you do with the conversations is on you.</p>
+<blockquote><strong>The rule that runs the whole call:</strong> one question, then stop talking. People can't answer a statement, so if you talk in statements they just wait for you to finish and say no.</blockquote>
+</section>
+<section>
+<h2>Part 1. Before every call (90 seconds)</h2>
+<ol><li><strong>Find one true fact about them.</strong> Something you checked today with your own eyes. Examples: they don't run any ads (check the free Meta Ad Library and Google Ads Transparency Center), the "Book now" button on their site goes nowhere, their Google listing has 200 reviews but no website. If you can't find one, skip the business.</li><li><strong>Check your do-not-call list.</strong> Anyone who said "don't call again" is on it, forever.</li><li><strong>Have your log open</strong> (the last page). You'll fill in one line within a minute of hanging up.</li><li><strong>Know your free thing.</strong> The call always ends with you offering something useful and free that you can deliver in 2 days. I offer a mock-up of the exact ad they'd run. You might offer a homepage mock-up, 3 fixes for their Instagram, a sample edit of their own video.</li></ol>
+<h2>Part 2. The call, step by step</h2>
+<p>Every step ends on a question. Their answer decides your next line. Keep it to 3 or 4 questions, it's a 3-minute call, not an interview.</p>
+<h3>Step 0. Someone else answers (the gatekeeper)</h3>
+<blockquote>"Hi, it's [your name]. I'm a student who [what you do] for local businesses. Is the owner in? I looked at [business]'s Google page and want to ask them one thing, it takes a minute."</blockquote>
+<ul><li><strong>"They're not in":</strong> "No problem. What time is best to catch them?" Write the time down. Call at that time.</li><li><strong>"What's it about?":</strong> "I noticed [your one fact] and I have a free idea for it. It's quicker to ask them directly. When's a good time?"</li><li><strong>"Can I take a message?":</strong> "Please just say [your name] called about [one fact], I'll try again at [time they gave]."</li><li><strong>Never pitch the gatekeeper.</strong> They can't say yes, they can only say no.</li></ul>
+<h3>Step 1. Opener: ask permission</h3>
+<blockquote>"Hi [name], it's [your name]. I know I'm calling out of the blue. Can I take 20 seconds to say why I called, and you tell me if it's useful?"</blockquote>
+<p>Wait for the yes. "Go on" counts. "I'm busy" means: "No stress, when's better, tomorrow morning or afternoon?"</p>
+<h3>Step 2. Ask before you tell</h3>
+<blockquote>"Quick question first. When someone new [books / buys / hires you], where do they usually find you? Google, word of mouth, Instagram?"</blockquote>
+<p>Listen. Then one follow-up:</p>
+<blockquote>"And have you got room for more of those, or are you mostly full?"</blockquote>
+<ul><li><strong>"Mostly full":</strong> "Good problem to have. Is there a quiet month or a quiet day you'd like to fill?" If no again, skip to the soft close: "Then I won't waste your time. Can I send the free thing anyway, so you've got it when it's quiet?"</li><li><strong>"Word of mouth":</strong> "That's the best kind. Most of those people still Google you before they book." Then the fact.</li></ul>
+<h3>Step 3. The fact, as a question</h3>
+<blockquote>"That's why I called. I checked [where you looked] and [your one true fact]. Is that a choice, or something you haven't got round to?"</blockquote>
+<p>Example with ads: "I checked Google's public ad records for 20 [trade] near [area]. 6 of them run ads right now. You're not one of them. Is that a choice, or something you haven't got round to?"</p>
+<h3>Step 4. The give</h3>
+<blockquote>"Would it help to see what [the fix] would look like? I'd make you [your free thing]. It's free and you'd have it within 2 days."</blockquote>
+<p>Only promise a time you can always beat. I say "within 2 days" and send it in under one.</p>
+<h3>Step 5. The close: offer two times, never "when are you free"</h3>
+<blockquote>"Where's best to send it, email or WhatsApp?" (Say it back to them.) "Would 10 minutes to go through it together be worth it? I've got Tuesday at 10 or Thursday at 2. Which works better?"</blockquote>
+<ul><li><strong>Booked:</strong> repeat the day and time back, and send a confirmation message within the hour.</li><li><strong>Can't pick a time:</strong> "No problem, I'll send it and call you on [date]." Write the date down.</li></ul>
+</section>
+<section>
+<h2>Part 3. Ten objections, and what I say</h2>
+<p>Every answer does the same two things: agree first, then ask one question. Never argue.</p>
+<table><thead><tr><th>#</th><th>They say</th><th>You say</th><th></th></tr></thead><tbody><tr><td>1</td><td>"Just send me an email."</td><td>"Happy to. So it's short and not a brochure, I'll send one page: what I found and the free [thing]. What's the best address?" Repeat it back. Send it today and say when it'll arrive.</td><td></td></tr><tr><td>2</td><td>"We already have someone."</td><td>"Good to hear. I only called because [your one checkable fact]. If that's by design, fine. Can I send you the free [thing] anyway, and you keep it either way?"</td><td></td></tr><tr><td>3</td><td>"Not interested."</td><td>"Understood, thanks for your time." <strong>Stop.</strong> No second pitch. Log it as a no. If they say don't call again, it goes on your do-not-call list today.</td><td></td></tr><tr><td>4</td><td>"Call me in January." / "Not now."</td><td>"That makes sense. Rough idea of when, a month, three months? I'll leave you alone till then." Write the date down. No call before it.</td><td></td></tr><tr><td>5</td><td>"How much?"</td><td>"It depends on what you'd want, so I'd rather not guess. I'll send a one-page quote once you've seen the free [thing]. Can I send both?" No price on a first call.</td><td></td></tr><tr><td>6</td><td>"How old are you?" / "Who is this?"</td><td>"I'm [name], I'm a student in Grade [X] in [city]. I [what you do] for local businesses. A parent signs any agreement." Then stop. Don't add fake results or a client count.</td><td></td></tr><tr><td>7</td><td>"What's the catch?"</td><td>"The [free thing] is yours either way. If you want me to [do the paid service], that's a price I send in writing, and you can say no to all of it."</td><td></td></tr><tr><td>8</td><td>"Is there a contract? What if it doesn't work?"</td><td>"Month to month, either of us can stop at the end of any month. I can't promise results, nobody honest can, but I'll show you exactly what I did and what it brought in." Never say "guarantee".</td><td></td></tr><tr><td>9</td><td>"Is this a scam?"</td><td>"Fair question. I'm [full name], you can Google me, and here's my website / Instagram. I can send you a message from my own WhatsApp now so you can see it's me."</td><td></td></tr><tr><td>10</td><td>"We tried that, it didn't work."</td><td>"What happened?" Let them tell the whole story. Then: "Who ran it, you or someone else?" Then: "The free [thing] shows exactly what I'd do differently, so you can judge it before anything is spent."</td><td></td></tr></tbody></table>
+<p><strong>Bonus, "it's too expensive":</strong> "What did you hear it costs?" Listen. Then: "You'd set the budget, and nothing's spent until you agree to it." (For ads, they pay Google or Meta directly, not you.)</p>
+<blockquote><strong>Stop means stop.</strong> "Not interested", "don't call", "take me off your list": say "Understood, thanks", hang up, add them to your do-not-call list before the next dial. Every time.</blockquote>
+</section>
+<section>
+<h2>Part 4. The call-then-message follow-up</h2>
+<p>Someone who sells by phone commented on one of my videos and put it best: calls get attention, messages give depth. Call first. Then put it in writing so they can look at it on their own time.</p>
+<table><thead><tr><th>When</th><th>What</th><th>Where</th><th></th></tr></thead><tbody><tr><td>Day 0</td><td>The call</td><td>Phone</td><td></td></tr><tr><td>Day 0, within 10 minutes</td><td>The same-day message (below)</td><td>WhatsApp or email</td><td></td></tr><tr><td>Day 2</td><td>Deliver the free thing you promised</td><td>Wherever they said</td><td></td></tr><tr><td>Day 7</td><td>One new thing, never "just checking in"</td><td>Same channel</td><td></td></tr><tr><td>Day 21</td><td>The last message, then stop</td><td>Same channel</td><td></td></tr></tbody></table>
+<p><strong>After a connected call:</strong></p>
+<blockquote>hi [name], it's [your name] from the call just now. as promised, here's [the free thing / what I found]: [link or file]. does [one detail about their business] look right to you?</blockquote>
+<p><strong>After voicemail or no answer</strong> (on voicemail, never pitch: "Hi, it's [name], calling about [business]. I'll send you a short WhatsApp, no need to call back."):</p>
+<blockquote>hi, it's [your name], i just tried to call. i noticed [your one fact] and i'd make you [free thing] for it, free. want me to send it over</blockquote>
+<p><strong>Day 7, one new thing:</strong></p>
+<blockquote>[one new checked fact or idea]. want me to add that to the [free thing] too</blockquote>
+<p><strong>Day 21, the last message:</strong></p>
+<blockquote>i'll leave you alone after this one. the [free thing]'s yours if you ever want it, just say send</blockquote>
+<p>Rules: one follow-up sequence per business, then stop. Every message is about them, never "just checking in". If they reply anywhere, keep the conversation on that channel.</p>
+<h2>Part 5. Rules that keep you out of trouble</h2>
+<ul><li><strong>Call businesses, on their published business numbers.</strong> Not people's private cellphones you found somewhere, not consumers at home.</li><li><strong>Call in business hours.</strong> I dial weekdays 08:00 to 13:30. South Africa's Consumer Protection Act regulations ban direct marketing to consumers at home on Sundays and public holidays, Saturdays before 09:00 and after 13:00, and weekdays before 08:00 and after 20:00 (CPA Regulations, 2011, reg. 4). Business hours keep you well inside that.</li><li><strong>Honour every opt-out at once</strong> and keep a do-not-call list. People have a legal right to refuse direct marketing (CPA, Act 68 of 2008, section 11), and SA has a National Opt-Out Register run by the National Consumer Commission. Whether you must check it before your calls depends on your situation: ask an adult or a lawyer about your own case. This is general information, not legal advice.</li><li><strong>POPIA applies to businesses too.</strong> In South Africa, the Protection of Personal Information Act (Act 4 of 2013) protects companies' information as well as people's. Keep your lead list private, don't share or sell it, and delete what you don't need. Cold <em>emails, SMSes and automated calls</em> need prior consent under POPIA section 69 unless they're already your customer, which is one more reason the phone (a person dialling by hand) is the channel here. This is general information, not legal advice: check your own case with an adult or a lawyer.</li><li><strong>Every message you send carries a way out</strong>, like "reply stop and I won't message again".</li><li><strong>You're under 18? A parent or guardian signs any agreement before money moves</strong>, and knows you're making calls. In SA you're a minor until 18 (Children's Act 38 of 2005, section 17).</li><li><strong>Never lie.</strong> Not about your age, your results, your clients, or what you saw. If you don't know a fact, ask it as a question.</li><li><strong>Don't record calls.</strong> I don't. Recording rules are a legal question, and not recording skips the question.</li></ul>
+<p>This is general information from a student, not legal advice. When in doubt, ask an adult you trust.</p>
+</section>
+<section class="wide log">
+<h2>Part 6. Call log</h2>
+<p>One line per dial, filled in within a minute of hanging up. Who answered: <strong>O</strong> owner, <strong>G</strong> gatekeeper, <strong>V</strong> voicemail, <strong>N</strong> no answer. Outcome: <strong>no</strong>, <strong>soft no</strong> (write the date they gave), <strong>send info</strong> (write the channel), <strong>booked</strong> (write the day and time), <strong>call back</strong> (write the time).</p>
+<p>After 100 dials, read the "where do customers find you" column. It tells you which fact to lead with next time. Don't change your script before then, change one thing at a time after.</p>
+<div class="log-table"></div>
+<table><thead><tr><th>Date</th><th>Time</th><th>Business type, area</th><th>Who</th><th>Outcome</th><th>Where do customers find them?</th><th>Next step + date</th><th>DNC?</th><th></th></tr></thead><tbody><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p><strong>Daily total:</strong> dials ____ · owners reached ____ · free things offered ____ · booked ____</p>
+<p>Made by William McIlleron. Follow the challenge at @will.builds.things.</p>
+</section>
+</body>
+</html>

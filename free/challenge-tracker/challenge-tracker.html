@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title> · William McIlleron</title>
+<style>
+@font-face { font-family: 'Newsreader'; src: url(../assets/newsreader-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Newsreader'; src: url(../assets/newsreader-500.woff2) format('woff2'); font-weight: 500 700; }
+@font-face { font-family: 'Newsreader'; src: url(../assets/newsreader-italic-400.woff2) format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Plex Mono'; src: url(../assets/ibm-plex-mono-500.woff2) format('woff2'); font-weight: 400 700; }
+:root { --paper: #f4f1ea; --ink: #15140f; --dim: #5d594f; --rust: #b23c17; --line: #d9d3c6; }
+@page { size: A4; margin: 16mm 16mm 18mm; }
+@page wide { size: A4 landscape; margin: 12mm 14mm 14mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #8a857a; color: var(--ink); font: 400 11pt/1.5 'Newsreader', Georgia, serif; }
+section { background: var(--paper); }
+@media screen {
+  body { padding: 24px 0; }
+  section { width: 210mm; min-height: 297mm; margin: 0 auto 24px; padding: 16mm; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+  section.wide { width: 297mm; min-height: 210mm; }
+}
+@media print {
+  /* White paper in print: Chromium leaves the page margins unpainted, and white saves a home printer's ink. */
+  body, section { background: #fff; }
+  section { break-after: page; }
+  section:last-child { break-after: auto; }
+  section.wide { page: wide; }
+}
+.cover { display: flex; flex-direction: column; min-height: 261mm; }
+@media screen { .cover { min-height: 297mm; } }
+.cover .top { display: flex; justify-content: space-between; align-items: center; font: 500 9pt 'Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--rust); }
+.cover .top img { width: 13mm; height: 13mm; }
+.cover h1 { font-size: 54pt; line-height: 1.0; letter-spacing: -.02em; font-weight: 500; margin: auto 0 0; max-width: 12ch; }
+.cover h1 em { font-style: italic; font-weight: 400; color: var(--rust); }
+.cover .sub { font-size: 16pt; line-height: 1.4; color: var(--dim); margin: 8mm 0 0; max-width: 34ch; }
+.cover .foot { margin-top: 18mm; padding-top: 5mm; border-top: 1.5px solid var(--line); display: flex; justify-content: space-between; font: 500 9pt 'Plex Mono', monospace; letter-spacing: .06em; color: var(--dim); }
+h2 { font-size: 20pt; line-height: 1.15; font-weight: 500; letter-spacing: -.01em; margin: 0 0 4mm; padding-top: 2mm; break-after: avoid; }
+h2:not(:first-child) { margin-top: 9mm; }
+h3 { font: 500 9pt 'Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--rust); margin: 6mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin: 0 0 1.5mm; }
+strong { font-weight: 500; color: var(--ink); background: linear-gradient(transparent 62%, rgba(178,60,23,.14) 62%); }
+em { font-style: italic; }
+code { font: 9pt 'Plex Mono', monospace; background: #ebe6db; padding: 0 1mm; }
+blockquote { margin: 4mm 0; padding: 4mm 5mm; border: 1.5px solid var(--ink); font-size: 11.5pt; break-inside: avoid; }
+blockquote strong { background: none; color: var(--rust); }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; line-height: 1.35; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { text-align: left; font: 500 7.5pt 'Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--rust); border-bottom: 1.5px solid var(--ink); padding: 1.5mm 2mm; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--line); padding: 1.8mm 2mm; vertical-align: top; }
+td:first-child { white-space: nowrap; }
+.wide table { font-size: 9pt; }
+.wide td { height: 6.1mm; padding: 1mm 2mm; border: 1px solid var(--line); }
+.wide th { border: 1px solid var(--line); border-bottom: 1.5px solid var(--ink); }
+.wide tr.sum td { background: #ebe6db; }
+.wide.log td { height: 8.6mm; }
+.wide h2 { font-size: 15pt; margin-bottom: 2mm; }
+.wide p { font-size: 10pt; margin-bottom: 2mm; }
+ul.check { list-style: none; padding-left: 0; }
+ul.check li::before { content: ""; display: inline-block; width: 3.4mm; height: 3.4mm; border: 1.2px solid var(--ink); margin-right: 3mm; vertical-align: -0.4mm; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="top"><span></span><img src="../assets/w-logo.svg" alt=""></div>
+  <h1> <em></em></h1>
+  <p class="sub"></p>
+  <div class="foot"><span></span><span></span></div>
+</section>
+<section>
+<p>--- title: The 40-Day Challenge Tracker kicker: Free resource 02 subtitle: A printable and spreadsheet tracker for dials, conversations, offers and money received, plus how I use mine during R0 to R30,000 in 40 days. byline: William McIlleron · @will.builds.things edition: Version 1, December 2026 ---</p>
+<h2>Why track at all</h2>
+<p>I'm doing R0 to R30,000 in 40 days (1 Dec 2026 to 9 Jan 2027), selling websites and Google and Meta ads to local businesses, mostly by cold calling. On day 11 I was on R0. Honestly the tracker is the only reason I know <em>why</em> I'm on R0, and not just that I am.</p>
+<p>Here's what mine told me by day 11: about 181 cold messages had got 0 positive replies, and every real conversation came from a phone call. Without the numbers written down I'd have kept sending messages cause it felt productive. That's the whole point of this sheet.</p>
+<p><strong>Two rules I use:</strong></p>
+<ol><li><strong>Count inputs daily, read outcomes weekly.</strong> Dials and conversations go up every day. Bookings and money are lumpy, so you judge them once a week, not after one bad morning.</li><li><strong>Only money that has arrived counts.</strong> Not "they said yes", not an invoice you sent. Money in your account, on the day it lands.</li></ol>
+<h2>The columns</h2>
+<table><thead><tr><th>Column</th><th>What counts</th><th>What doesn't</th><th></th></tr></thead><tbody><tr class="sum"><td><strong>Dials</strong></td><td>Every number you actually rang</td><td>Numbers you looked up and didn't call</td><td></td></tr><tr class="sum"><td><strong>Pickups</strong></td><td>Someone answered (anyone)</td><td>Voicemail</td><td></td></tr><tr class="sum"><td><strong>Owner conversations</strong></td><td>You spoke to the person who can say yes, for longer than "not interested"</td><td>The receptionist</td><td></td></tr><tr class="sum"><td><strong>Messages sent</strong></td><td>First messages and follow-ups you typed</td><td>Auto-replies</td><td></td></tr><tr class="sum"><td><strong>Offers made</strong></td><td>You offered your free thing or a quote, and they heard it</td><td>Something on your website</td><td></td></tr><tr class="sum"><td><strong>Booked calls</strong></td><td>A day and time is agreed</td><td>"I'll let you know"</td><td></td></tr><tr class="sum"><td><strong>Clients won</strong></td><td>They said yes in writing and the agreement is signed</td><td>A verbal "sounds good"</td><td></td></tr><tr class="sum"><td><strong>Money received (R)</strong></td><td>Rand that landed in your account that day</td><td>Money promised</td><td></td></tr><tr class="sum"><td><strong>Hours worked</strong></td><td>Time you were actually working on it</td><td>Time thinking about it</td><td></td></tr><tr class="sum"><td><strong>What I learned</strong></td><td>One line. The thing you'd tell yourself tomorrow</td><td></td><td></td></tr></tbody></table>
+<p>The spreadsheet works out the rest for you: running money total, pickup rate, how many owner conversations it takes to get a booking, and how far you are from your goal.</p>
+<h2>How I use mine</h2>
+<ul><li><strong>Every evening, 2 minutes.</strong> Fill in today's line before bed, from the call log (that's in my Cold-Call Pack, comment CALL on that post if you want it).</li><li><strong>Every Sunday, 15 minutes.</strong> Look at the week's totals and answer three questions in the notes: What got conversations? What got nothing? What one thing changes next week?</li><li><strong>Change one thing at a time.</strong> If you change your script, your list and your offer in the same week, you'll never know which one worked.</li><li><strong>Post the bad days too.</strong> My day 11 was R0. That goes in the sheet and on camera, same as a good day.</li></ul>
+<p>My own numbers are in the challenge posts, the good days and the bad ones. On day 12 (12 Dec) money received was R0 of R30,000.</p>
+</section>
+<section>
+<h2>Use it in Google Sheets (5 minutes)</h2>
+<ol><li>Download <code>challenge-tracker-40-days.csv</code> from the link I sent you.</li><li>Go to <strong>sheets.google.com</strong> and open a <strong>Blank</strong> spreadsheet.</li><li>Click <strong>File, Import, Upload</strong>, and drop the CSV in.</li><li>Choose <strong>Replace current sheet</strong>, separator <strong>Detect automatically</strong>, and leave <strong>Convert text to numbers, dates, and formulas</strong> ticked. Click <strong>Import data</strong>.</li><li>In cell <strong>B2</strong>, type your start date (for example 2026-12-01). The other dates fill themselves in.</li><li>Your goal: in the <strong>Goal (R)</strong> column, change 30000 in row 2 to your own goal. The rest of that column follows it.</li><li>Select column <strong>B</strong>, then <strong>Format, Number, Date</strong>, so the dates show as dates and not numbers. Select column <strong>P</strong>, then <strong>Format, Number, Percent</strong>.</li><li>Optional: select row 1 and click <strong>View, Freeze, 1 row</strong> so the headings stay put when you scroll. Shade columns M to Q grey so you remember not to type in them.</li></ol>
+<p>Columns <strong>M to Q</strong> (running total, goal, gap to goal, pickup rate, owner conversations per booking) and the <strong>Total</strong> row are formulas. Don't type in them. Fill in only columns C to L each day.</p>
+<p><strong>Formulas showing errors?</strong> Your sheet's language setting may expect semicolons. Click <strong>File, Settings</strong>, set <strong>Locale</strong> to <strong>United Kingdom</strong>, save, and import the CSV again.</p>
+<p><strong>Excel instead?</strong> Open the CSV in Excel, it reads the formulas the same way. Save it as .xlsx so your formulas keep working.</p>
+<p><strong>On paper?</strong> The next two pages are the printable version. Print them, stick them on your wall, fill one row a day.</p>
+<p>A note on money: if you're under 18, a parent or guardian should know about and sign any agreement you make with a client. Keep a record of every payment, it makes tax and any question later much easier.</p>
+<p>Made by William McIlleron. Follow the challenge at @will.builds.things.</p>
+</section>
+<section class="wide">
+<h2>Printable tracker, days 1 to 20</h2>
+<div class="tracker-table"></div>
+<table><thead><tr><th>Day</th><th>Date</th><th>Dials</th><th>Pickups</th><th>Owner convos</th><th>Msgs sent</th><th>Offers</th><th>Booked</th><th>Clients</th><th>R in</th><th>R total</th><th>One line learned</th><th></th></tr></thead><tbody><tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="sum"><td><strong>Wk 1</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>9</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>11</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>12</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>13</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>14</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="sum"><td><strong>Wk 2</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>15</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>16</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>17</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>18</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>19</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>20</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+</section>
+<section class="wide">
+<h2>Printable tracker, days 21 to 40</h2>
+<div class="tracker-table"></div>
+<table><thead><tr><th>Day</th><th>Date</th><th>Dials</th><th>Pickups</th><th>Owner convos</th><th>Msgs sent</th><th>Offers</th><th>Booked</th><th>Clients</th><th>R in</th><th>R total</th><th>One line learned</th><th></th></tr></thead><tbody><tr><td>21</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="sum"><td><strong>Wk 3</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>22</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>23</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>24</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>25</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>26</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>27</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>28</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="sum"><td><strong>Wk 4</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>29</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>30</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>32</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>33</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>34</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>35</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="sum"><td><strong>Wk 5</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>36</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>37</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>38</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>39</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>40</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="sum"><td><strong>Total</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p><strong>Sunday questions:</strong> What got conversations? What got nothing? What one thing changes next week?</p>
+</section>
+</body>
+</html>
