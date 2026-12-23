@@ -29,11 +29,24 @@
          still build a photographer a site. It just does not sell the package. -->
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://images.unsplash.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
     <link rel="stylesheet" href="lumen.css?v=1">
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-var.woff2) format('woff2');font-weight:600 800;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-macron.woff2) format('woff2');font-weight:600 800;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-var.woff2) format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-macron.woff2) format('woff2');font-weight:400 600;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+:root{--paper:#fff;--tint:#fff;--ink:#101214;--muted:#3c4246;--rule:#101214;--accent:#101214;--serif:'Bricolage Grotesque',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif;--wrap:76rem}
+h1,h2,h3{font-weight:800;letter-spacing:-.045em}.label,.hero .eyebrow{display:none}
+.hero{min-height:100svh}.hero__image{object-position:50% 78%}.hero::after{background:linear-gradient(180deg,rgba(8,10,12,.62) 0,rgba(8,10,12,.12) 48%,rgba(8,10,12,.7) 100%)}
+.hero__inner{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;padding-block:clamp(2rem,5vw,4rem)}.hero h1{font-size:clamp(2.7rem,11.4vw,10.5rem);line-height:.88;letter-spacing:-.055em;max-width:9ch}.hero__foot{margin-top:auto}.hero__lede{max-width:26ch;margin:0;font-size:1.3rem;opacity:1}.hero__actions{margin-top:1.5rem;align-items:center}
+.btn{background:#fff;color:#101214;border:0;border-radius:12px;font-weight:600;padding:1.15rem 1.8rem;font-size:1.05rem}.btn:hover{background:#5fbf95}.btn--ghost{background:none;color:#fff;text-decoration:underline;text-underline-offset:5px;padding-inline:.5rem}.btn--ghost:hover{background:none}main .btn{background:#101214;color:#fff}main .btn:hover{background:#5fbf95;color:#101214}
+h2{font-size:clamp(2.3rem,5.6vw,4.9rem);line-height:.95;max-width:15ch}h3{font-size:1.6rem;letter-spacing:-.03em}.narrow{max-width:var(--wrap)}.section p{font-size:1.15rem}.section{padding-block:clamp(3.5rem,8vw,7rem)}
+.split{grid-template-columns:1fr 1fr}.split__image{border-radius:0;height:100%;max-height:52rem}
+.cards{display:block}.card{border:0;border-top:3px solid #101214;border-radius:0;padding:1.4rem 0;background:none}.card p{font-size:1.1rem}
+.steps li::before{border:0;background:#5fbf95;border-radius:10px;font-weight:800}
+@media(min-width:800px){.card{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem}.card h3{font-size:2.3rem;margin:0}}@media(max-width:799px){.split{grid-template-columns:1fr}.hero__inner{justify-content:flex-start}.hero__foot{margin-top:1.75rem}.hero::after{background:linear-gradient(180deg,rgba(8,10,12,.68) 0,rgba(8,10,12,.62) 58%,rgba(8,10,12,.2) 100%)}}
+</style>
 </head>
 <body>
     <a class="skip-link" href="#offer">Skip to what's included</a>
@@ -45,26 +58,17 @@
              alt="A couple walking together in open country at dusk" fetchpriority="high">
         <div class="hero__inner wrap">
             <p class="eyebrow">For wedding photographers</p>
-            <h1>Couples are searching for a photographer in your town. Right now they are finding somebody else.</h1>
-            <p class="hero__lede">
-                Lumen was the packaged version of this: one build fee, a monthly care plan,
-                and a page for every town and venue you shoot. I stopped selling that
-                package in August 2026. I still build websites for photographers, priced the
-                same way as the rest of my work.
-            </p>
-            <div class="hero__actions">
+            <h1>Websites for wedding photographers</h1>
+            <div class="hero__foot"><p class="hero__lede">With a page for every town and venue you shoot, so couples searching there can find you.</p><div class="hero__actions">
                 <a class="btn" href="#enquire">Talk to me about it</a>
-                <a class="btn btn--ghost" href="https://lumendemo.pages.dev" target="_blank" rel="noopener">See a full example</a>
-            </div>
-        </div>
-    </header>
+                <a class="btn btn--ghost" href="https://lumendemo.pages.dev" target="_blank" rel="noopener">See a full example</a></div></div></div></header>
 
     <main>
         <!-- ── Problem ────────────────────────────────────────────── -->
         <section class="section">
             <div class="wrap narrow">
                 <p class="label">The problem</p>
-                <h2>You are already paying to be found. You are just not the one being found.</h2>
+                <h2>You pay a directory, and the directory gets found.</h2>
                 <p>
                     If you are listed on a directory, you are paying every month to appear on
                     somebody else's website. When a couple searches for a photographer in your
@@ -120,7 +124,7 @@
         <section class="section">
             <div class="wrap">
                 <p class="label">What you get</p>
-                <h2 class="narrow-h2">A complete site, not a template you have to finish yourself.</h2>
+                <h2 class="narrow-h2">Six pages, finished.</h2>
 
                 <div class="cards">
                     <article class="card">

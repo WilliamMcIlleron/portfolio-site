@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example ads for 8 fictional businesses</title>
 <meta name="description" content="Example Google, Facebook and Instagram ads for eight made-up South African businesses, made by William McIlleron. Examples only, not client work.">
-<link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url(fonts/manrope-var.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
-:root { --ground:#F2F2F0; --panel:#E8E8E4; --ink:#2B2B2B; --dim:#5E5E5A; --rule:#D4D4CE; --accent:#722336;
-  --serif:"Instrument Serif", Georgia, serif; --sans:"Manrope", system-ui, sans-serif; }
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-var.woff2) format('woff2');font-weight:600 800;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-macron.woff2) format('woff2');font-weight:600 800;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-var.woff2) format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-macron.woff2) format('woff2');font-weight:400 600;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+
+:root { --ground: #fff; --panel: #e4f3eb; --ink: #14171a; --dim: #4a5450; --rule: #b9cdc3; --accent: #1e5340;
+  --head: 'Bricolage Grotesque', system-ui, sans-serif; --sans: 'DM Sans', system-ui, sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--sans); overflow-x: hidden; }
@@ -20,11 +23,11 @@ a { color: inherit; text-underline-offset: 3px; }
 .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 99px; z-index: 5; }
 .skip:focus { left: 12px; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
-.lab { font: 600 11.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.lab { font: 600 15px/1.3 var(--sans); color: var(--dim); }
 .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 22px 0 0; align-items: center; }
 .badge { color: #fff; background: var(--accent); border-radius: 99px; padding: 5px 12px; }
 .hero { padding: 40px 0 0; display: grid; gap: 32px; }
-h1 { margin: 10px 0 0; font: 400 clamp(46px, 12vw, 120px)/.95 var(--serif); letter-spacing: -.03em; max-width: 12ch; }
+h1 { margin: 10px 0 0; font: 800 clamp(46px, 12vw, 120px)/.95 var(--head); letter-spacing: -.03em; max-width: 12ch; }
 h1 em { color: var(--accent); }
 .lede { margin: 20px 0 0; max-width: 52ch; font-size: 17px; color: var(--dim); }
 .honest { margin: 22px 0 0; max-width: 56ch; padding: 16px 18px; border-radius: 20px; background: var(--panel); font-size: 15px; }
@@ -42,7 +45,7 @@ h1 em { color: var(--accent); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .ind { padding: 56px 0 8px; scroll-margin-top: 110px; }
 .ind[hidden] { display: none; }
-h2 { margin: 8px 0 10px; font: 400 clamp(36px, 8vw, 64px)/1 var(--serif); letter-spacing: -.02em; }
+h2 { margin: 8px 0 10px; font: 800 clamp(36px, 8vw, 64px)/1 var(--head); letter-spacing: -.02em; }
 .why { margin: 0; max-width: 60ch; font-size: 17px; }
 .fmt { margin: 10px 0 0; font-size: 15px; color: var(--dim); }
 .trio { display: grid; gap: 28px; margin-top: 26px; }
@@ -53,11 +56,11 @@ figure { margin: 0; }
 figcaption { margin-top: 12px; font-size: 14px; color: var(--dim); max-width: 42ch; }
 figcaption strong { color: var(--ink); }
 .board-wrap { margin-top: 32px; padding: 22px 18px; background: var(--panel); border-radius: 24px; }
-h3 { margin: 0 0 14px; font: 400 28px/1.1 var(--serif); display: flex; flex-direction: column; gap: 6px; }
+h3 { margin: 0 0 14px; font: 800 28px/1.1 var(--head); display: flex; flex-direction: column; gap: 6px; }
 .frames { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .frames li { background: var(--ground); border-radius: 16px; padding: 14px 16px; display: grid; gap: 4px; }
-.frames .t { font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.frames .say { font: 400 24px/1.1 var(--serif); }
+.frames .t { font: 700 15px var(--sans); color: var(--accent); }
+.frames .say { font: 800 24px/1.1 var(--head); }
 .frames .shot { font-size: 14px; color: var(--dim); }
 .note { margin: 14px 0 0; font-size: 14px; color: var(--dim); max-width: 64ch; }
 .cta-block { margin: 72px 0 0; padding: 40px 22px; border-radius: 28px; background: var(--accent); color: #fff; }
@@ -76,19 +79,33 @@ footer p { max-width: 64ch; margin: 0 0 8px; }
 @media (min-width: 700px) and (max-width: 1099px) { .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .hero { grid-template-columns: 1.1fr .9fr; align-items: center; padding-top: 72px; } .ind { padding-top: 96px; } .cta-block { padding: 64px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .fan figure { transform: none !important; } }
+
+/* draft, 23 Dec 2026 */
+.top,.hero{background:#5fbf95;box-shadow:0 0 0 100vmax #5fbf95;clip-path:inset(0 -100vmax)}
+.top{padding:22px 0;margin-bottom:-1px}.top .lab,.top a{color:var(--ink)}.top a{font:800 20px/1 var(--head);letter-spacing:-.03em}
+.hero{padding:28px 0 56px}.hero .lede,.hero .meta,.hero .msg{color:var(--ink)}
+h1,h2,h3{text-wrap:balance}h1{letter-spacing:-.05em}h2{letter-spacing:-.04em}
+
+.badge{background:var(--ink);color:#fff!important;border-radius:8px}
+.hero{padding:20px 0 0;overflow:visible}h1{font-size:clamp(60px,9.4vw,136px);max-width:8ch;margin:0}.honest{background:none;padding:0;max-width:44ch}.honest strong{color:var(--ink)}
+.fan{padding:0;align-self:end}.fan figure{border-radius:14px 14px 0 0;box-shadow:none;width:58%;max-width:330px;margin:0 -12%}.fan figure:nth-child(1){transform:rotate(-5deg) translateY(30px)}.fan figure:nth-child(3){transform:rotate(5deg) translateY(30px)}
+.filters{margin-top:0;border-bottom:2px solid var(--ink)}.filters p{display:none}.chip{border-radius:10px;border-width:2px}.chip[aria-pressed="true"]{background:#5fbf95;border-color:var(--ink);color:var(--ink)}
+.ind h2{font-size:clamp(40px,6.4vw,88px)}.ind-head>.lab{display:none}.phone,.tile{box-shadow:none;border:2px solid var(--ink);border-radius:18px}
+.board-wrap{border-radius:20px}.frames li{border-radius:12px}.frames .t{color:var(--ink)}.frames .say{font-size:22px}.cta-block{border-radius:20px;background:#5fbf95;color:var(--ink)}.cta{background:var(--ink);color:#fff;border-radius:12px}
+@media(min-width:1000px){.hero{grid-template-columns:1fr 1fr;padding-top:20px}.hero>div:first-child{padding-bottom:56px}}@media(max-width:999px){.fan{margin:8px -16px 0;overflow:hidden;padding-top:26px}.top{padding-bottom:8px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#gallery">Skip to the examples</a>
 <div class="wrap">
-  <div class="top"><span class="lab">William McIlleron · Google and Meta ads</span><span class="lab badge">Examples, not client work</span></div>
+  <div class="top"><a href="/">William McIlleron</a><span class="lab badge">Examples, not client work</span></div>
   <header class="hero">
     <div>
-      <h1>Ads for 8 businesses that <em>don’t exist</em></h1>
-      <p class="lede">So you can see what an ad for your business could look like before a rand is spent. Each trade gets a Google search ad, a Facebook and Instagram feed ad, a story ad and a plan for a 15-second video.</p>
-      <p class="honest"><strong>These are examples.</strong> Every business on this page is made up, none of them is a client, nothing here has run, and there are no results to show. Two prices are invented for the example and are not market rates.</p>
+      <h1>Ads I’d make for you</h1>
+      <p class="lede">Google, feed, story and a 15-second video plan for 8 kinds of business. Find yours.</p>
+      <p class="honest"><strong>These are examples.</strong> Every business here is made up, none is a client and none of these ads has run. Two prices are invented.</p>
     </div>
-    <div class="fan" aria-hidden="true"><figure><img src="img/gym-feed.webp" width="720" height="900" alt="" fetchpriority="high"></figure><figure><img src="img/salon-feed.webp" width="720" height="900" alt="" fetchpriority="high"></figure><figure><img src="img/panel-feed.webp" width="720" height="900" alt="" fetchpriority="high"></figure></div>
+    <div class="fan" aria-hidden="true"><figure><img src="img/guesthouse-feed.webp" width="720" height="900" alt="" fetchpriority="high"></figure><figure><img src="img/gym-feed.webp" width="720" height="900" alt="" fetchpriority="high"></figure><figure><img src="img/panel-feed.webp" width="720" height="900" alt="" fetchpriority="high"></figure></div>
   </header>
   <nav class="filters" aria-label="Filter by industry">
     <p class="lab" id="flabel">Show one trade</p>

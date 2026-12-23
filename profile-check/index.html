@@ -5,21 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google profile check</title>
 <meta name="description" content="13 quick questions about your own Google Business Profile. Get a score out of 100 and the three fixes worth doing today.">
-<link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url(fonts/manrope-var.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-var.woff2) format('woff2');font-weight:600 800;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-macron.woff2) format('woff2');font-weight:600 800;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-var.woff2) format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-macron.woff2) format('woff2');font-weight:400 600;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+
 :root {
-  --ground: #F2F2F0; --panel: #E8E8E4; --ink: #2B2B2B; --dim: #5E5E5A; --rule: #D4D4CE;
-  --fill: #722336; --on-fill: #FFFFFF; --accent: #722336;
-  --serif: "Instrument Serif", Georgia, serif; --sans: "Manrope", system-ui, sans-serif;
+  --ground: #fff; --panel: #e4f3eb; --ink: #14171a; --dim: #4a5450; --rule: #b9cdc3;
+  --fill: #14171a; --on-fill: #FFFFFF; --accent: #1e5340;
+  --head: 'Bricolage Grotesque', system-ui, sans-serif; --sans: 'DM Sans', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--sans); overflow-wrap: break-word; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-.lab { font: 600 11.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.lab { font: 600 15px/1.3 var(--sans); color: var(--dim); }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -27,7 +29,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .top { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0 0; flex-wrap: wrap; }
 .top a { text-decoration: none; }
 .hero { padding: 48px 0 16px; }
-h1 { margin: 10px 0 0; font: 400 clamp(52px, 13vw, 150px)/.92 var(--serif); letter-spacing: -.035em; }
+h1 { margin: 10px 0 0; font: 800 clamp(52px, 13vw, 150px)/.92 var(--head); letter-spacing: -.035em; }
 .lede { margin: 18px 0 0; max-width: 46ch; font-size: 17px; color: var(--dim); }
 .meta { margin: 14px 0 0; }
 
@@ -35,7 +37,7 @@ form { padding: 32px 0 0; }
 .q { border: 0; margin: 0; padding: 28px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 40px 1fr; gap: 6px 14px; }
 .q legend { display: contents; }
 .q .num { font: 400 15px var(--sans); color: var(--dim); padding-top: 6px; }
-.q .qt { margin: 0; font: 400 clamp(24px, 5.4vw, 32px)/1.15 var(--serif); letter-spacing: -.01em; max-width: 30ch; }
+.q .qt { margin: 0; font: 800 clamp(24px, 5.4vw, 32px)/1.15 var(--head); letter-spacing: -.01em; max-width: 30ch; }
 .q .hint { grid-column: 2; margin: 0; color: var(--dim); font-size: 14.5px; max-width: 56ch; }
 .opts { grid-column: 2; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .opt { position: relative; }
@@ -53,24 +55,24 @@ form { padding: 32px 0 0; }
 #result { padding: 72px 0 0; }
 #result[hidden] { display: none; }
 .score { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.score-n { font: 400 clamp(110px, 32vw, 260px)/.85 var(--serif); letter-spacing: -.04em; color: var(--fill); }
-.score-of { font: 400 clamp(28px, 6vw, 48px) var(--serif); color: var(--dim); }
-h2 { margin: 0; font: 400 clamp(34px, 7vw, 56px)/1 var(--serif); letter-spacing: -.02em; }
+.score-n { font: 800 clamp(110px, 32vw, 260px)/.85 var(--head); letter-spacing: -.04em; color: var(--fill); }
+.score-of { font: 800 clamp(28px, 6vw, 48px) var(--head); color: var(--dim); }
+h2 { margin: 0; font: 800 clamp(34px, 7vw, 56px)/1 var(--head); letter-spacing: -.02em; }
 .band { margin: 18px 0 0; max-width: 48ch; font-size: 18px; }
 .gaps { list-style: none; margin: 40px 0 0; padding: 0; }
 .gap { display: grid; grid-template-columns: 40px 1fr; gap: 6px 14px; padding: 26px 0; border-top: 1px solid var(--rule); }
 .gap .num { font: 400 15px var(--sans); color: var(--dim); padding-top: 6px; }
-.gap h3 { margin: 0; font: 400 clamp(24px, 5.4vw, 32px)/1.15 var(--serif); letter-spacing: -.01em; max-width: 30ch; }
+.gap h3 { margin: 0; font: 800 clamp(24px, 5.4vw, 32px)/1.15 var(--head); letter-spacing: -.01em; max-width: 30ch; }
 .gap .cost { margin: 8px 0 0; color: var(--dim); max-width: 58ch; }
 .gap .fix { margin: 14px 0 0; padding: 14px 18px; border-radius: 18px; background: var(--panel); max-width: 58ch; }
 .gap .fix .lab { display: block; margin-bottom: 4px; }
-.allgood { margin: 32px 0 0; padding: 24px; border-radius: 28px; background: var(--panel); max-width: 52ch; font: 400 24px/1.25 var(--serif); }
+.allgood { margin: 32px 0 0; padding: 24px; border-radius: 28px; background: var(--panel); max-width: 52ch; font: 800 24px/1.25 var(--head); }
 
 .offer { margin: 56px 0 0; padding: 32px 24px; border-radius: 28px; background: var(--fill); color: var(--on-fill); }
 .offer h2 { color: var(--on-fill); }
 .offer p { margin: 14px 0 22px; max-width: 48ch; font-size: 17px; }
 .offer .btn { background: var(--on-fill); color: var(--fill); }
-.offer .lab { color: #F1D9DF; }
+.offer .lab { color: #dcefe6; }
 
 .capture { margin: 56px 0 0; padding: 0 0 24px; }
 .capture p.lede { margin-top: 10px; }
@@ -93,21 +95,33 @@ footer p { max-width: 62ch; }
   .score-n.count { transition: color .3s; }
   html { scroll-behavior: smooth; }
 }
+
+/* draft, 23 Dec 2026 */
+.top,.hero{background:#5fbf95;box-shadow:0 0 0 100vmax #5fbf95;clip-path:inset(0 -100vmax)}
+.top{padding:22px 0;margin-bottom:-1px}.top .lab,.top a{color:var(--ink)}.top a{font:800 20px/1 var(--head);letter-spacing:-.03em}
+.hero{padding:28px 0 56px}.hero .lede,.hero .meta,.hero .msg{color:var(--ink)}
+h1,h2,h3{text-wrap:balance}h1{letter-spacing:-.05em}h2{letter-spacing:-.04em}
+
+h1{font-size:clamp(56px,11.5vw,150px);max-width:9ch;margin:0}
+.q{border-top:2px solid var(--ink);grid-template-columns:1fr;padding:34px 0}.q .num{display:none}.q .qt{font-size:clamp(28px,3.6vw,44px);max-width:22ch;letter-spacing:-.035em}.q .hint,.opts{grid-column:1}
+.opt span{border-radius:12px;padding:14px 20px;font-weight:600;font-size:17px}.opt span:hover{background:#5fbf95}.opt input:checked+span{background:var(--ink);color:#fff}
+.bar{border-top:2px solid var(--ink)}.btn{border-radius:12px;padding:17px 24px}.score-n{color:var(--ink);letter-spacing:-.06em}.gap{border-top:2px solid var(--ink)}.offer,.allgood,.gap .fix{border-radius:20px}
+@media(min-width:960px){.q{grid-template-columns:1fr 1fr;column-gap:56px}.q .qt{grid-row:1/span 2}.q .hint,.opts{grid-column:2}.opts{margin-top:0;align-content:start}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="lab" href="https://williammcilleron.com/">William McIlleron</a>
-    <span class="lab">Free check · 3 minutes</span>
+    <span class="lab">Free. 3 minutes.</span>
   </header>
 
   <main>
     <section class="hero">
-      <p class="lab">Your Google Business Profile</p>
-      <h1>Google profile check</h1>
-      <p class="lede">13 quick questions about your own listing on Google. You get a score out of 100 and the three fixes worth doing first, each one something you can do yourself today.</p>
-      <p class="meta msg">Have your profile open on your phone if you can: search your business name on Google while signed in. Nothing you answer leaves this page unless you choose to send it.</p>
+      
+      <h1>Score your Google listing</h1>
+      <p class="lede">13 questions. You get a score out of 100 and the three things to fix first.</p>
+      <p class="meta msg">Open your listing on your phone first. Your answers stay on this page unless you send them.</p>
     </section>
 
     <form id="quiz" novalidate>

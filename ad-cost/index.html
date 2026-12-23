@@ -5,21 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What would ads cost me?</title>
 <meta name="description" content="Work out a monthly Google ads spend, a rough range of clicks and enquiries, and how many customers you need to break even. Every assumption is editable.">
-<link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url(fonts/manrope-var.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-var.woff2) format('woff2');font-weight:600 800;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-macron.woff2) format('woff2');font-weight:600 800;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-var.woff2) format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-macron.woff2) format('woff2');font-weight:400 600;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+
 :root {
-  --ground: #F2F2F0; --panel: #E8E8E4; --ink: #2B2B2B; --dim: #5E5E5A; --rule: #D4D4CE;
-  --fill: #722336; --on-fill: #FFFFFF; --accent: #722336;
-  --serif: "Instrument Serif", Georgia, serif; --sans: "Manrope", system-ui, sans-serif;
+  --ground: #fff; --panel: #e4f3eb; --ink: #14171a; --dim: #4a5450; --rule: #b9cdc3;
+  --fill: #14171a; --on-fill: #FFFFFF; --accent: #1e5340;
+  --head: 'Bricolage Grotesque', system-ui, sans-serif; --sans: 'DM Sans', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--sans); overflow-wrap: break-word; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-.lab { font: 600 11.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.lab { font: 600 15px/1.3 var(--sans); color: var(--dim); }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -27,9 +29,9 @@ a { color: inherit; text-underline-offset: 3px; }
 .top { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0 0; flex-wrap: wrap; }
 .top a { text-decoration: none; }
 .hero { padding: 48px 0 16px; }
-h1 { margin: 10px 0 0; font: 400 clamp(48px, 12vw, 140px)/.92 var(--serif); letter-spacing: -.035em; }
+h1 { margin: 10px 0 0; font: 800 clamp(48px, 12vw, 140px)/.92 var(--head); letter-spacing: -.035em; }
 .lede { margin: 18px 0 0; max-width: 46ch; font-size: 17px; color: var(--dim); }
-h2 { margin: 0; font: 400 clamp(34px, 7vw, 56px)/1 var(--serif); letter-spacing: -.02em; }
+h2 { margin: 0; font: 800 clamp(34px, 7vw, 56px)/1 var(--head); letter-spacing: -.02em; }
 .block { padding: 56px 0 0; }
 .block-h { display: flex; gap: 14px; align-items: baseline; margin: 0 0 8px; }
 .block-h .n { font: 400 15px var(--sans); color: var(--dim); }
@@ -53,13 +55,13 @@ input, select { font: 400 16px var(--sans); padding: 12px 14px; border-radius: 1
 
 .out { margin-top: 26px; }
 .big { padding: 28px 24px; border-radius: 28px; background: var(--fill); color: var(--on-fill); }
-.big .lab { color: #F1D9DF; }
-.big .v { display: block; margin-top: 6px; font: 400 clamp(56px, 15vw, 128px)/.9 var(--serif); letter-spacing: -.03em; }
+.big .lab { color: #dcefe6; }
+.big .v { display: block; margin-top: 6px; font: 800 clamp(56px, 15vw, 128px)/.9 var(--head); letter-spacing: -.03em; }
 .big .note { margin: 10px 0 0; max-width: 46ch; }
 .rows { list-style: none; margin: 0; padding: 0; }
 .row { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 22px 0; border-top: 1px solid var(--rule); }
 .row:first-child { border-top: 0; }
-.row .v { font: 400 clamp(34px, 8vw, 52px)/1 var(--serif); letter-spacing: -.02em; }
+.row .v { font: 800 clamp(34px, 8vw, 52px)/1 var(--head); letter-spacing: -.02em; }
 .row .how { color: var(--dim); font-size: 14.5px; max-width: 60ch; }
 .verdict { margin: 18px 0 0; padding: 18px 20px; border-radius: 20px; background: var(--panel); max-width: 62ch; font-size: 17px; }
 .warn { margin: 22px 0 0; padding: 18px 20px; border-radius: 20px; border: 2px solid var(--fill); max-width: 62ch; }
@@ -70,7 +72,7 @@ input, select { font: 400 16px var(--sans); padding: 12px 14px; border-radius: 1
 .offer h2 { color: var(--on-fill); }
 .offer p { margin: 14px 0 22px; max-width: 48ch; font-size: 17px; }
 .offer .btn { background: var(--on-fill); color: var(--fill); }
-.offer .lab { color: #F1D9DF; }
+.offer .lab { color: #dcefe6; }
 
 .capture { margin: 56px 0 0; }
 .capture .field { max-width: 460px; margin-top: 18px; }
@@ -89,20 +91,32 @@ footer p { max-width: 62ch; }
   .layout .results { position: sticky; top: 20px; }
   .offer { padding: 48px; }
 }
+
+/* draft, 23 Dec 2026 */
+.top,.hero{background:#5fbf95;box-shadow:0 0 0 100vmax #5fbf95;clip-path:inset(0 -100vmax)}
+.top{padding:22px 0;margin-bottom:-1px}.top .lab,.top a{color:var(--ink)}.top a{font:800 20px/1 var(--head);letter-spacing:-.03em}
+.hero{padding:28px 0 56px}.hero .lede,.hero .meta,.hero .msg{color:var(--ink)}
+h1,h2,h3{text-wrap:balance}h1{letter-spacing:-.05em}h2{letter-spacing:-.04em}
+
+h1{font-size:clamp(56px,11.5vw,150px);max-width:9ch;margin:0}
+.block-h .n{display:none}h2{font-size:clamp(32px,4.4vw,52px)}
+.big{background:#5fbf95;color:var(--ink);border-radius:20px}.big .lab{color:var(--ink);font-size:18px}.big .v{font-size:clamp(76px,12vw,150px);letter-spacing:-.06em}
+.row .v{font-size:clamp(40px,5.4vw,64px);letter-spacing:-.045em}.row{border-top:2px solid var(--ink)}
+.offer,.warn,.assume,.verdict{border-radius:20px}input,select{border:2px solid var(--ink);border-radius:10px}.btn{border-radius:12px;padding:17px 24px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="lab" href="https://williammcilleron.com/">William McIlleron</a>
-    <span class="lab">Free calculator · estimates only</span>
+    <span class="lab">Free. Estimates only.</span>
   </header>
 
   <main>
     <section class="hero">
-      <p class="lab">Google search ads</p>
-      <h1>What would ads cost me?</h1>
-      <p class="lede">Put in what you are comfortable spending and what a customer is worth to you. You get a monthly spend, a rough range of clicks and enquiries, and how many customers pay for the ads.</p>
+      
+      <h1>What Google ads would cost you</h1>
+      <p class="lede">Put in what you can spend and what a customer is worth. You see the monthly cost, and how many customers pay it back.</p>
     </section>
 
     <div class="layout">

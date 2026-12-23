@@ -5,49 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free: cold-call pack, 40-day tracker, find-clients guide · William McIlleron</title>
 <meta name="description" content="Three free resources for students and teens selling a service to businesses: a cold-call pack, a 40-day challenge tracker and a guide to finding 100 businesses in an afternoon.">
-<link rel="preload" href="assets/newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Newsreader"; src: url(assets/newsreader-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Newsreader"; src: url(assets/newsreader-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-  @font-face { font-family: "Newsreader"; src: url(assets/newsreader-italic-400.woff2) format("woff2"); font-style: italic; font-display: swap; }
-  @font-face { font-family: "Plex Mono"; src: url(assets/ibm-plex-mono-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-  :root { --ink: #15140f; --dim: #5d594f; --line: #d9d3c6; --paper: #f4f1ea; --rust: #b23c17; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/1.55 "Newsreader", Georgia, serif; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 64px; }
-  .lab { font: 500 12px/1.4 "Plex Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin: 0; }
-  header img { width: 40px; height: 40px; display: block; margin-bottom: 28px; }
-  h1 { font-weight: 500; font-size: clamp(38px, 8vw, 60px); line-height: 1.02; letter-spacing: -.02em; margin: 14px 0 18px; }
-  h1 em { color: var(--rust); }
-  .lede { color: var(--dim); max-width: 34em; margin: 0; }
-  ol { list-style: none; padding: 0; margin: 44px 0 0; border-top: 1px solid var(--line); }
-  li { padding: 26px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 52px 1fr; gap: 6px 14px; }
-  .n { font: 500 14px/1.9 "Plex Mono", ui-monospace, monospace; color: var(--rust); }
-  h2 { font-weight: 500; font-size: 27px; line-height: 1.15; margin: 0 0 6px; }
-  li p { margin: 0 0 14px; color: var(--dim); }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  a { color: var(--ink); }
-  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; font: 500 14px/1 "Plex Mono", ui-monospace, monospace; text-decoration: none; border: 1.5px solid var(--ink); }
-  .btn.main { background: var(--rust); border-color: var(--rust); color: #fff; }
-  a:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
-  .note { margin-top: 36px; font-size: 16px; color: var(--dim); }
-  footer { margin-top: 44px; }
-  @media (max-width: 480px) { li { grid-template-columns: 1fr; } .n { line-height: 1; } }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-var.woff2) format('woff2');font-weight:600 800;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-macron.woff2) format('woff2');font-weight:600 800;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-var.woff2) format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-macron.woff2) format('woff2');font-weight:400 600;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#14171a;font:400 18px/1.5 'DM Sans',system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}a{color:inherit}a:focus-visible{outline:3px solid #14171a;outline-offset:3px}
+header{background:#5fbf95;box-shadow:0 0 0 100vmax #5fbf95;clip-path:inset(0 -100vmax);padding:24px 0 60px}header img{width:44px;height:44px;display:block;margin-bottom:36px}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;text-wrap:balance;margin:0}h1{font-size:clamp(58px,11.6vw,156px);line-height:.88;letter-spacing:-.055em}.lede{font-size:21px;max-width:40ch;margin:28px 0 0}
+ol{list-style:none;margin:0;padding:0}li{border-bottom:3px solid #14171a;padding:44px 0}li>div{display:grid;gap:14px}h2{font-size:clamp(38px,5.6vw,76px);line-height:.95;letter-spacing:-.045em}li p{margin:0;max-width:48ch}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}.btn{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}.btn.main{background:#14171a;color:#fff;text-decoration:none;min-height:58px;padding:0 26px;border-radius:12px}.btn.main:hover{background:#5fbf95;color:#14171a}
+.note{font-size:16px;margin:36px 0 0;max-width:62ch}footer{padding:36px 0 56px}footer p{margin:0}
+@media(min-width:900px){li>div{grid-template-columns:1.15fr 1fr;column-gap:64px}li h2{grid-row:1/span 2}li p,.links{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <img src="assets/w-logo.svg" alt="William McIlleron logo" width="40" height="40">
-    <p class="lab">Free · from @will.builds.things</p>
-    <h1>Selling a service to businesses? <em>Take these.</em></h1>
-    <p class="lede">What I actually use in my R0 to R30,000 challenge, cleaned up so you can use it too. No sign-up, no email. Download what you need.</p>
+    
+    <h1>Free sales files. Take them.</h1>
+    <p class="lede">The ones I use in my R0 to R30,000 challenge. No sign-up, no email.</p>
   </header>
   <main>
     <ol>
       <li>
-        <span class="n">01</span>
         <div>
           <h2>Cold-call pack</h2>
           <p>The call as questions, what to say to a receptionist, 10 objections with answers, the follow-up ladder, the South African rules, and a printable call log. 8 pages.</p>
@@ -55,7 +40,6 @@
         </div>
       </li>
       <li>
-        <span class="n">02</span>
         <div>
           <h2>40-day challenge tracker</h2>
           <p>How I track dials, conversations, booked calls and money every day, with a sheet you can import into Google Sheets or print. 6 pages plus the spreadsheet.</p>
@@ -63,7 +47,6 @@
         </div>
       </li>
       <li>
-        <span class="n">03</span>
         <div>
           <h2>Find 100 businesses in an afternoon</h2>
           <p>Google Maps, Meta's Ad Library and Google's Ads Transparency Center, plus a simple score out of 9 for who's most likely to buy. 6 pages plus a lead-list template.</p>

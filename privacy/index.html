@@ -6,12 +6,15 @@
 <title>Privacy: William McIlleron</title>
 <meta name="description" content="How William McIlleron collects, uses and protects the details you send through his forms and ads.">
 <link rel="canonical" href="https://williammcilleron.com/privacy/">
-<link rel="preload" href="/order/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Instrument Serif"; src: url(/order/fonts/instrument-serif-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url(/order/fonts/manrope-var.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
-:root { --ground: #F2F2F0; --ink: #2B2B2B; --dim: #5E5E5A; --rule: #D4D4CE; --wine: #722336;
-  --serif: "Instrument Serif", Georgia, serif; --sans: "Manrope", system-ui, sans-serif; }
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-var.woff2) format('woff2');font-weight:600 800;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(/fonts/bricolage-macron.woff2) format('woff2');font-weight:600 800;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-var.woff2) format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(/fonts/dmsans-macron.woff2) format('woff2');font-weight:400 600;font-display:swap;unicode-range:U+012A-012B,U+014C-014D}
+
+:root { --ground: #fff; --ink: #14171a; --dim: #4a5450; --rule: #b9cdc3; --wine: #14171a;
+  --head: 'Bricolage Grotesque', system-ui, sans-serif; --sans: 'DM Sans', system-ui, sans-serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -21,13 +24,17 @@ a { color: var(--wine); }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 10px; }
 .skip:focus { left: 8px; }
 .wrap { max-width: 720px; margin: 0 auto; padding: 22px 20px 72px; }
-.mark { font: 400 22px/1 var(--serif); color: var(--ink); text-decoration: none; }
-h1 { margin: 40px 0 0; font: 400 clamp(44px, 11vw, 84px)/.95 var(--serif); letter-spacing: -.03em; }
+.mark { font: 800 22px/1 var(--head); color: var(--ink); text-decoration: none; }
+h1 { margin: 40px 0 0; font: 800 clamp(44px, 11vw, 84px)/.95 var(--head); letter-spacing: -.03em; }
 .updated { margin: 14px 0 0; color: var(--dim); font-size: 14px; }
-h2 { margin: 36px 0 0; font: 400 28px/1.15 var(--serif); }
+h2 { margin: 36px 0 0; font: 800 28px/1.15 var(--head); }
 p, li { max-width: 62ch; }
 ul { padding-left: 1.2em; }
 footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--dim); font-size: 14px; }
+
+/* draft, 23 Dec 2026 */
+.mark{font:800 20px/1 var(--head);letter-spacing:-.03em}h1{letter-spacing:-.05em}h2{letter-spacing:-.03em;font-weight:700}a{color:#1e5340}
+.wrap::before{content:"";display:block;height:14px;background:#5fbf95;margin:-22px 0 26px;box-shadow:0 0 0 100vmax #5fbf95;clip-path:inset(0 -100vmax)}
 </style>
 </head>
 <body>
