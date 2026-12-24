@@ -10,6 +10,8 @@
    The page is already capped at 1.5 MB before it gets here.
    ========================================================================== */
 
+import { findMistakes } from './mistakes.js';
+
 const MAX_SCAN = 1.5 * 1024 * 1024;
 
 /** Remove script, style, noscript and comments; return visible text. */
@@ -52,7 +54,7 @@ function cap(str, n) {
 /* ---- the ten checks ----------------------------------------------------- */
 
 const PHONE = /(\+27|0)[\s-]?\d{2}[\s-]?\d{3}[\s-]?\d{4}/;
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+const EMAIL = /[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,}/; // lengths are capped: without them one long string of letters took 3 seconds
 const BOOKING = /(calendly|setmore|booksy|fresha|dineplan|simplybook|opentable|resos\.com|acuityscheduling|book\s*now|book\s*online|book\s*an?\s*appointment|make\s*a\s*booking|book\s*a\s*table|reserve\s*a\s*table|request\s*a\s*quote|get\s*a\s*quote)/i;
 
 function checkViewport(html) {
@@ -152,7 +154,7 @@ function checkSize(html, bytes) {
  * @param {number} [p.bytes]
  * @param {number} [p.year]                 injectable for tests
  */
-export function runChecks({ html, finalUrl, httpRedirects = null, bytes, year = new Date().getFullYear() }) {
+export function runChecks({ html, finalUrl, httpRedirects = null, bytes, robots = '', year = new Date().getFullYear() }) {
     const text = visibleText(html);
     const secureFinal = /^https:/i.test(finalUrl);
     const facts = [
@@ -166,6 +168,7 @@ export function runChecks({ html, finalUrl, httpRedirects = null, bytes, year = 
         checkTracking(html),
         checkCurrent(text, year),
         checkSize(html, bytes),
+        ...findMistakes({ html, text, robots }),
     ];
     const scripts = facts.find((f) => f.id === 'size').scripts;
     const jsHeavy = text.length < 200 && scripts > 10;

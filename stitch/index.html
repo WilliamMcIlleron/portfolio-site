@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stitch your name | William McIlleron</title>
+<meta name="description" content="Type a word and watch it get embroidered onto denim, one thread at a time. Every stitch is drawn by code in your browser.">
+<meta property="og:title" content="Stitch your name">
+<meta property="og:description" content="Type a word. Watch it get embroidered onto denim, one thread at a time.">
+<meta property="og:image" content="https://williammcilleron.com/stitch/og.jpg">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bri;src:url(/fonts/bricolage-var.woff2) format('woff2');font-weight:600 800;font-display:swap}
+@font-face{font-family:DM;src:url(/fonts/dmsans-var.woff2) format('woff2');font-weight:400 600;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#1b2a44;color:#fff;font:500 16px/1.4 DM,system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+header{position:fixed;top:0;left:0;right:0;padding:20px 24px;display:flex;justify-content:space-between;gap:16px;align-items:baseline;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+header a{pointer-events:auto;color:#fff;font:800 20px/1 Bri,system-ui;letter-spacing:-.03em;text-decoration:none;padding:6px 0}
+h1{font:600 16px/1.3 DM,system-ui}
+form{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(900px,calc(100% - 28px));background:#fff;color:#14171a;border-radius:26px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:0 20px 50px rgba(5,10,25,.45)}
+#t{flex:1 1 190px;min-width:0;min-height:52px;border:0;border-radius:16px;background:#e9edf4;color:#14171a;font:800 22px Bri,system-ui;padding:0 18px}
+button{min-height:52px;border:0;border-radius:16px;font:600 16px DM,system-ui;padding:0 18px;cursor:pointer;background:#e9edf4;color:#14171a;transition:transform .12s}
+button:active{transform:scale(.96)}
+#go{background:#14171a;color:#fff}
+.sw{display:flex;gap:6px}
+.sw button{width:44px;min-height:44px;border-radius:50%;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+#s[aria-pressed=true]{background:#57c79a}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px #14171a}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:3px;border-radius:12px}
+header :focus-visible{outline-color:#fff}
+.v{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px){form{border-radius:22px}.sw{flex:1 1 100%;justify-content:space-between}.sw button{width:44px}form>button{flex:1}h1{font-size:15px}#t{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Embroidery on denim"></canvas>
+<header><a href="/">William McIlleron</a><h1>Stitch your name</h1></header>
+<form id="f" autocomplete="off">
+  <label class="v" for="t">Your word</label><input id="t" maxlength="14" value="hello" spellcheck="false" enterkeyhint="go">
+  <div class="sw" id="sw" role="group" aria-label="Thread colour"></div>
+  <button id="go">Stitch it</button><button id="s" type="button" aria-label="Machine sound" aria-pressed="false">Sound</button><button id="dl" type="button" aria-label="Save picture">Save</button>
+</form>
+<p class="v" id="say" role="status"></p>
+<script>
+(() => {
+const $ = i => document.getElementById(i), cv = $("c"), cx = cv.getContext("2d");
+const T = [["Bone","#efe9dc"],["Red","#d1301f"],["Gold","#e8a91c"],["Mint","#57c79a"],["Pink","#f07fae"]];
+let col = T[0][1], job = null, raf = 0, sound = null, word = "hello";
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const rnd = s => () => (s = Math.imul(s ^ s>>>15, 1 | s), s ^= s + Math.imul(s ^ s>>>7, 61 | s), ((s ^ s>>>14)>>>0)/4294967296);
+const rgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const sh = (c,k) => `rgb(${c.map(v => Math.round(k > 0 ? v+(255-v)*k : v*(1+k))).join()})`;
+
+// Denim is a 3-up 1-down twill: the pale weft shows through once every four threads, stepping one across each row.
+function denim(c, W, H, s) {
+  const n = 256, t = document.createElement("canvas"); t.width = t.height = n; const x = t.getContext("2d"), im = x.createImageData(n,n), r = rnd(7), warp = Array.from({length:n/2},() => r()*.34-.17), weft = Array.from({length:n/2},() => r()*.2-.1);
+  for (let y = 0; y < n; y++) for (let X = 0; X < n; X++) { const a = X>>1, b = y>>1, up = (a+b)%4 === 0, k = 1+(up ? weft[b]*1.2 : warp[a]*1.4)+(r()-.5)*.24-(X&1 ? .14 : 0)-(y&1 ? .06 : 0), p = up ? [92,112,146] : [34,52,90], i = (y*n+X)*4; for (let j = 0; j < 3; j++) im.data[i+j] = p[j]*k; im.data[i+3] = 255; }
+  x.putImageData(im,0,0); c.save(); c.imageSmoothingEnabled = true; const p = c.createPattern(t,"repeat"); p.setTransform(new DOMMatrix().scale(s*1.15)); c.fillStyle = p; c.fillRect(0,0,W,H);
+  const S = c, z = document.createElement("canvas"); z.width = Math.ceil(W/12); z.height = Math.ceil(H/12); c = z.getContext("2d"); c.scale(1/12,1/12);
+  const g = rnd(3); for (let i = 0; i < 26; i++) { const X = g()*W, Y = g()*H, R = (.12+g()*.3)*Math.max(W,H), q = c.createRadialGradient(X,Y,0,X,Y,R), l = g() > .5; q.addColorStop(0, l ? "rgba(150,178,220,.09)" : "rgba(4,10,26,.13)"); q.addColorStop(1, l ? "rgba(150,178,220,0)" : "rgba(4,10,26,0)"); c.fillStyle = q; c.fillRect(0,0,W,H); }
+  const q = c.createRadialGradient(W/2,H*.42,0,W/2,H*.42,Math.hypot(W,H)*.62); q.addColorStop(0,"rgba(170,196,235,.12)"); q.addColorStop(.5,"rgba(20,30,60,0)"); q.addColorStop(1,"rgba(2,6,18,.6)"); c.fillStyle = q; c.fillRect(0,0,W,H); S.imageSmoothingQuality = "high"; S.drawImage(z,0,0,W,H); S.restore();
+}
+
+// Cut each letter into slanted rows, then cut each row into stitches. Neighbouring rows are staggered, the way a machine does a fill.
+function plan(W, H, text, midY) {
+  const m = document.createElement("canvas"); m.width = W; m.height = H; const x = m.getContext("2d",{willReadFrequently:true}); let s = Math.min(H*.42, 520*W/1000); const F = () => x.font = `800 ${s}px Bri, sans-serif`;
+  F(); const w0 = x.measureText(text).width + text.length*s*.035; s = Math.min(s, s*W*.86/w0); F();
+  const gap = s*.035, tot = [...text].reduce((a,ch) => a+x.measureText(ch).width+gap,-gap), mt = x.measureText(text), base = midY+(mt.actualBoundingBoxAscent-mt.actualBoundingBoxDescent)/2; let X = (W-tot)/2;
+  const step = Math.max(1.5, s/118), max = s*.24, out = [], r = rnd(11); let box = [W,H,0,0];
+  [...text].forEach((ch,li) => {
+    const w = x.measureText(ch).width; if (ch.trim()) {
+      x.clearRect(0,0,W,H); x.fillStyle = "#000"; x.fillText(ch,X,base); const x0 = Math.max(0,Math.floor(X-s*.1)), x1 = Math.min(W,Math.ceil(X+w+s*.1)), y0 = Math.max(0,Math.floor(base-s*1.05)), y1 = Math.min(H,Math.ceil(base+s*.4)), bw = x1-x0, bh = y1-y0, d = x.getImageData(x0,y0,bw,bh).data, inn = (a,b) => a >= 0 && b >= 0 && a < bw && b < bh && d[((b|0)*bw+(a|0))*4+3] > 127;
+      const A = li%2 ? .42 : -.42, co = Math.cos(A), si = Math.sin(A), R = Math.hypot(bw,bh)/2, ox = bw/2, oy = bh/2; let row = 0;
+      for (let v = -R; v < R; v += step, row++) { const runs = []; let st = null;
+        for (let u = -R; u <= R; u += .75) { const h = inn(ox+u*co-v*si, oy+u*si+v*co); if (h && st === null) st = u; if (!h && st !== null) { if (u-st > step) runs.push([st,u]); st = null; } }
+        for (const [a,b] of runs) { const e = s*.006, len = b-a+e*2, cuts = [a-e-r()*e]; if (len > max*1.25) { for (let p = a+max*(.35+(row%3)*.3); p < b-max*.28; p += max) cuts.push(p+(r()-.5)*max*.12); } cuts.push(b+e+r()*e);
+          const seg = []; for (let i = 1; i < cuts.length; i++) { const P = u => [x0+ox+u*co-v*si, y0+oy+u*si+v*co]; seg.push([...P(cuts[i-1]),...P(cuts[i]),(r()-.5)*.16+(li%2 ? .03 : -.05),step]); } if (row%2) seg.reverse().forEach(q => [q[0],q[1],q[2],q[3]] = [q[2],q[3],q[0],q[1]]); out.push(...seg); } }
+      box = [Math.min(box[0],X),Math.min(box[1],y0),Math.max(box[2],X+w),Math.max(box[3],y1)];
+    } X += w+gap; });
+  return { out, s, step };
+}
+function stitch(c, q, C) {
+  const [a,b,x,y,k,w] = q, L = Math.hypot(x-a,y-b) || 1, nx = -(y-b)/L, ny = (x-a)/L; c.lineCap = "round";
+  c.strokeStyle = "rgba(3,7,20,.34)"; c.lineWidth = w*1.7; c.beginPath(); c.moveTo(a+w*.9,b+w*1.3); c.lineTo(x+w*.9,y+w*1.3); c.stroke();
+  const g = c.createLinearGradient(a,b,x,y); g.addColorStop(0,sh(C,-.46+k)); g.addColorStop(.18,sh(C,-.12+k)); g.addColorStop(.5,sh(C,Math.min(.4,.14+k))); g.addColorStop(.82,sh(C,-.14+k)); g.addColorStop(1,sh(C,-.5+k));
+  c.strokeStyle = g; c.lineWidth = w*1.22; c.beginPath(); c.moveTo(a,b); c.lineTo(x,y); c.stroke();
+  c.strokeStyle = `rgba(255,255,255,${.2+k*.6})`; c.lineWidth = w*.26; const i = ny < 0 ? 1 : -1; c.beginPath(); c.moveTo(a+(x-a)*.24+nx*w*.3*i,b+(y-b)*.24+ny*w*.3*i); c.lineTo(a+(x-a)*.74+nx*w*.3*i,b+(y-b)*.74+ny*w*.3*i); c.stroke();
+}
+function needle(x, y, s, t, C) {
+  const up = Math.abs(Math.sin(t*.045))*s*.16, h = s*.62; cx.save(); cx.lineCap = "round";
+  cx.strokeStyle = "rgba(0,5,20,.35)"; cx.lineWidth = s*.03; cx.beginPath(); cx.moveTo(x+s*.02,y+s*.02); cx.lineTo(x+s*.3+up*.6,y-h*.35-up*.3); cx.stroke();
+  const g = cx.createLinearGradient(x-s*.02,0,x+s*.02,0); g.addColorStop(0,"#7d8796"); g.addColorStop(.4,"#fff"); g.addColorStop(1,"#667080"); cx.fillStyle = g; const Y = y-up; cx.beginPath(); cx.moveTo(x,Y); cx.lineTo(x+s*.017,Y-s*.13); cx.lineTo(x+s*.017,Y-h); cx.lineTo(x-s*.017,Y-h); cx.lineTo(x-s*.017,Y-s*.13); cx.fill();
+  cx.fillStyle = "#1b2a44"; cx.beginPath(); cx.ellipse(x,Y-s*.1,s*.005,s*.022,0,0,7); cx.fill();
+  cx.strokeStyle = sh(C,-.05); cx.lineWidth = Math.max(1.5,s*.009); cx.beginPath(); cx.moveTo(x,Y-s*.1); cx.bezierCurveTo(x+s*.14,Y-s*.2,x+s*.03,Y-h*.8,x+s*.12,Y-h*1.5); cx.stroke(); cx.restore();
+}
+function tick(n) { if (!sound || sound.ctx.state !== "running") return; const a = sound.ctx, t = a.currentTime; for (let i = 0; i < n; i++) { const o = a.createBufferSource(), g = a.createGain(), f = a.createBiquadFilter(); o.buffer = sound.buf; f.type = "bandpass"; f.frequency.value = 1500+Math.random()*700; f.Q.value = 2.2; g.gain.value = .16; o.connect(f).connect(g).connect(a.destination); o.start(t+i*.05); } }
+
+const buf = document.createElement("canvas"); let done = 0, wait = 0;
+function start(anim) {
+  cancelAnimationFrame(raf); const D = Math.min(devicePixelRatio||1,2), W = cv.width = Math.round(innerWidth*D), H = cv.height = Math.round(innerHeight*D); buf.width = W; buf.height = H; const b = buf.getContext("2d"); denim(b,W,H,D); cx.drawImage(buf,0,0); clearTimeout(wait); wait = setTimeout(() => sew(anim,D,W,H,b),0);
+}
+function sew(anim,D,W,H,b) {
+  const top = 64*D, bot = $("f").getBoundingClientRect().top*D; job = plan(W,H,word,(top+bot)/2); const C = rgb(col), N = job.out.length; done = 0; cv.setAttribute("aria-label",`The word ${word} embroidered on denim in ${T.find(t => t[1] === col)[0].toLowerCase()} thread`);
+  if (!anim || still) { job.out.forEach(q => stitch(b,q,C)); done = N; cx.drawImage(buf,0,0); return; }
+  const secs = Math.min(9,2.5+word.length*.85); let t0 = 0, last = 0;
+  const fr = t => { t0 ||= t; const p = Math.min(1,(t-t0)/1000/secs), to = Math.floor(N*(p < .06 ? p*p/.12 : p-.03 + (p > .9 ? (p-.9)*.3 : 0))); for (; done < Math.min(N,to); done++) stitch(b,job.out[done],C); cx.drawImage(buf,0,0);
+    if (t-last > 100 && done < N) { tick(2); last = t; } if (p < 1) { const q = job.out[Math.min(done,N-1)]; if (q) needle(q[2],q[3],job.s,t,C); raf = requestAnimationFrame(fr); } else { for (; done < N; done++) stitch(b,job.out[done],C); cx.drawImage(buf,0,0); $("say").textContent = `${word}, ${N.toLocaleString("en-ZA")} stitches.`; } };
+  raf = requestAnimationFrame(fr);
+}
+T.forEach(([n,h]) => { const b = document.createElement("button"); b.type = "button"; b.style.background = h; b.setAttribute("aria-label",n); b.setAttribute("aria-pressed",h === col); b.onclick = () => { col = h; [...$("sw").children].forEach(z => z.setAttribute("aria-pressed",z === b)); start(true); }; $("sw").append(b); });
+$("f").onsubmit = e => { e.preventDefault(); word = $("t").value.trim() || "hello"; $("t").blur(); location.hash = encodeURIComponent(word); start(true); };
+$("s").onclick = () => { if (!sound) { const a = new AudioContext(), n = a.sampleRate*.03|0, B = a.createBuffer(1,n,a.sampleRate), d = B.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random()*2-1)*(1-i/n)**3; sound = { ctx:a, buf:B }; } else sound.ctx.state === "running" ? sound.ctx.suspend() : sound.ctx.resume(); const o = $("s").getAttribute("aria-pressed") !== "true"; $("s").setAttribute("aria-pressed",o); if (o) start(true); };
+$("dl").onclick = () => { const c = document.createElement("canvas"); c.width = 1080; c.height = 1350; const x = c.getContext("2d"); denim(x,1080,1350,1.4); const p = plan(1080,1350,word,675), C = rgb(col); p.out.forEach(q => stitch(x,q,C)); c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "stitched.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href),4000); $("say").textContent = "Picture saved."; }); };
+let rz, lw = innerWidth; addEventListener("resize",() => { if (innerWidth === lw && matchMedia("(pointer:coarse)").matches) return; lw = innerWidth; clearTimeout(rz); rz = setTimeout(() => start(false),200); });
+try { const h = decodeURIComponent(location.hash.slice(1)).trim().slice(0,14); if (h) word = $("t").value = h; } catch {}
+document.fonts.load("800 40px Bri").finally(() => start(true));
+})();
+</script>
+</body>
+</html>

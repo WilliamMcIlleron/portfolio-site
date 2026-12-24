@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See your ad in 30 seconds | William McIlleron</title>
+<meta name="description" content="Type your business name, add a photo and see three Facebook and Instagram ads straight away. Free to download. Your photo never leaves your phone.">
+<meta property="og:title" content="See your ad in 30 seconds">
+<meta property="og:description" content="Type your business name, add a photo, get three ads. Free to download.">
+<meta property="og:image" content="https://williammcilleron.com/og.png">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bri;src:url(/fonts/bricolage-var.woff2) format('woff2');font-weight:600 800;font-display:swap}
+@font-face{font-family:DM;src:url(/fonts/dmsans-var.woff2) format('woff2');font-weight:400 600;font-display:swap}
+:root{--green:#5fbf95;--ink:#14171a;--dim:#454f4a;--panel:#e4f3eb}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 DM,system-ui,sans-serif;color:var(--ink);background:var(--green)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 20px 64px}
+.home{font:800 20px/1 Bri,system-ui;letter-spacing:-.03em;text-decoration:none;display:inline-block;padding:6px 0}
+h1,h2{font-family:Bri,system-ui;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(56px,8.2vw,122px);line-height:.88;letter-spacing:-.05em;margin:18px 0 18px;max-width:8ch}
+.lede{max-width:40ch;font-size:19px}
+form{background:#fff;border-radius:28px;padding:26px 22px;margin-top:30px;display:grid;gap:18px}
+label,legend{font-weight:600;font-size:16px;display:block;margin-bottom:6px;padding:0}
+input[type=text]{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--panel);font:500 17px DM,system-ui;color:var(--ink);padding:0 16px}
+input::placeholder{color:#56635c}
+.two{display:grid;gap:18px}
+fieldset{border:0;padding:0;min-width:0}
+.facts{display:grid;gap:8px}
+.cols{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sw{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.own{position:relative;overflow:hidden;min-height:44px;padding:0 16px;border-radius:14px;background:var(--panel);display:inline-flex;align-items:center;font-weight:600;margin:0;cursor:pointer}
+.own input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.own:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.file{min-height:64px;border-radius:14px;background:var(--panel);position:relative;display:flex;align-items:center;padding:8px 16px;font-weight:600}
+.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.file:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.small{font-size:15px;color:var(--dim);margin-top:6px}
+.side{margin-top:30px}
+.phone{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 26px 60px rgba(17,72,49,.32);max-width:440px;margin:0 auto}
+.who{display:flex;gap:10px;align-items:center;padding:14px 16px 10px;font-size:15px;line-height:1.25}
+.who i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 19px Bri}
+.who b,.bar span{overflow-wrap:anywhere}
+.who small{display:block;color:#5a5a5a;font-size:14px}
+.cap{padding:0 16px 12px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+canvas{display:block;width:100%;height:auto;aspect-ratio:4/5}
+#big{touch-action:pan-y}
+#big.drag{cursor:grab}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eef0f2;padding:12px 16px;font-size:15px}
+.bar b{background:#dadde1;border-radius:9px;padding:9px 13px;white-space:nowrap}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:440px;margin:0 auto 14px}
+.thumbs button{border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:none;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.thumbs button[aria-pressed=true]{box-shadow:0 0 0 3px var(--green),0 0 0 6px var(--ink)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:16px auto 0}
+.b{min-height:52px;border:0;border-radius:14px;background:#fff;color:var(--ink);font:600 16px DM,system-ui;cursor:pointer;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;transition:transform .12s}
+.b:active{transform:scale(.97)}
+.b.k{background:var(--ink);color:#fff}
+#said{max-width:440px;margin:10px auto 0;min-height:24px;font-weight:600;font-size:15px}
+.end{background:var(--ink);color:#fff;padding:88px 20px 96px}
+.end>div{max-width:1168px;margin:0 auto;display:grid;gap:26px}
+.end h2{font-size:clamp(46px,6.8vw,100px);line-height:.9;letter-spacing:-.045em;max-width:9ch}
+.end p{max-width:46ch;font-size:19px}
+.end .b{background:var(--green);color:var(--ink);min-height:58px;padding:0 28px;font-size:18px;margin-top:26px}
+.end .small{color:#c3ccc7;margin-top:26px;font-size:15px}
+.end :focus-visible{outline-color:#fff}
+@media(max-width:999px){.thumbs{position:sticky;top:0;z-index:3;background:var(--green);padding:8px 4px 10px;grid-template-columns:repeat(3,76px);justify-content:center;max-width:none;margin:16px -20px 0;order:1}.side,.main{display:contents}.grid{display:flex;flex-direction:column}form{order:2;margin-top:10px}.phone{order:3;margin-top:28px;width:100%}.acts{order:4;width:100%}#said{order:5;width:100%}}
+@media(min-width:1000px){.wrap{padding:26px 36px 96px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:72px}.side{margin-top:0;position:sticky;top:22px;align-self:start}.two{grid-template-columns:1fr 1fr}form{padding:32px}.end{padding:120px 36px}.end>div{grid-template-columns:1.1fr .9fr;align-items:end}.phone{max-width:372px}.thumbs,.acts,#said{max-width:372px}.thumbs{grid-template-columns:repeat(3,88px);justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <a class="home" href="/">William McIlleron</a>
+  <div class="grid">
+    <div class="main">
+      <h1>See your ad now</h1>
+      <p class="lede">Fill in your business and watch three ads build themselves. Free to download and use.</p>
+    <form id="f" autocomplete="off">
+      <div class="two">
+        <div><label for="n">Business name</label><input type="text" id="n" maxlength="34" placeholder="Your business"></div>
+        <div><label for="a">Area</label><input type="text" id="a" maxlength="26" placeholder="Your suburb or town"></div>
+      </div>
+      <div class="two">
+        <div><label for="w">What do you do?</label><input type="text" id="w" maxlength="30" placeholder="Pool cleaning"></div>
+        <div><label for="o">Your best reason to choose you</label><input type="text" id="o" maxlength="44" placeholder="Your weekend is for swimming"></div>
+      </div>
+      <div><label for="p">Photo</label><div class="file"><span id="pt">Choose your best photo</span><input type="file" id="p" accept="image/*"></div><p class="small">It stays on your device. Nothing is uploaded.</p></div>
+      <fieldset><legend>Colour</legend><div class="cols" id="cols"></div></fieldset>
+      <fieldset><legend>Three true things about you</legend><div class="facts">
+        <input type="text" id="f1" maxlength="38" aria-label="First fact" placeholder="Same day every week">
+        <input type="text" id="f2" maxlength="38" aria-label="Second fact" placeholder="Chemicals included">
+        <input type="text" id="f3" maxlength="38" aria-label="Third fact" placeholder="Book on WhatsApp"></div></fieldset>
+    </form>
+    </div>
+    <div class="side">
+      <div class="thumbs" id="thumbs" role="group" aria-label="Choose an ad"></div>
+      <div class="phone">
+        <div class="who"><i id="av" aria-hidden="true"></i><span><b id="bn"></b><small>Sponsored</small></span></div>
+        <p class="cap" id="cap"></p>
+        <canvas id="big" width="1080" height="1350" role="img"></canvas>
+        <div class="bar"><span id="bn2"></span><b>Send message</b></div>
+      </div>
+      <div class="acts"><button class="b" id="next" type="button">New headline</button><button class="b k" id="dl" type="button">Download this ad</button></div>
+      <p id="said" role="status"></p>
+    </div>
+  </div>
+</div>
+<section class="end"><div>
+  <h2>Now get it seen</h2>
+  <div><p>The picture is the easy part. I set up who sees it, watch what it costs per message, and change what isn’t working. You pay Meta directly, up to a limit you set.</p>
+  <a class="b" id="wa" href="https://wa.me/27723555350">WhatsApp me your ad</a>
+  <p class="small">A January campaign is R3,500, or R2,000 if the ads carry on from February at R3,500 a month.</p></div>
+</div></section>
+</main>
+<script>
+(() => {
+const $ = i => document.getElementById(i), W = 1080, H = 1350;
+const EX = { n:"Your business", a:"your area", w:"Pool cleaning", o:"Your weekend is for swimming", f1:"Same day every week", f2:"Chemicals included", f3:"Book on WhatsApp" };
+const COL = [["Tomato","#c8321f"],["Cobalt","#1f4fd1"],["Bottle green","#14573d"],["Sunflower","#f5bd1f"],["Plum","#6a2560"],["Black","#17181a"]];
+let col = COL[1][1], photo = null, sample = false, fx = .5, fy = .4, cur = 0, own = false, turn = [0,0,0];
+
+const lum = h => { const f = v => (v/=255) <= .03928 ? v/12.92 : ((v+.055)/1.055)**2.4, n = parseInt(h.slice(1),16); return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255); };
+const ratio = (a,b) => { const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+const mix = (h,t,k) => { const a = parseInt(h.slice(1),16), b = parseInt(t.slice(1),16); return "#" + [16,8,0].map(s => Math.round((a>>s&255)*(1-k)+(b>>s&255)*k).toString(16).padStart(2,"0")).join(""); };
+const on = c => ratio(c,"#ffffff") >= 4.5 ? "#ffffff" : "#111111";
+const v = k => $(k).value.trim() || EX[k];
+// Example facts only show on the untouched example, never in someone's own ad.
+const facts = () => ["f1","f2","f3"].map(k => $("w").value.trim() || $("o").value.trim() ? $(k).value.trim() : v(k)).filter(Boolean);
+const low = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase()+s.slice(1) : s;
+const up = s => s && s[0].toUpperCase()+s.slice(1);
+
+// Headlines only rearrange what the owner typed, so an ad can't claim something they didn't say.
+const heads = [
+  () => [v("o"), up(v("w"))+" in "+v("a"), "Meet "+v("n")],
+  () => [up(v("w"))+" in "+v("a"), "Why "+v("n")+"?", "What you get"],
+  () => ["Looking for "+low(v("w"))+"?", "In "+v("a")+"? So are we.", up(v("w"))+", sorted"] ];
+const head = i => { const h = heads[i](); return h[turn[i] % h.length]; };
+const sub = i => { const h = head(i), place = up(v("w"))+" in "+v("a"); return i === 0 ? (h === place ? v("o") : place) : v("o"); };
+
+function wrap(c, t, w) {
+  const words = t.split(/\s+/), greedy = m => { const L = [""]; for (const x of words) { const q = L.at(-1) ? L.at(-1)+" "+x : x; if (c.measureText(q).width <= m || !L.at(-1)) L[L.length-1] = q; else L.push(x); } return L; };
+  let best = greedy(w), n = best.length; if (best.some(l => c.measureText(l).width > w)) return null;
+  for (let m = w; m > w*.45; m -= 20) { const g = greedy(m); if (g.length > n || g.some(l => c.measureText(l).width > m)) break; best = g; }
+  return best;
+}
+function fit(c, t, w, h, max) {
+  for (let s = max; s > 44; s = Math.floor(s*.95)) { c.font = `800 ${s}px Bri, sans-serif`; if ("letterSpacing" in c) c.letterSpacing = -s*.035+"px"; const L = wrap(c,t,w); if (L && L.length*s*.94 <= h) return { L, s }; }
+  return { L:[t], s:44 };
+}
+function text(c, L, s, x, y) { L.forEach((l,i) => c.fillText(l, x, y + s*.8 + i*s*.94)); return y + L.length*s*.94; }
+function plain(c, t, size, weight, x, y, w) { c.font = `${weight} ${size}px DM, sans-serif`; if ("letterSpacing" in c) c.letterSpacing = "0px"; const L = wrap(c,t,w) || [t]; L.forEach((l,i) => c.fillText(l,x,y+size+i*size*1.28)); return y + L.length*size*1.28; }
+function pic(c, x, y, w, h, r) {
+  const k = Math.max(w/photo.width, h/photo.height), pw = photo.width*k, ph = photo.height*k;
+  c.save(); c.beginPath(); c.roundRect(x,y,w,h,r||0); c.clip(); c.drawImage(photo, x-(pw-w)*fx, y-(ph-h)*fy, pw, ph); c.restore();
+}
+function btn(c, x, y, bg, fg) { c.font = "600 38px DM, sans-serif"; if ("letterSpacing" in c) c.letterSpacing = "0px"; const w = c.measureText("Send message").width+92; c.fillStyle = bg; c.beginPath(); c.roundRect(x,y,w,96,48); c.fill(); c.fillStyle = fg; c.fillText("Send message", x+46, y+61); }
+
+function draw(cv, i) {
+  const c = cv.getContext("2d"), f = on(col), dark = mix(col,"#0b0c0d",.86), M = 76;
+  c.setTransform(cv.width/W,0,0,cv.width/W,0,0); c.textBaseline = "alphabetic";
+  if (i === 0 && photo) {
+    pic(c,0,0,W,H); const g = c.createLinearGradient(0,0,0,H); [[0,.55],[.1,.3],[.24,0],[.38,0],[.55,.32],[.72,.74],[.88,.92],[1,.95]].forEach(([p,a]) => g.addColorStop(p,`rgba(8,9,10,${a})`)); c.fillStyle = g; c.fillRect(0,0,W,H);
+    c.fillStyle = "#fff"; plain(c, v("n"), 36, 600, M, 58, W-M*2);
+    const t = fit(c, head(0), W-M*2, 440, 158); c.font = `500 40px DM, sans-serif`; const sl = (wrap(c, sub(0), W-M*2)||[""]).length, by = H-M-96, sy = by-40-sl*51, hy = sy-22-t.L.length*t.s*.94;
+    c.font = `800 ${t.s}px Bri, sans-serif`; if ("letterSpacing" in c) c.letterSpacing = -t.s*.035+"px"; text(c,t.L,t.s,M,hy); plain(c, sub(0), 40, 500, M, sy, W-M*2); btn(c, M, by, col, f);
+  } else if (i === 1) {
+    c.fillStyle = dark; c.fillRect(0,0,W,H); let y = 60; if (photo) { pic(c,0,0,W,500); y = 550; }
+    c.fillStyle = "#fff"; y = plain(c, v("n"), 34, 600, M, y, W-M*2) + 26;
+    const fs = facts(), fy0 = H-M-96-44-fs.length*76, t = fit(c, head(1), W-M*2, fy0-y-20, photo ? 116 : 170);
+    const top = photo ? y : y + (fy0-y-t.L.length*t.s*.94)/2; text(c,t.L,t.s,M,top);
+    fs.forEach((s,k) => { c.fillStyle = ratio(col,dark) > 3 ? col : "#fff"; c.beginPath(); c.roundRect(M, fy0+k*76+13, 12, 34, 6); c.fill(); c.fillStyle = "#fff"; plain(c, s, 39, 600, M+36, fy0+k*76, W-M*2-36); });
+    btn(c, M, H-M-96, col, f);
+  } else {
+    const bg = i === 2 && !photo ? f : col, fg = i === 2 && !photo ? (f === "#ffffff" ? col : "#ffffff") : f;
+    c.fillStyle = bg; c.fillRect(0,0,W,H); c.fillStyle = fg; plain(c, v("n"), 36, 600, M, 58, W-M*2);
+    const boxH = photo ? 420 : 0, t = fit(c, head(i), W-M*2, photo ? 380 : 720, photo ? 150 : 210); c.fillStyle = fg;
+    const area = H-M-96-150-boxH-(photo?40:0), need = t.L.length*t.s*.94+100; let y = 140 + Math.max(0,(area-need)/2); y = text(c,t.L,t.s,M,y);
+    plain(c, sub(i), 42, 500, M, y+22, W-M*2); if (photo) pic(c, M, H-M-96-44-boxH, W-M*2, boxH, 40);
+    btn(c, M, H-M-96, fg, bg);
+  }
+}
+
+const th = [0,1,2].map(i => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = '<canvas width="324" height="405"></canvas>'; b.onclick = () => { cur = i; paint(); }; $("thumbs").append(b); return b; });
+let q = 0, tq = 0;
+function paint() {
+  cancelAnimationFrame(q); q = requestAnimationFrame(() => {
+    draw($("big"), cur); $("big").setAttribute("aria-label", `Ad for ${v("n")}: ${head(cur)}. ${cur === 1 ? facts().join(", ") : sub(cur)}`);
+    $("big").classList.toggle("drag", !!photo);
+    clearTimeout(tq); let ti = 0; const nx = () => { draw(th[ti].firstChild, ti); if (++ti < 3) tq = setTimeout(nx,0); }; tq = setTimeout(nx,0);
+    th.forEach((b,i) => { b.setAttribute("aria-pressed", i === cur); b.setAttribute("aria-label", `Ad ${i+1}: ${head(i)}`); });
+    $("bn").textContent = $("bn2").textContent = v("n"); $("av").textContent = v("n")[0].toUpperCase(); $("av").style.cssText = `background:${col};color:${on(col)}`;
+    $("cap").textContent = `${v("o").replace(/[.!]$/,"")}. ${up(v("w"))} in ${v("a")}.`;
+    $("wa").href = "https://wa.me/27723555350?text=" + encodeURIComponent(`Hi William, I made an ad on your site${$("n").value.trim() ? " for "+$("n").value.trim() : ""}. The headline is "${head(cur)}". Can you help me run it?`);
+  });
+}
+function swatches() {
+  $("cols").innerHTML = ""; const all = [...COL]; if (own) all.unshift(["From your photo", own]);
+  all.forEach(([n,h]) => { const b = document.createElement("button"); b.type = "button"; b.className = "sw"; b.style.background = h; b.setAttribute("aria-label", n); b.setAttribute("aria-pressed", h === col); b.onclick = () => { col = h; swatches(); paint(); $("cols").querySelector("[aria-pressed=true]").focus(); }; $("cols").append(b); });
+  const l = document.createElement("label"); l.className = "own"; l.innerHTML = '<span>Your own</span><input type="color" aria-label="Your own colour">'; l.lastChild.value = col;
+  l.lastChild.oninput = e => { col = e.target.value; [...$("cols").querySelectorAll(".sw")].forEach(b => b.setAttribute("aria-pressed","false")); paint(); }; $("cols").append(l);
+}
+// Most common strong colour in the photo, darkened until white text is readable on it.
+function pull(im) {
+  const c = document.createElement("canvas"); c.width = c.height = 48; const x = c.getContext("2d",{willReadFrequently:true}); x.drawImage(im,0,0,48,48); const d = x.getImageData(0,0,48,48).data, m = {};
+  for (let i = 0; i < d.length; i += 4) { const a = [d[i],d[i+1],d[i+2]], s = Math.max(...a)-Math.min(...a); if (s < 60) continue; const k = a.map(z => z>>5).join(); (m[k] ||= [0,0,0,0]); m[k][0] += s; a.forEach((z,j) => m[k][j+1] += z*s); }
+  const t = Object.values(m).sort((a,b) => b[0]-a[0])[0]; if (!t) return false;
+  let h = "#" + [1,2,3].map(j => Math.round(t[j]/t[0]).toString(16).padStart(2,"0")).join(""); while (ratio(h,"#ffffff") < 4.6) h = mix(h,"#000000",.06); return h;
+}
+$("p").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try { const im = await createImageBitmap(file), k = Math.min(1, 2000/Math.max(im.width,im.height)); photo = k < 1 ? await createImageBitmap(im,{resizeWidth:Math.round(im.width*k),resizeHeight:Math.round(im.height*k),resizeQuality:"high"}) : im;
+    sample = false; fx = .5; fy = .4; own = pull(photo); if (own) col = own; $("pt").textContent = "Change photo"; $("said").textContent = "Drag the ad to move your photo."; swatches(); paint();
+  } catch { $("said").textContent = "That file didn’t open as a photo. Try a JPG or PNG."; }
+};
+let g = null; const big = $("big");
+big.onpointerdown = e => { if (photo) { g = [e.clientX,e.clientY,fx,fy]; big.setPointerCapture(e.pointerId); } };
+big.onpointermove = e => { if (!g) return; const r = big.getBoundingClientRect(), z = x => Math.min(1,Math.max(0,x)); fx = z(g[2]-(e.clientX-g[0])/r.width); fy = z(g[3]-(e.clientY-g[1])/r.height); paint(); };
+big.onpointerup = big.onpointercancel = () => g = null;
+$("next").onclick = () => { turn[cur]++; paint(); };
+$("dl").onclick = () => { const miss = [["n","your business name"],["a","your area"],["w","what you do"],["o","your best reason"]].find(([k]) => !$(k).value.trim()); if (miss) { $("said").textContent = `Add ${miss[1]} first, then download.`; $(miss[0]).focus(); return; } const c = document.createElement("canvas"); c.width = W; c.height = H; draw(c,cur); c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = (v("n").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"my")+`-ad-${cur+1}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href),4000); $("said").textContent = "Downloaded, sized for the Facebook and Instagram feed."; },"image/png"); };
+const drop = () => { if (sample) { sample = false; photo = null; $("said").textContent = ""; } };
+$("f").oninput = e => { if (["w","o"].includes(e.target.id)) drop(); paint(); }; $("f").onsubmit = e => e.preventDefault();
+// A link can arrive filled in: /try/#n=Name&a=Area&w=Trade&o=Reason&f1=..&c=1f4fd1 (the part after # is never sent to a server)
+const u = new URLSearchParams(location.hash.slice(1)); ["n","a","w","o","f1","f2","f3"].forEach(k => u.get(k) && ($(k).value = u.get(k).slice(0,$(k).maxLength))); if (/^[0-9a-f]{6}$/i.test(u.get("c")||"")) col = "#"+u.get("c");
+swatches();
+// Example photo, so the page opens on a finished ad. It goes as soon as someone types their own trade or reason.
+if (!$("w").value && !$("o").value) { const im = new Image(); im.onload = () => { if (!photo && !$("w").value && !$("o").value) { photo = im; sample = true; fy = .55; $("said").textContent = "Example photo. Add your own."; paint(); } }; im.src = "/demos/booking/img/water-feature-800.webp"; }
+Promise.all([document.fonts.load("800 40px Bri"),document.fonts.load("600 40px DM")]).then(paint);
+})();
+</script>
+</body>
+</html>

@@ -243,6 +243,15 @@
         }
     }
 
+    /* ---- /?site=<address>#audit: arriving from the study page ------------- */
+
+    var asked = $('auditUrl') && new URLSearchParams(location.search).get('site');
+    if (asked) {
+        $('auditUrl').value = asked.trim().slice(0, 200);
+        $('auditUrl').focus({ preventScroll: true });  // focusing also loads the bot check
+        $('audit').scrollIntoView();
+    }
+
     /* ---- /check/<id> ------------------------------------------------------ */
 
     var shared = $('sharedReport');

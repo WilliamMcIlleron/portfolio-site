@@ -174,7 +174,7 @@ async function runAudit({ url, env, send, t0, ipPrefix }) {
 
     // The checks are pure and in memory, so these three steps land within milliseconds.
     await send({ type: 'step', id: 'phone', label: STEPS.phone });
-    const { facts, jsHeavy } = runChecks({ html: page.html, finalUrl: page.finalUrl, httpRedirects, bytes: page.bytes });
+    const { facts, jsHeavy } = runChecks({ html: page.html, finalUrl: page.finalUrl, httpRedirects, bytes: page.bytes, robots: page.headers?.['x-robots-tag'] });
     page.html = ''; // the page itself is never kept or stored
     await send({ type: 'step', id: 'buttons', label: STEPS.buttons });
     await send({ type: 'step', id: 'google', label: STEPS.google });

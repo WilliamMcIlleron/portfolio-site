@@ -123,7 +123,7 @@ export async function fetchPage(input, deps = {}) {
             host: g.host,
             finalUrl: url,
             status: res.status,
-            headers: { 'content-type': type, 'strict-transport-security': res.headers.get('strict-transport-security') || '' },
+            headers: { 'content-type': type, 'x-robots-tag': res.headers.get('x-robots-tag') || '', 'strict-transport-security': res.headers.get('strict-transport-security') || '' },
             html: body.text,
             bytes: body.bytes,
             truncated: body.truncated,

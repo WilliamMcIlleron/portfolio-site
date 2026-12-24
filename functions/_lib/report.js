@@ -10,11 +10,21 @@
    ========================================================================== */
 
 const ORDER = [
+    'hacked', 'page_error', 'hidden', 'wrong_call', 'wrong_whatsapp', 'wrong_email', 'template_text',
     'secure', 'phone_fit', 'one_tap', 'contact_details', 'booking',
-    'search_text', 'business_details', 'tracking', 'current', 'speed',
+    'search_text', 'business_details', 'tracking', 'dead_stats', 'current', 'speed',
 ];
 
 const COPY = {
+    // Mistakes (mistakes.js): only ever reported when found.
+    hacked: { fail: (f) => `Your page's code mentions "${f.what}" several times. If you didn't put that there, your site has probably been hacked.` },
+    page_error: { fail: (f) => `Visitors can see an error on your page: "${f.what}".` },
+    hidden: { fail: () => 'Your home page tells Google not to list it, so people searching for you may not find it.' },
+    wrong_call: { fail: (f) => `Your call button is wrong: it ${f.what}.` },
+    wrong_whatsapp: { fail: (f) => `Your WhatsApp button won't reach you: it ${f.what}.` },
+    wrong_email: { fail: (f) => `Your email link opens a blank address: "${f.what}".` },
+    template_text: { fail: (f) => `There's leftover template text on your page: "${f.what}".` },
+    dead_stats: { fail: () => 'Your visitor stats use the old Google Analytics, which stopped counting in 2023.' },
     secure: {
         pass: () => 'Your site opens on a secure (https) address.',
         fail: () => "Browsers show 'Not secure' next to your address before a customer sees the page.",
