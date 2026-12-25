@@ -107,6 +107,12 @@ h1{font-size:clamp(56px,11.5vw,150px);max-width:9ch;margin:0}
 .opt span{border-radius:12px;padding:14px 20px;font-weight:600;font-size:17px}.opt span:hover{background:#5fbf95}.opt input:checked+span{background:var(--ink);color:#fff}
 .bar{border-top:2px solid var(--ink)}.btn{border-radius:12px;padding:17px 24px}.score-n{color:var(--ink);letter-spacing:-.06em}.gap{border-top:2px solid var(--ink)}.offer,.allgood,.gap .fix{border-radius:20px}
 @media(min-width:960px){.q{grid-template-columns:1fr 1fr;column-gap:56px}.q .qt{grid-row:1/span 2}.q .hint,.opts{grid-column:2}.opts{margin-top:0;align-content:start}}
+.thanks:focus { outline: none; }
+.thanks h3 { margin: 18px 0 0; font: 800 28px/1.15 var(--head); letter-spacing: -.03em; }
+.thanks p { margin: 10px 0 0; max-width: 58ch; }
+.send { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.btn.alt { background: var(--panel); color: var(--ink); }
+.summary { margin: 24px 0 0; padding: 18px 20px; border-radius: 20px; background: var(--panel); font: 400 15px/1.55 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -161,9 +167,20 @@ h1{font-size:clamp(56px,11.5vw,150px);max-width:9ch;margin:0}
             <input type="checkbox" id="f-ok" name="consent" required>
             <label for="f-ok">I agree that William McIlleron may use my name, business name, contact details and these answers to send me my results and contact me about my Google profile. I can ask him to delete my details at any time by emailing william@williammcilleron.com. (POPIA)</label>
           </div>
-          <button type="submit" class="btn">Send me my list</button>
+          <button type="submit" class="btn">Review and send</button>
           <p class="status" id="lead-status" role="status" aria-live="polite"></p>
         </form>
+        <div class="thanks" id="thanks" hidden tabindex="-1">
+          <h3>Ready. One tap to send it.</h3>
+          <p>Nothing has been sent yet. Send the message below by WhatsApp or email, whichever you use more.</p>
+          <div class="send">
+            <a class="btn" id="send-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="btn alt" id="send-mail" href="#">Send by email</a>
+            <button class="btn alt" type="button" id="copy">Copy the message</button>
+          </div>
+          <pre class="summary" id="summary"></pre>
+          <button class="btn alt" type="button" id="edit">Change something</button>
+        </div>
       </section>
     </section>
   </main>
@@ -179,8 +196,8 @@ h1{font-size:clamp(56px,11.5vw,150px);max-width:9ch;margin:0}
 // check 7 (hours, categories, photos, booking link), checks 3 and 4 (one-tap action, out of hours),
 // check 9 (review replies), check 8 (review count), check 10 (freshness), check 13 (looks like one business).
 // Weights are William's priorities, not a Google ranking formula. They sum to 100.
-var LEAD_ENDPOINT = "{{LEAD_ENDPOINT}}"; // future Cloudflare Worker; left as a placeholder until it exists
 var LEAD_EMAIL = "william@williammcilleron.com";
+var WA = "27723555350"; // same number as /order/
 
 var Q = [
   { id: "hours", w: 12, q: "Are your opening hours on your profile, for every day you trade?",
@@ -292,7 +309,7 @@ function update() {
   progress.textContent = n + " of " + Q.length + " answered";
   go.setAttribute("aria-disabled", n === Q.length ? "false" : "true");
 }
-form.addEventListener("change", update);
+form.addEventListener("change", function () { update(); showLeadForm(); });
 
 function compute(a) {
   var score = 0, gaps = [];
@@ -325,6 +342,7 @@ form.addEventListener("submit", function (e) {
     el.focus({ preventScroll: true });
     return;
   }
+  showLeadForm();
   last = compute(a);
   last.answers = a;
   render(last);
@@ -393,14 +411,29 @@ document.getElementById("lead").addEventListener("submit", function (e) {
   Q.forEach(function (q, i) { lines.push((i + 1) + ". " + q.q + " " + q.opts[last.answers[q.id]][0]); });
   lines.push("", "Consent: agreed to be contacted about my Google profile (POPIA). I can ask for deletion at any time.");
   var body = lines.join("\n");
-  var payload = { tool: "profile-check", name: name, business: biz, contact: contact, score: last.score,
-    gaps: last.gaps.map(function (g) { return g.q.id; }), answers: last.answers, consent: true, at: new Date().toISOString() };
-  if (LEAD_ENDPOINT.indexOf("{{") === -1) {
-    fetch(LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(function () {});
-  }
-  var href = "mailto:" + LEAD_EMAIL + "?subject=" + encodeURIComponent("Google profile check: " + biz) + "&body=" + encodeURIComponent(body);
-  window.location.href = href;
-  status.textContent = "Your email app should open with everything filled in. Press send there and William will get it.";
+  showSend("Hi William, please send me my Google profile check.", "Google profile check: " + biz, body);
+});
+
+// Same send step as /order/: write the message out, then the visitor sends it themselves.
+function showSend(greeting, subject, body) {
+  document.getElementById("summary").textContent = body;
+  document.getElementById("send-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(greeting + "\n\n" + body);
+  document.getElementById("send-mail").href = "mailto:" + LEAD_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  document.getElementById("copy").textContent = "Copy the message";
+  document.getElementById("lead-status").textContent = "";
+  document.getElementById("lead").hidden = true;
+  document.getElementById("thanks").hidden = false;
+  document.getElementById("thanks").focus();
+}
+// Back to the form, also when the numbers or answers change, so an old message can't be sent.
+function showLeadForm() {
+  document.getElementById("thanks").hidden = true;
+  document.getElementById("lead").hidden = false;
+}
+document.getElementById("edit").addEventListener("click", function () { showLeadForm(); document.getElementById("f-name").focus(); });
+document.getElementById("copy").addEventListener("click", function () {
+  var b = this;
+  if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById("summary").textContent).then(function () { b.textContent = "Copied"; }, function () {});
 });
 </script>
 </body>
