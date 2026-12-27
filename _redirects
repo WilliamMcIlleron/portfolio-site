@@ -8,6 +8,7 @@
 # The audit checker's tests, helper modules and backend notes are repo files,
 # not site pages.
 /tests/*            /404.html  404
+/scripts/*          /reading/  302
 /functions/*        /404.html  404
 /AUDIT-BACKEND.md   /404.html  404
 /migrations/*       /404.html  404
