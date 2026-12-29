@@ -18,88 +18,59 @@
     <meta property="og:image" content="https://williammcilleron.com/me.webp">
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="/tap/william.webp?v=2ab6881d7c" as="image" type="image/webp" fetchpriority="high">
     <link rel="preload" href="/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/dmsans-var.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Styles are inline on purpose: this page is opened on mobile data by
-         someone standing up, and styles.css is 60 KB of other pages. The
-         tokens are copied from styles.css (dark theme). -->
+         someone standing up, and styles.css is 60 KB of other pages. -->
     <style>
         @font-face { font-family: 'Bricolage Grotesque'; src: url('/fonts/bricolage-var.woff2') format('woff2'); font-weight: 600 800; font-display: swap; }
         @font-face { font-family: 'DM Sans'; src: url('/fonts/dmsans-var.woff2') format('woff2'); font-weight: 400 600; font-display: swap; }
 
         :root {
             color-scheme: dark;
-            --paper: #14171a;
-            --ink: #e8ebe8;
-            --muted: #9aa39c;
-            --line: #6d7671;
-            --accent: #5fbf95;
-            --accent-hover: #7ad3ab;
-            --accent-ink: #0e1113;
-            --accent-wash: rgba(95, 191, 149, 0.10);
+            --paper: #14171a; --ink: #e8ebe8; --muted: #9aa39c; --line: #6d7671; --link: #5fbf95; --focus: #5fbf95; --edge: #5fbf95;
+            --go: #5fbf95; --go-hover: #7ad3ab; --go-ink: #0e1113; --wash: rgb(95 191 149 / 0.1);
+            --stock: #f7faf9; --print: #14171a; --green: #1e5340; --cut: #c3cdc8; --shade: rgb(3 5 6 / 0.8);
             --display: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             --body: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             --ease: cubic-bezier(0.25, 1, 0.5, 1);
         }
-
         *, *::before, *::after { box-sizing: border-box; margin: 0; }
         html { background: var(--paper); -webkit-text-size-adjust: 100%; }
-        body {
-            overflow-x: clip;
-            color: var(--ink);
-            font: 400 1rem/1.5 var(--body);
-            -webkit-font-smoothing: antialiased;
-        }
+        body { overflow-x: clip; color: var(--ink); font: 400 1rem/1.5 var(--body); -webkit-font-smoothing: antialiased; }
         a { color: inherit; }
-        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+        [hidden] { display: none !important; }
 
         .tap {
             display: grid;
             align-content: center;
-            gap: 1rem;
+            gap: 1.75rem;
             width: 100%;
-            max-width: 28rem;
+            max-width: 32rem;
             min-height: 100vh;
             min-height: 100svh;
             margin-inline: auto;
-            padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+            padding: max(1rem, env(safe-area-inset-top)) clamp(0.625rem, 3.2vw, 1rem) max(1rem, env(safe-area-inset-bottom));
         }
 
-        /* --- The card ---------------------------------------------------- */
-        .card {
-            position: relative;
-            display: flex;
-            align-items: flex-end;
-            height: clamp(16rem, calc(100vh - 17.75rem), 31rem);
-            height: clamp(16rem, calc(100svh - 17.75rem), 31rem);
-            overflow: hidden;
-            background: #5a3a24;
-        }
-        .card img {
+        /* --- The card: 85 x 55 mm. Every size inside is a share of its width
+           (cqw), so it prints the same on a small phone and a laptop. --- */
+        .card { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 85 / 55; perspective: 1400px; }
+        .face {
             position: absolute;
             inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 55% 0;
+            overflow: hidden;
+            border-radius: 3px;
+            box-shadow: 0 1px 0 var(--cut), 0 2px 0 var(--cut), 0 1.25rem 2.25rem -0.75rem var(--shade);
         }
-        .card::after {
-            content: '';
-            position: absolute;
-            inset: 35% 0 0;
-            background: linear-gradient(to top,
-                rgb(20 23 26 / 0.96) 0%, rgb(20 23 26 / 0.9) 35%,
-                rgb(20 23 26 / 0.62) 62%, rgb(20 23 26 / 0.22) 84%, rgb(20 23 26 / 0) 100%);
-        }
-        .card__text { position: relative; z-index: 1; padding: 1.125rem; }
-        h1 {
-            font: 700 clamp(3rem, 16.5vw, 4.25rem)/0.9 var(--display);
-            letter-spacing: -0.04em;
-        }
-        h1 span { display: block; }
-        .card p { margin-top: 0.75rem; max-width: 42ch; line-height: 1.4; text-wrap: balance; }
+        .face a { text-decoration: none; }
+        .face :focus-visible { outline-offset: 1px; }
+        h1 { font-family: var(--display); }
+        .print { padding: 0; list-style: none; }
+        .print li { display: flex; align-items: center; min-height: 1.5rem; }
+        .print a { display: inline-flex; align-items: center; min-height: 1.5rem; }
 
         /* --- Actions ----------------------------------------------------- */
         .actions { display: grid; gap: 0.625rem; }
@@ -116,95 +87,71 @@
             -webkit-tap-highlight-color: transparent;
             transition: transform 0.14s var(--ease), background-color 0.18s var(--ease), border-color 0.18s var(--ease);
         }
-        .btn:active { transform: scale(0.98); background: var(--accent-wash); }
-        .btn--save {
-            min-height: 4rem;
-            border-color: var(--accent);
-            background: var(--accent);
-            color: var(--accent-ink);
-            font-size: 1.25rem;
-            font-weight: 600;
-        }
-        .btn--save:active { background: var(--accent-hover); }
-        .links { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 0.75rem; white-space: nowrap; padding-inline: 0.25rem; }
-        .links a, .again {
-            display: inline-flex;
-            align-items: center;
-            min-height: 2.75rem;
-            text-decoration: underline;
-            text-decoration-color: var(--line);
-            text-underline-offset: 0.25em;
-        }
-        .note {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            column-gap: 1rem;
-            min-height: 2.75rem;
-            padding-inline: 0.25rem;
-            color: var(--muted);
-            font-size: 0.9375rem;
-        }
-        .again {
-            padding: 0;
-            border: 0;
-            background: none;
-            color: var(--accent);
-            font: inherit;
-            cursor: pointer;
-        }
-        [hidden] { display: none !important; }
-
+        .btn:active { transform: scale(0.98); background: var(--wash); }
+        .btn--save { min-height: 4rem; border-color: var(--go); background: var(--go); color: var(--go-ink); font-size: 1.25rem; font-weight: 600; }
+        .btn--save:active { background: var(--go-hover); }
+        .links, .note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 0.75rem; padding-inline: 0.25rem; }
+        .links { white-space: nowrap; }
+        .links a, .again { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.25em; }
+        .note { min-height: 2.75rem; color: var(--muted); font-size: 0.9375rem; }
+        .again { padding: 0; border: 0; background: none; color: var(--link); font: inherit; cursor: pointer; }
         @media (hover: hover) {
-            .btn:hover { border-color: var(--accent); background: var(--accent-wash); }
-            .btn--save:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-            .links a:hover, .again:hover { text-decoration-color: currentColor; }
+            .btn:hover { border-color: var(--link); background: var(--wash); }
+            .btn--save:hover { background: var(--go-hover); border-color: var(--go-hover); }
+            .links a:hover, .again:hover, .face a:hover { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 0.25em; }
         }
-
-        /* Shorter phones: a smaller name, so it stays off his face. */
-        @media (orientation: portrait) and (max-height: 45rem) {
-            h1 { font-size: 2.75rem; }
-            .card::after { inset: 24% 0 0; }
-        }
-        /* Shortest (an iPhone SE with Safari's bars showing): name on one line,
-           and the note row falls just below the fold to give the photo its height. */
-        @media (orientation: portrait) and (max-height: 38rem) {
-            .card { height: calc(100vh - 14.25rem); height: max(17rem, calc(100svh - 14.25rem)); }
-            .card__text { padding: 1rem; }
-            h1 { font-size: min(2.25rem, 9.6vw); line-height: 1; }
-            h1 span { display: inline; }
-            .card p { margin-top: 0.375rem; }
-        }
-
         /* Laptop, or a phone on its side: card left, actions right. */
         @media (min-width: 60rem), (orientation: landscape) and (max-height: 32rem) {
-            .tap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); max-width: 64rem; }
-            .card { height: clamp(16rem, calc(100svh - 2rem), 40rem); }
-        }
-        @media (orientation: landscape) and (max-height: 32rem) {
-            h1 { font-size: min(2.25rem, 5vw); line-height: 1; }
-            h1 span { display: inline; }
-            .card p { margin-top: 0.375rem; }
-        }
-        @media (min-width: 60rem) and (min-height: 32.01rem) {
-            h1 { font-size: 5.75rem; }
-            .card__text { padding: 2rem; }
-            .card p { font-size: 1.125rem; }
+            .tap { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(1.25rem, 5vw, 5rem); max-width: 68rem; }
         }
 
-        /* --- The moment --------------------------------------------------
-           The card comes in over the top edge, where the two phones just
-           touched: it catches, then slides free. The buttons never move, so
-           saving works from the first frame. CSS only, so it runs without
-           waiting for a script. */
+        /* White stock, two inks. */
+        .face--front { display: flex; flex-direction: column; padding: 5.4cqw 5.6cqw 4.4cqw; background: var(--stock); color: var(--print); }
+        h1 { font-size: 11.9cqw; font-weight: 700; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+        .does { margin-top: 2.6cqw; max-width: 39ch; font-size: max(0.8125rem, 4.1cqw); line-height: 1.35; text-wrap: balance; }
+        .print { margin-top: auto; font-size: max(0.8125rem, 4.1cqw); font-weight: 500; }
+        .face--front :focus-visible { outline-color: var(--green); }
+        .mark { fill: none; stroke: var(--green); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+        .face--front .mark { position: absolute; right: 5.6cqw; bottom: 6cqw; width: 13cqw; }
+        .face--back { padding: 5.4cqw 5.6cqw; background: var(--green); color: #fff; --cut: #123628; }
+        .jobs { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 0; list-style: none; font: 600 max(1rem, 5.6cqw)/1.1 var(--display); letter-spacing: -0.015em; }
+        .face--back .mark { position: absolute; right: -16cqw; bottom: -9cqw; width: 60cqw; stroke: #2f7259; }
+        .jobs { position: relative; z-index: 1; }
+
+        /* --- Turning it over ---------------------------------------------
+           A plain checkbox does the turning, so it works before (or without)
+           the script. The side facing away is hidden, so it can't be tabbed to. */
+        .turn { position: absolute; inset: 0; transform-style: preserve-3d; }
+        .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .face--back { transform: rotateY(180deg); visibility: hidden; }
+        .tap:has(#flip:checked) .turn { transform: rotateY(180deg); }
+        .tap:has(#flip:checked) .face--back { visibility: visible; }
+        .tap:has(#flip:checked) .face--front { visibility: hidden; }
+        @media (prefers-reduced-motion: no-preference) {
+            .turn { transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1); }
+            .face { transition: visibility 0s 0.3s; }
+        }
+        .card { cursor: pointer; }
+        .over { position: relative; justify-self: center; margin-block: -1rem -0.75rem; }
+        .over input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+        .over label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding-inline: 0.75rem; color: var(--link); font-weight: 500; }
+        .over svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+        .over:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 0; border-radius: 6px; }
+        @media (min-width: 60rem), (orientation: landscape) and (max-height: 32rem) {
+            .tap:has(#flip) { row-gap: 0.75rem; }
+            .over { grid-area: 2 / 1; margin: 0; }
+            .tap:has(#flip) .actions { grid-area: 1 / 2 / 3 / 3; }
+        }
+
+        /* --- The moment: the card comes in over the top edge, where the two
+           phones just touched. The buttons never move. CSS only. --- */
         .edge {
             position: fixed;
             inset: 0 0 auto;
             z-index: 3;
             height: 5px;
-            background: var(--accent);
-            box-shadow: 0 0 28px 6px rgb(95 191 149 / 0.65);
+            background: var(--edge);
+            box-shadow: 0 0 28px 6px var(--edge);
             opacity: 0;
             pointer-events: none;
         }
@@ -238,12 +185,33 @@
 
     <main class="tap">
         <div class="card" id="card">
-            <img src="/tap/william.webp?v=2ab6881d7c" width="598" height="675" fetchpriority="high"
-                 alt="William, smiling, in a white t-shirt at a cafe table.">
-            <div class="card__text">
-                <h1><span>William </span><span>McIlleron</span></h1>
-                <p>Websites, ads, booking systems, brands and social media for growing businesses.</p>
+            <div class="turn">
+                <div class="face face--front">
+                    <h1>William McIlleron</h1>
+                    <p class="does">Websites, ads, booking systems, brands and social media for growing businesses.</p>
+                    <ul class="print">
+                        <li><a href="tel:+27723555350">072 355 5350</a></li>
+                        <li><a href="mailto:william@williammcilleron.com">william@williammcilleron.com</a></li>
+                        <li><a href="https://williammcilleron.com/">williammcilleron.com</a></li>
+                    </ul>
+                    <svg class="mark" viewBox="10 15 44 34" aria-hidden="true"><path d="M14 19 L23.5 45 L33 22M31 22 L40.5 45 L50 19"/></svg>
+                </div>
+                <div class="face face--back">
+                    <svg class="mark" viewBox="10 15 44 34" aria-hidden="true"><path d="M14 19 L23.5 45 L33 22M31 22 L40.5 45 L50 19"/></svg>
+                    <ul class="jobs">
+                        <li>Websites</li>
+                        <li>Ads</li>
+                        <li>Booking systems</li>
+                        <li>Brands</li>
+                        <li>Social media</li>
+                        <li>Bigger, more technical builds</li>
+                    </ul>
+                </div>
             </div>
+        </div>
+        <div class="over">
+            <input type="checkbox" id="flip">
+            <label for="flip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10a7 7 0 0 1 12.2-4.7L17 7M17 3v4h-4M17 10a7 7 0 0 1-12.2 4.7L3 13M3 17v-4h4"/></svg>Turn the card over</label>
         </div>
 
         <div class="actions">
@@ -270,6 +238,12 @@
             var still = window.matchMedia('(prefers-reduced-motion: reduce)');
             var Ctx = window.AudioContext || window.webkitAudioContext;
             var ctx, busy = false;
+
+            // Tapping anywhere on the card turns it over too. Links on it still work as links.
+            var flip = document.getElementById('flip');
+            if (flip) card.addEventListener('click', function (e) {
+                if (!e.target.closest('a') && !String(window.getSelection())) flip.checked = !flip.checked;
+            });
 
             // Android downloads the file instead of opening it, so say what to do next.
             document.getElementById('save').addEventListener('click', function () {
@@ -328,6 +302,7 @@
                 card.classList.add('is-leaving');
                 setTimeout(function () {
                     card.classList.remove('is-leaving');
+                    if (flip) flip.checked = false;
                     edge.classList.remove('is-off');
                     setTimeout(function () { busy = false; }, 950);
                 }, 340);
