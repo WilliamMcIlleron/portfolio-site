@@ -1,0 +1,2 @@
+# Contact files need CRLF line endings; without this git stores and deploys them as LF.
+*.vcf -text

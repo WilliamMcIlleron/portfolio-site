@@ -10,3 +10,13 @@
 # content type or browsers refuse to apply the transform and show raw XML.
 /feed.xsl
   Content-Type: text/xsl; charset=utf-8
+
+# The card that opens from the NFC chip in William's phone case. Not for search.
+/tap/*
+  X-Robots-Tag: noindex
+
+# text/vcard is what makes iPhone Safari open the contact sheet. Inline, not
+# attachment, for the same reason; Android Chrome downloads it either way.
+/tap/william.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: inline; filename="William McIlleron.vcf"
