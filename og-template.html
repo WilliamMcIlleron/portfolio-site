@@ -1,87 +1,34 @@
 <!DOCTYPE html>
 <!--
-  Not part of the site — a stencil for generating og.png.
-
-  How to use: open this page, set your browser window/device toolbar to exactly
-  1200 x 630, screenshot it, save as og.png in the project root. Then uncomment
-  the og:image tags in index.html.
-
-  Nothing links here and robots.txt doesn't need to exclude it, but it will not
-  appear in the sitemap either.
+  Source for og-3.jpg, the picture people see when the site is shared.
+  Render at 1200x630 (serve the repo root, or allow file access):
+    chrome --headless=new --allow-file-access-from-files --hide-scrollbars --window-size=1200,630 --screenshot=og-3.png og-template.html, then save as a jpg under 300 KB
+  When the picture changes, give it a new file name: Meta and WhatsApp keep the old
+  one by address. Then update the og:image and twitter:image tags that point at it.
 -->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>OG image stencil — 1200×630</title>
-    <meta name="robots" content="noindex">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-    <style>
-        * { margin: 0; box-sizing: border-box; }
-
-        body {
-            display: grid;
-            place-items: center;
-            min-height: 100vh;
-            background: #57534a;
-            font-family: ui-sans-serif, system-ui, sans-serif;
-        }
-
-        .card {
-            width: 1200px;
-            height: 630px;
-            padding: 5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background: #f4f1ea;
-            color: #15140f;
-            /* the same hairline the site uses, scaled up */
-            border-bottom: 10px solid #b23c17;
-        }
-
-        .eyebrow {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 1.25rem;
-            letter-spacing: 0.11em;
-            text-transform: uppercase;
-            color: #b23c17;
-        }
-
-        .headline {
-            font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-            font-size: 5.25rem;
-            font-weight: 700;
-            line-height: 1.02;
-            letter-spacing: -0.045em;
-            max-width: 17ch;
-        }
-
-        .headline .pill { display: inline-block; padding-bottom: 0.04em; border-bottom: 0.1em solid #b23c17; margin-bottom: 0.1em; }
-
-        .foot {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 1.375rem;
-            color: #5d5a51;
-        }
-
-        .name { color: #15140f; font-weight: 500; }
-    </style>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Share picture source</title>
+<style>
+@font-face{font-family:B;src:url(fonts/bricolage-var.woff2);font-weight:200 800}
+@font-face{font-family:B;src:url(fonts/bricolage-macron.woff2);font-weight:200 800;unicode-range:U+100-17F}
+@font-face{font-family:D;src:url(fonts/dmsans-var.woff2);font-weight:100 1000}
+*{box-sizing:border-box;margin:0}
+body{position:relative;width:1200px;height:630px;overflow:hidden;background:#14171a;color:#e8ebe8;font-family:D}
+h1{position:absolute;left:64px;top:62px;width:560px;font:700 78px/1 B;letter-spacing:-.035em}
+h1 span{color:#5fbf95}
+.who{position:absolute;left:64px;bottom:58px;font-size:30px;font-weight:600}
+.who span{display:block;font-weight:400;color:#9aa39c;margin-top:4px}
+img{position:absolute;border-radius:14px;border:6px solid #2b3134;width:640px}
+.a{left:676px;top:-44px}.b{left:744px;top:330px}
+</style>
 </head>
 <body>
-    <div class="card">
-        <p class="eyebrow">Websites, ads, booking systems, brands &middot; Johannesburg</p>
-
-        <h1 class="headline"><span class="pill">Websites</span><br>for growing businesses.</h1>
-
-        <div class="foot">
-            <span class="name">William McIlleron</span>
-            <span>williammcilleron.com</span>
-        </div>
-    </div>
+<h1>Websites, ads and <span>systems</span> for growing businesses.</h1>
+<p class="who">William McIlleron<span>williammcilleron.com</span></p>
+<img class="a" src="work-kohi.webp?v=655f0bfa94" alt="">
+<img class="b" src="work-mvs.webp?v=ef4ef46379" alt="">
 </body>
 </html>
